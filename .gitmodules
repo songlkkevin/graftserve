@@ -1,4 +1,4 @@
-[submodule "graftserve"]
-	path = graftserve
+[submodule "graftserve-code"]
+	path = graftserve-code
 	url = ../graftserve-code.git
 	branch = main

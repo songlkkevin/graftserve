@@ -1,6 +1,6 @@
 # graftserve
 
-Codex、Antigravity 和 Gemini 共用这个目录。在父仓库维护协作文档和交接材料，在子模块 `graftserve/` 开发代码。
+Codex、Antigravity 和 Gemini 共用这个目录。在父仓库维护协作文档和交接材料，在子模块 `graftserve-code/` 开发代码。
 
 ## 打开项目
 
