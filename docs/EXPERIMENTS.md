@@ -1,6 +1,6 @@
 # GraftServe 已验证实验数据存档
 
-> 说明：远端编码评测脚本路径已记录在对应小节，待同步归档至 `experiments/`。早期 V100 原型测试已移入 `backup/`。
+> 第二轮编码评测的源码和原始结果已归档至 [experiments/](../experiments/)。早期 V100 原型测试已移入 `backup/`。
 
 ## 1. Motivation：gKSM 在 FFT 模型上的去重率
 - 绝大多数全量微调（FFT）模型的页级精确去重率 **`< 1%`**。
@@ -24,7 +24,8 @@
 *结论：ULP 稳定优于 XOR `0.8–1.6 bpw`；`G=32` 受组内异常值拖累；同族模型存在显著谱系分支效应。*
 
 ## 3. 第二轮全量无损评测（C1–C5，10 主配对 × 8 层 × 7 线性层）
-- 远端脚本：`~/.gemini/antigravity-cli/brain/9666c693-0cd9-4818-84cf-8e3b9e0647c3/scratch/{eval_spec.cpp,run_full_spec.py,spec_results.json}`
+- 本地归档含 [C++ 评测器](../experiments/eval_spec.cpp)、[Python 评测脚本](../experiments/run_full_spec.py) 和 [原始结果 JSON](../experiments/spec_results.json)（10 个主配对、4 个附录配对）。
+- 三个原件位于 `sgpu03:~/.gemini/antigravity-cli/brain/9666c693-0cd9-4818-84cf-8e3b9e0647c3/scratch/`。评测脚本从该目录加载 `libeval_spec.so`，从 `sgpu03:~/mfs/zipllm-gksm-20261203/` 读取 `measure.py` 和 `weights/`。
 - 校验：`ASSERT PASS: T2 / T3 / C1 / C3 / C4 max_abs_uint16_diff == 0`（随机 `[256,512]` 与真实 `(18944,3584)`）。
 
 ### 3.1 压缩率主表（bpw，含全部元数据）

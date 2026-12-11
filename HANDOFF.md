@@ -11,7 +11,7 @@
 ## 2. 待办清单（按优先级）
 
 ### 杂项同步
-- [ ] 将本地文档 `commit & push` 到 `origin/main`；把远端编码评测脚本（`eval_spec.cpp`、`run_full_spec.py`、`spec_results.json`）归档至 `experiments/`。
+- [x] 项目文档已同步至 `origin/main`（`a4cbdfc`）。远端两个评测源文件及原始结果已归档至本地 [experiments/](experiments/)，三个文件的 SHA-256 均与 `sgpu03` 原件一致。
 
 ### P0（Gate 1，目标 01/01）：C4 Decompress + Compute 融合 Kernel 设计实现 & 并行 MaaS Trace 分析
 - [ ] **C4 Decompress + Decode 融合 Kernel（核心 TODO）**：面向目标 GPU 平台（如 A100 / H100），重新设计并实现基于 C4 压缩格式的 **无损在线解压 + Shared-Base Grouped GEMV / Small-M Batched Decode GEMM** 融合算子（覆盖原生 Base + C4 与 ZipServ Base + C4 两种配置，验证 Bit-Exact 与 `K=1,2,4,8` 相对 `cuBLAS×K` 和 `ZipServ×K` 的实测加速）。
