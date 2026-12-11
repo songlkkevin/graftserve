@@ -1,4 +1,4 @@
-# graftserve
+# GraftServe
 
 Codex、Antigravity 和 Gemini 共用这个目录。把代码、文档和需要交接的材料放在这里，下一位助手就能从同一份文件继续工作。
 
@@ -17,11 +17,11 @@ Codex、Antigravity 和 Gemini 共用这个目录。把代码、文档和需要�
 如果新设备已配置 GitHub SSH，可以直接克隆并进入项目目录。
 
 ```sh
-git clone git@github.com:songlkkevin/graftserve.git
-cd graftserve
+git clone git@github.com:songlkkevin/GraftServe.git
+cd GraftServe
 ```
 
-使用 HTTPS 或 GitHub Desktop 时，登录有访问权限的 GitHub 账号，从仓库页面的 **Code** 菜单克隆。打开 [songlkkevin/graftserve](https://github.com/songlkkevin/graftserve)。
+使用 HTTPS 或 GitHub Desktop 时，登录有访问权限的 GitHub 账号，从仓库页面的 **Code** 菜单克隆。打开 [songlkkevin/GraftServe](https://github.com/songlkkevin/GraftServe)。
 
 在已有副本里，开始工作前运行 `git pull --ff-only`。完成修改后，用 `git add <文件>` 和 `git commit -m "说明本次修改"` 提交，再运行 `git push`。其他设备下次拉取时就能得到这次修改。
 
