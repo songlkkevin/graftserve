@@ -16,6 +16,10 @@
 ### P0（Gate 1，目标 01/01）：C4 Decompress + Compute 融合 Kernel 设计实现 & 并行 MaaS Trace 分析
 - [ ] **C4 Decompress + Decode 融合 Kernel（核心 TODO）**：面向目标 GPU 平台（如 A100 / H100），重新设计并实现基于 C4 压缩格式的 **无损在线解压 + Shared-Base Grouped GEMV / Small-M Batched Decode GEMM** 融合算子（覆盖原生 Base + C4 与 ZipServ Base + C4 两种配置，验证 Bit-Exact 与 `K=1,2,4,8` 相对 `cuBLAS×K` 和 `ZipServ×K` 的实测加速）。
 - [ ] **并行支线（MaaS Trace 分析）**：分析 FineServe / Azure / Bailian / BurstGPT 与 HuggingFace Hub 活跃谱系，提取同族并发度 $K$、热度偏斜/长尾突发、多跳分支占比、Decode 长度（$T \ge 5$）与热点漂移周期。
+  - [x] 同族请求并发的存在性已验证。Chutes 首小时中，DeepSeek-V3-Base 和 Mistral-Small-24B-Base-2501 各有两个不同 checkpoint 的生成请求重叠。已按模型导出 21,957 条调用。统计仅覆盖可核实的谱系和该小时的平台请求区间。[数据与复现方法](docs/EXPERIMENTS.md#4-chutes-首小时的同族请求并发) · [筛选后的 trace](experiments/traces/chutes_hour0_family_concurrency.parquet)
+  - [x] 扩查两个后续小时。仅分片 22 的一小时即确认 7 个共同基座、18 个模型；DeepSeek 共同祖先下达到 `K=5`，Mistral 2501 同一基座下达到 `K=3`，另见 Qwen、Llama、GLM。各窗口独立导出并核验。[模型清单与统计](docs/EXPERIMENTS.md#5-chutes-后续时段的同族并发) · [分片 22](experiments/traces/chutes_s22_family_concurrency.parquet) · [分片 44](experiments/traces/chutes_s44_family_concurrency.parquet)
+
+  - [x] 20B 以下生成模型已按全年调用与逐请求并发分别核实。全年至少 988 个模型名、643,253,338 次 API 调用。三个离散小时中共有 20 个小模型名收到生成请求，4 个 checkpoint 参与同族并发。Qwen3 8B、14B 两族均达到 `K=2`，分别重叠 2,959.60 秒和 3.27 秒。[实验与相关工作](docs/EXPERIMENTS.md#6-20b-以下模型的调用总量与同族并发) · [逐模型清单](experiments/traces/chutes_under20b_models.parquet) · [回放 trace](experiments/traces/chutes_under20b_family_concurrency.parquet)
 
 ### P1（Gate 2，目标 01/29）：Prefill/Decode 全算子 + 单卡 vLLM 引擎
 - [ ] 补齐 **C4 Decompress + Prefill（Large-M）及混合 Batch** 融合 Grouped GEMM，与 Decode 算子封装为统一 Dispatch。
