@@ -105,7 +105,7 @@ python graftserve-code/experiments/chutes_family_overlap.py \
 
 原始数据由 William Nixon、Jon Durbin、Florian Standhartinger、Haryadi S. Gunawi、Juncheng Yang 发布。本仓库的派生 trace 对原数据做了时间及模型筛选，并添加谱系与重叠标记。[原论文](https://arxiv.org/abs/2608.13573) · [数据授权 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-### 路线图中四个来源的可判定性
+### 四个公开数据源能否用于判定同族请求并发
 
 | 公开数据 | 核对结果 |
 | --- | --- |

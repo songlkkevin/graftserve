@@ -7,10 +7,9 @@
 
 ## 阶段排期与硬性 Gate（2026.12.12 – 2027.04.22）
 
-### Phase 1：C4 Decode 解压融合 Kernel + 并行 MaaS Trace 分析（12/12 – 01/01，3 周）
+### Phase 1　C4 在线解压与 Decode 融合（12/12 – 01/01，3 周）
 - **W1（12/12–12/18）**：同步仓库与远端编码评测脚本；确定目标 GPU 平台（A100 / H100 等）并设计 C4 内存布局与打包器。
 - **W2–W3（12/19–01/01）**：设计并实现 **C4 Decompress + Decode 融合 Kernel**（覆盖 `M=1` Grouped GEMV 与 `M_m ∈ {2..32}` Batched Decode Grouped GEMM，依次验证原生 Base + C4 与 ZipServ Base + C4）。
-- **W1–W3 并行支线（Track B，MaaS Trace 独立分析）**：分析 FineServe / Azure / Bailian / BurstGPT 及 HuggingFace Hub 活跃谱系，提取 ① 同族并发度 $K$、② 热度偏斜与长尾突发、③ 多跳谱系占比、④ Decode 长度（$T \ge 5$）与热点漂移周期，直接供图 Section 2。
 - **Gate 1（01/01）**：目标平台 Decode（`M=1` & `M>1`）有效带宽不崩塌，Bit-Exact 校验通过，`K=2,4,8` 实测反超 `cuBLAS×K` 与 `ZipServ×K`。
 
 ### Phase 2：Prefill/Decode 全算子 + 单卡 vLLM 引擎（01/02 – 01/29，4 周）
