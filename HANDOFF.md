@@ -32,3 +32,5 @@
 ## 3. 已完成验证
 
 - [x] 两族各五个服务模型，全部 40 个方向独立编码。T2 + ANS、T2 + C4 和 BitX + ANS 各通过 9,600 个矩阵的逐位还原校验。只保留最新的整模型和线性层 bpw。
+- [x] [H20 单卡 vLLM 首轮采集](docs/EXPERIMENTS.md#2-h20-单卡-vllm-首轮采集)完成。Qwen3-8B 形状、随机 BF16 权重、eager、B=1、S=512。四组 Linear 占 Prefill / Decode GPU kernel 累计时间的 88.33% / 71.32%。首选 Gate/Up 做微基准，Decode 单次均值 58.812 µs。未测融合加速。
+  - **H20 基线补测已取消**。首轮数据保留用于定位算子热点。未做 eager 与 CUDA Graph 配对计时、Nsight Systems 回放分析或 Nsight Compute 的 Gate/Up DRAM 读量测量。[采集手册](https://github.com/songlkkevin/graftserve-code/blob/095800c05713f54e6ac9a1ee21c5a3af4f1e73c8/tools/H20_VLLM.md)

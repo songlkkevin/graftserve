@@ -1,0 +1,6 @@
+phase,scope,name,calls,total_us,us_per_step,mean_us,median_us,share_pct
+prefill,cuda_runtime,cudaLaunchKernel,371,2120.121,2120.121,5.715,5.789,66.675
+prefill,cuda_driver,cuLaunchKernelEx,145,1059.649,1059.649,7.308,6.92,33.325
+decode,cuda_runtime,cudaLaunchKernel,2968,16811.066,2101.383,5.664,5.72,64.608
+decode,cuda_driver,cuLaunchKernelEx,1160,8156.934,1019.617,7.032,6.74,31.349
+decode,cuda_runtime,cudaLaunchKernelExC,288,1052.08,131.51,3.653,3.58,4.043

@@ -1,0 +1,119 @@
+{
+  "archive": "h20-pilot-20261218T102221Z-LeO0M8.tar.gz",
+  "sha256": "88cddeb387c1c33fc272111f5e4234cc3f019c459932c2b9013c7aac1f68c0f3",
+  "run": {
+    "start_utc": "2026-12-18T10:22:21Z",
+    "mode": "pilot",
+    "end_utc": "2026-12-18T10:22:57Z",
+    "exit_code": "0",
+    "tee_exit_code": "0"
+  },
+  "code_commit": "095800c05713f54e6ac9a1ee21c5a3af4f1e73c8",
+  "script_sha256": {
+    "h20.sh": "cfca5dc7daa45972bda752cda533190459018b16bd78d080698b5956a2cd4481",
+    "profile_vllm.py": "b03a0ee5a2433ac1c3b23ad93ea5cc2cba68c5aebc1ecde6986f20f381250e55"
+  },
+  "config": {
+    "model": null,
+    "dummy_qwen3": true,
+    "gpu_memory_utilization": 0.6,
+    "batch": 1,
+    "prompt_len": 512,
+    "steps": 8,
+    "warmup": 2,
+    "repeats": 5,
+    "eager": true,
+    "capture": null,
+    "time_only": false,
+    "gpu": "NVIDIA H20",
+    "torch": "2.9.0+cu128",
+    "cuda": "12.8",
+    "vllm": "0.13.0",
+    "dtype": "bfloat16",
+    "compute_capability": [
+      9,
+      0
+    ],
+    "max_num_batched_tokens": 521,
+    "async_scheduling": false,
+    "enable_prefix_caching": false,
+    "prompt_seed": 42
+  },
+  "attention_backend": "FLASH_ATTN",
+  "driver": "535.247.01",
+  "phases": {
+    "prefill": {
+      "profiled_steps": 1,
+      "unprofiled_wall_ms_per_step": [
+        67.14091903995723,
+        131.05524296406657,
+        96.44147998187691,
+        60.28295704163611,
+        59.626550995744765
+      ],
+      "wall_ms_per_step": {
+        "count": 5,
+        "min": 59.626551,
+        "median": 67.140919,
+        "mean": 82.90943,
+        "max": 131.055243
+      },
+      "kernel_calls_per_step": 516,
+      "launches_per_layer": 14,
+      "other_kernels_per_step": 12,
+      "matched_launches": 516,
+      "sum_kernel_us_per_step": 66849.039,
+      "stepwise_sum_kernel_us": [
+        66849.039
+      ],
+      "linear_kernel_calls_per_step": 180,
+      "linear_us_per_step": 59050.888,
+      "linear_share_pct": 88.33468,
+      "gate_up_and_down_us_per_step": 45841.506,
+      "gate_up_and_down_share_pct": 68.57467,
+      "profiled_first_to_last_kernel_span_divided_by_steps_ms": 69.428228,
+      "profiled_gaps_gt_2ms_count": 0,
+      "profiled_gaps_gt_2ms_total_ms": 0
+    },
+    "decode": {
+      "profiled_steps": 8,
+      "unprofiled_wall_ms_per_step": [
+        14.140115497866645,
+        18.57398875290528,
+        11.583220621105283,
+        11.489708747831173,
+        11.83271812624298
+      ],
+      "wall_ms_per_step": {
+        "count": 5,
+        "min": 11.489709,
+        "median": 11.832718,
+        "mean": 13.52395,
+        "max": 18.573989
+      },
+      "kernel_calls_per_step": 552,
+      "launches_per_layer": 15,
+      "other_kernels_per_step": 12,
+      "matched_launches": 4416,
+      "sum_kernel_us_per_step": 6352.8655,
+      "stepwise_sum_kernel_us": [
+        6370.954,
+        6375.509,
+        6335.412,
+        6337.645,
+        6377.231,
+        6350.276,
+        6342.068,
+        6333.829
+      ],
+      "linear_kernel_calls_per_step": 216,
+      "linear_us_per_step": 4530.88675,
+      "linear_share_pct": 71.32036,
+      "gate_up_and_down_us_per_step": 3363.024,
+      "gate_up_and_down_share_pct": 52.93712,
+      "profiled_first_to_last_kernel_span_divided_by_steps_ms": 30.345923,
+      "profiled_gaps_gt_2ms_count": 11,
+      "profiled_gaps_gt_2ms_total_ms": 28.17131
+    }
+  }
+}

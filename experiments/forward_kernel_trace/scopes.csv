@@ -1,0 +1,21 @@
+phase,scope,name,calls,total_us,us_per_step,mean_us,median_us,share_pct
+prefill,gate_up_proj,all kernels,36,29821.845,29821.845,828.385,744.258,44.611
+prefill,down_proj,all kernels,72,16019.661,16019.661,222.495,197.68,23.964
+prefill,qkv_proj,all kernels,36,7726.805,7726.805,214.633,197.377,11.559
+prefill,o_proj,all kernels,36,5482.577,5482.577,152.294,132.512,8.201
+prefill,RMSNorm,all kernels,145,3650.561,3650.561,25.176,7.231,5.461
+prefill,Attention,all kernels,108,1997.765,1997.765,18.498,7.744,2.988
+prefill,SiluAndMul,all kernels,36,1083.968,1083.968,30.11,29.952,1.622
+prefill,LogitsProcessor,all kernels,1,679.009,679.009,679.009,679.009,1.016
+prefill,RotaryEmbedding,all kernels,36,353.825,353.825,9.828,9.808,0.529
+prefill,unassigned,all kernels,10,33.023,33.023,3.302,2.367,0.049
+decode,gate_up_proj,all kernels,288,16937.862,2117.233,58.812,58.736,33.327
+decode,down_proj,all kernels,576,9966.33,1245.791,17.303,17.216,19.61
+decode,qkv_proj,all kernels,576,5799.665,724.958,10.069,10.016,11.412
+decode,Attention,all kernels,864,5126.442,640.805,5.933,3.2,10.087
+decode,o_proj,all kernels,288,3543.237,442.905,12.303,12.16,6.972
+decode,RMSNorm,all kernels,1160,3029.117,378.64,2.611,2.624,5.96
+decode,LogitsProcessor,all kernels,8,2916.648,364.581,364.581,364.881,5.739
+decode,SiluAndMul,all kernels,288,2221.548,277.693,7.714,7.68,4.371
+decode,RotaryEmbedding,all kernels,288,1041.147,130.143,3.615,3.648,2.049
+decode,unassigned,all kernels,80,240.928,30.116,3.012,2.096,0.474

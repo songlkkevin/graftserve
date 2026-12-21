@@ -43,6 +43,33 @@
 
 先前的 72 个方向覆盖了本表全部 40 个 T2 + ANS 方向。另两种编码此前各有 4 个同口径结果。本次补齐 72 项，已有 48 项的整模型与线性层结果均与旧表一致。仅保存最新逐对压缩率，未落盘差分权重。
 
+<a id="h20-单卡-vllm-首轮采集"></a>
+
+## 2. H20 单卡 vLLM 首轮采集
+
+2026-12-18，单卡 NVIDIA H20，vLLM 0.13.0、PyTorch 2.9.0+cu128、驱动 535.247.01。使用 Qwen3-8B 形状的**随机 BF16 权重**，TP=1、单模型、B=1、S=512，Attention 后端为 `FLASH_ATTN`。同步 eager 模式，CUDA Graph、前缀缓存和异步调度关闭。Prefill 在一步内处理 512 个输入 token 并采样首个输出，随后做 8 步 Decode。此轮用于确定原生算子路径和热点，未执行 C4 或 ZipServ。
+
+| 指标 | Prefill | Decode |
+| --- | ---: | ---: |
+| 关闭 profiler 的引擎单步中位数，5 批 | 67.141 ms | 11.833 ms |
+| 5 批单步值的最小值至最大值 | 59.627–131.055 ms | 11.490–18.574 ms |
+| 单独抓取的 GPU kernel 数 / 步 | 516 | 552 |
+| GPU kernel 累计时间 / 步 | 66.849 ms | 6.353 ms |
+| 四组投影合计 / 步，含 split-K 归约 | 59.051 ms（88.33%） | 4.531 ms（71.32%） |
+| 其中 Gate/Up | 29.822 ms（44.61%） | 2.117 ms（33.33%） |
+| 其中 Down | 16.020 ms（23.96%） | 1.246 ms（19.61%） |
+| 其中 QKV | 7.727 ms（11.56%） | 0.725 ms（11.41%） |
+| 其中 O | 5.483 ms（8.20%） | 0.443 ms（6.97%） |
+| Attention 范围，含 KV 写入 | 1.998 ms（2.99%） | 0.641 ms（10.09%） |
+
+**时间口径。** 预热 2 批，每个计时批的 Decode 取 8 步的平均值，再对 5 个批次取中位数。引擎耗时含主机及同步，不含分词、排队或网络。另一次有 profiler 的执行记录了 1 步 Prefill 和 8 步 Decode，表内百分比均以同阶段全部 GPU kernel 累计时间为分母。Decode 从首个 kernel 开始到末个结束的跨度除以 8 为 **30.346 ms**，与独立计时相差很大。其间有 11 处超过 2 ms 的相邻 kernel 间隔。采集前可见的八张卡均有非零利用率快照，尚无法判断测试期间的资源竞争程度。不可将两轮相减推算 CPU 开销或直接推算服务加速比。
+
+**调用核对。** 依照 CUDA correlation ID 匹配 CPU 端 launch 和 GPU 事件，4,932 个 kernel 全部匹配。再用 `External id` 和 `aten::mm` 输入形状独立核对每步 144 个层内投影及一次 LM head。每层 Prefill 有 14 个 kernel、Decode 有 15 个，各有 12 个层外 kernel。每层 QKV、O、Gate/Up、Down 在 Prefill 合计 5 个 kernel，Down 使用 split-K 和单独归约。Decode 合计 6 个，QKV 也使用 split-K 和单独归约。其余模块或层外操作中有 10 个 kernel/步没有模块标签，分别占累计时间的 0.05% 和 0.47%。
+
+**第一个算子候选。** Decode 的 Gate/Up 和 O 使用同名 `nvjet_tst_64x8_64x16_2x1_v_bz_TNT`，但 grid 分别是 2×39×1、2×32×1，均值分别为 58.812 和 12.303 µs。Gate/Up 的输入为 [1, 4096]，权重为 [24576, 4096]。192 MiB 除以 58.812 µs 得到约 3.42 TB/s 的有效权重带宽，实际 DRAM 读取量仍需 Nsight Compute 验证。Prefill 同一投影走 `nvjet_tst_320x128_64x3_1x2_h_bz_coopB_TNT`，均值 828.385 µs，中位数 744.258 µs。Prefill 的 K 归一化另有一次 2212.166 µs 的异常长调用，同形状中位数仅 5.120 µs。
+
+**复现和材料。** 在 [采集代码 095800c](https://github.com/songlkkevin/graftserve-code/tree/095800c05713f54e6ac9a1ee21c5a3af4f1e73c8) 根目录运行 `bash tools/h20.sh pilot --dummy-qwen3`。原包和 trace 保存在本地忽略的 `gpu-runs/`。提交号、两份采集脚本的 SHA-256、原包摘要与逐批时间见 [summary.json](../experiments/forward_kernel_trace/summary.json)。[逐层发射顺序及资源](../experiments/forward_kernel_trace/layer_sequence.csv) · [按投影合并归约](../experiments/forward_kernel_trace/projections.csv) · [各模块](../experiments/forward_kernel_trace/scopes.csv) · [完整 kernel 名称](../experiments/forward_kernel_trace/kernels.csv) · [CPU 发射 API](../experiments/forward_kernel_trace/launch.csv)
+
 ## 3. gKSM 在 FFT 模型上的去重率
 
 绝大多数全量微调（FFT）模型的页级精确去重率低于 1%。
