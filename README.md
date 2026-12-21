@@ -27,6 +27,10 @@ cd graftserve
 
 已有副本运行 `git pull --ff-only && git submodule update --init --recursive`。在开发机上先推送子模块，再推送父仓库的版本指针。
 
+## 无损压缩评测
+
+[逐对压缩率](results/compression.csv)覆盖 Qwen3-8B 和 Llama-3.1-8B 各五个模型，每族 20 个方向。对比 T2 + ANS、T2 + C4 双档定长和 BitX + ANS。[实验结论](docs/EXPERIMENTS.md#1-同族模型两两差分) · [代码和复现方法](graftserve-code/compression/README.md)
+
 ## GPU 实验
 
 1. 在 GPU 平台拉取代码，用 WorkBuddy 执行 `/gpu-run nvidia-smi -L`，或在终端运行 `bash graftserve-code/tools/gpu-run.sh nvidia-smi -L`。换成实际实验命令即可。

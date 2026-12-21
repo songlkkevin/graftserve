@@ -1,17 +1,17 @@
 # GraftServe 当前进度与交接清单 (HANDOFF)
 
-> 更新：2026-12-11 ｜ 目标：**NSDI '28 Spring（预计 2027.04 中下旬）**
+> 更新：2026-12-21 ｜ 目标：**NSDI '28 Spring（预计 2027.04 中下旬）**
 
-## 1. 已冻结的核心结论
-1. **定位与 Motivation**：面向任意微调 Checkpoint（FFT / SFT / DPO / RLVR / 社区发布权重）的**通用无损多模型推理系统**；gKSM（页级精确去重）在 FFT 模型上失效（`<1%`）。
-2. **变换（T2）**：单调 ULP 模减 + ZigZag，比纯 XOR 多省 `0.8–1.6 bpw`；T3 去偏收益 `±0.01 bpw`，已弃用。
-3. **压缩算法（C4，已冻结）**：100% Bit-Exact（`max_abs_uint16_diff == 0`），无熵编码均值 **5.68 bpw**（省 BF16 `64.5%`、省 ZipServ `49.6%`，距 `rANS-64` 仅 `+0.83 bpw`），统一收敛至 4 组 `(b1, b2)` 档位 `{(0,4), (0,8), (2,6), (4,8)}` + Tile-local COO 异常值。
-4. **谱系分支与严格 Depth-1 口径**：同支挂 `instruct` 再省 `4.8%–20.6%`（`openscholar` 降至 `2.63 bpw`），跨支强挂膨胀 `+16%–+85%`。单卡严格采用 **Depth-1**（如 Qwen 5 FT 无 `qwen-base` 流量时直接以 `qwen-instruct` 为单根，约 `34.6 GB`）；多卡由调度器将 `Base 支` 与 `Instruct 支` 分置不同 GPU。
+[逐对压缩率](results/compression.csv) · [结论与选根对比](docs/EXPERIMENTS.md#1-同族模型两两差分) · [评测代码与复现](graftserve-code/compression/README.md)
+
+## 1. 当前结论
+
+1. **目标**是无损并发服务同基座的微调模型。全量微调时，页级精确去重通常低于 1%。
+2. **变换**采用 T2（单调 ULP 模减 + ZigZag）。固定 rANS-64，相对 BitX 的整模型平均差分在 Qwen3 和 Llama 上分别减少 10.80% 和 8.94%。40 个有向模型对均为 T2 + ANS 最小，其次是 BitX + ANS，再次是 T2 + C4。
+3. **在线算子**优先实现 C4 双档定长打包。每 256 个权重一块，便于独立解码。GPU 融合收益待测。
+4. **单卡选根**保留 Depth-1。Qwen3 优先用官方后训练版，Llama 优先用 Instruct。无中间缓存时，单目标直接恢复所需差分最少。只考虑五模型存储时，Llama 的多层树能再节省 9.62% 的 T2 + ANS 差分字节。
 
 ## 2. 待办清单（按优先级）
-
-### 杂项同步
-- [x] 项目文档已同步至 `origin/main`（`a4cbdfc`）。远端两个评测源文件及原始结果已归档至本地 [experiments/](experiments/)，三个文件的 SHA-256 均与 `sgpu03` 原件一致。
 
 ### P0（Gate 1，目标 01/01）：C4 Decompress + Compute 融合 Kernel 设计实现 & 并行 MaaS Trace 分析
 - [ ] **C4 Decompress + Decode 融合 Kernel（核心 TODO）**：面向目标 GPU 平台（如 A100 / H100），重新设计并实现基于 C4 压缩格式的 **无损在线解压 + Shared-Base Grouped GEMV / Small-M Batched Decode GEMM** 融合算子（覆盖原生 Base + C4 与 ZipServ Base + C4 两种配置，验证 Bit-Exact 与 `K=1,2,4,8` 相对 `cuBLAS×K` 和 `ZipServ×K` 的实测加速）。
@@ -28,3 +28,7 @@
 ### P2（Gate 3–4，02/11 – 04/02）：集群调度与全量评测
 - [ ] 实现 `0.5%` 抽样经验差分图、次模放置、Delta-only 跨节点热迁移与 Materialized-Hit + Coalescing 路由。
 - [ ] 4–8 卡集群 + 模拟器全量评测（对比 vLLM / gKSM / ZipServ / ServerlessLLM / DeltaZip），完成 Decode+Prefill 微基准、4 段消融与大尺寸泛化。
+
+## 3. 已完成验证
+
+- [x] 两族各五个服务模型，全部 40 个方向独立编码。T2 + ANS、T2 + C4 和 BitX + ANS 各通过 9,600 个矩阵的逐位还原校验。只保留最新的整模型和线性层 bpw。
