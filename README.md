@@ -33,6 +33,10 @@ cd graftserve
 
 ## GPU 实验
 
+[当前 H20 Decode 实验](docs/EXPERIMENTS.md#8-direct12-基座与-u8s-差分)使用共享 Direct12 基座和无损 U8S 差分，在寄存器中还原权重并完成投影。[代码和复现](graftserve-code/kernels/README.md) · [位宽与容量](results/decode/r12/widths.csv) · [五轮复测](results/decode/r12/repeats.csv) · [实测 DRAM 读写](results/decode/r12/traffic.csv)
+
+[首轮实验](docs/EXPERIMENTS.md#7-h20-共享基座的-decode-融合投影)保留定长 ULP、rANS、独立压缩与 ZipServ 对照。
+
 1. 在 GPU 平台拉取代码，用 WorkBuddy 执行 `/gpu-run nvidia-smi -L`，或在终端运行 `bash graftserve-code/tools/gpu-run.sh nvidia-smi -L`。换成实际实验命令即可。
 2. 脚本会打包版本、GPU 信息、日志、退出码和 `$GRAFTSERVE_RESULTS` 下的文件。避免在参数和日志里写入凭据。
 3. 将 `Download` 指出的 `.tar.gz` 下载到 Mac 的 `gpu-runs/`，在 Paseo 选择 **Scripts → gpu-results** 查看。平台无需推送代码。
