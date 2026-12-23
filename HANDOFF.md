@@ -4,6 +4,12 @@
 
 [H20 基座与任意变体](docs/EXPERIMENTS.md#10-h20-基座与任意变体子集) · [算子复现](graftserve-code/kernels/README.md#基座和任意变体子集) · [逐对压缩率](results/compression.csv) · [选根对比](docs/EXPERIMENTS.md#1-同族模型两两差分) · [压缩复现](graftserve-code/compression/README.md)
 
+## 代码分支与复现
+
+- `main` 的 [Decode 代码](graftserve-code/kernels/README.md)维护同一联合布局的 Base-only、Subset 和 Joint，另有 cuBLAS BF16、同序 Dense MMA、独立 Direct12 和可选 ZipServ 对照。仅 1–3 个变体有请求时，主线没有对应的联合算子。不要把独立打包的 Direct12 计作共享布局的回退。
+- 主仓库 `decompress-kernel`（`3466eab`）固定子模块同名分支的 `20f335e`。分离布局、在线熵编码、位宽与 WGMMA 探索、旧诊断和报告脚本均可从这里取回。离线 `compression/` 和实验 CSV 继续保留。下文历史验证数量对应各自的实验版本。
+- 从根目录执行 `make -C graftserve-code/kernels test-cpu`。H20 使用新的 `BUILD` 目录运行 `make -C graftserve-code/kernels -j3 test`。清理后的 `decode.so` 导出 `gs_reference`，与原库不能混用。
+
 ## 1. 当前结论
 
 1. **目标**是无损并发服务同基座的微调模型。全量微调时，页级精确去重通常低于 1%。
@@ -30,7 +36,7 @@
 
 - [x] 两条编码路线都已实现从离线打包、逐位校验到融合 BF16 MMA。固定布局对比 C4、字节差分和异常旁路。熵编码对比双流、单流和联合 rANS。已运行 ZipServ 原版 GPU 内核和直接解码 ZipServ 压缩根的对照。
 - [x] 额外的 Direct12 对照在两族中层全部 12 个双变体组合的单行和 8 行均快于 cuBLAS。四变体各 16 行时，Direct12 的 WGMMA 版本为 1.095× / 1.049×，32 行为 0.883× / 0.910×。这些结果尚未经过五种子复测。[调优记录](results/decode/trial_timings.csv)
-- [x] 已在新 H20 完成 [`--confirm`](graftserve-code/kernels/README.md#历史同构建复测) 的两族五种子复测、首种子的 DRAM 计数及扩展版 1,142 项 memcheck。新环境的联合进程小规模检查未复现 715，旧环境的报错原因仍未确定。
+- [x] 已在新 H20 完成 [存档中的 `--confirm`](graftserve-code/kernels/README.md#历史实验) 的两族五种子复测、首种子的 DRAM 计数及扩展版 1,142 项 memcheck。新环境的联合进程小规模检查未复现 715，旧环境的报错原因仍未确定。
 - [x] v8 在四变体中层 Gate/Up、QKV、O、Down 各测五个种子，最低 η 为 96.34%。四类投影三层轮换 360/360、Gate/Up 长回放 12/12、附加对照 42/42 均达标。四投影连续放入同一张图，四变体和五模型共 60/60 达标，最低 95.93%。1,270 项逐位检查与原有 984 项设备回归通过，memcheck、synccheck 和 racecheck 均为零错误。
 - [x] **统一布局覆盖 K=2–5。** 每族 4、6、4、1 种组合，测四类投影与每模型 1、2、4、8 行及两种反向的 8 行和 1 行混合。覆盖不同槽位顺序、输入更新和未入选差分被改写的检查。单投影中层、三层轮换、持续回放和连续图分别计分。
 - [ ] **Base + 1（K=2）**。直接提交 674/960 达标，原单图主表 467/960。Qwen3 单行 `01:1` Gate/Up 直接提交 87.776 µs，η 中位数 95.02%，3/5 达标。优先处理双路 O，直接提交 57/240 达标。
@@ -52,6 +58,8 @@
 - [ ] 4–8 卡集群 + 模拟器全量评测（对比 vLLM / gKSM / ZipServ / ServerlessLLM / DeltaZip），完成 Decode+Prefill 微基准、4 段消融与大尺寸泛化。
 
 ## 3. 已完成验证
+
+- [x] **清理后主线回归。** 在 H20 容器新目录核对 51 个文件指纹并从头编译。47 项算子 CPU 测试、116 项独立 Direct12 / Dense MMA / cuBLAS 检查、1,270 项 Joint 逐位检查、498 张图上的 3,629 项 Subset 检查全部通过。另在本地通过 8 项离线压缩测试。真实权重回归使用 `subset_bench.py --out both/results.jsonl --k 1 2 3 4 5 --rows 1 8 --controls --warmup 3 --samples 7`，两族中层四类投影共 256 个用例、784 条记录。Qwen3 第 18 层 O 的 Joint、Subset 和两种启动方式的报告均可生成。ZipServ 通过 Gate/Up 四变体 1 行和 8 行测试。短测只验证功能，性能数据沿用原实验。
 
 - [x] [H20 基座和任意变体子集](results/decode/subset/README.md)已通过 106 项 CPU 单元测试、7,663 项 GPU 检查。memcheck、synccheck、racecheck 各跑 111 张图、725 项检查，均无错误。原始计时、Nsight CSV、命令和源码归档为本地 `gpu-runs/graftserve-h20-subset-20261223.tar.gz`。在空目录解压后运行 `bash verify.sh`，已核对 219 个文件指纹和全部八张表。
 

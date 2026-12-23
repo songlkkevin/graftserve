@@ -1,5 +1,7 @@
 # GraftServe 实验记录
 
+> 第 7–11 节保留测量时的配置和结果。清理前的实现、分离布局对照和诊断工具在代码子模块 `decompress-kernel`（`20f335e`）。从父仓库执行 `git -C graftserve-code show decompress-kernel:kernels/README.md` 可查看历史命令。当前支持的算子和测试见[主线说明](../graftserve-code/kernels/README.md)。
+
 <a id="同族模型两两-t2-与-rans-全层差分"></a>
 
 ## 1. 同族模型两两差分
@@ -193,7 +195,7 @@ python graftserve-code/experiments/chutes_small_models.py \
 
 > 本节保留首轮 WorkBuddy 结果。当前实现、容量与 H20 时延见[第 8 节](#8-direct12-基座与-u8s-差分)。不跨软件环境拼接加速比。
 
-[算子与复现](../graftserve-code/kernels/README.md) · [主实验计时](../results/decode/timings.csv) · [五轮复测](../results/decode/repeats.csv) · [硬件计数器](../results/decode/traffic.csv) · [后续调优](../results/decode/trial_timings.csv) · [逐矩阵字节数](../results/decode/rates.csv) · [分层容量](../results/decode/capacity.csv)
+[历史实验入口](../graftserve-code/kernels/README.md#历史实验) · [主实验计时](../results/decode/timings.csv) · [五轮复测](../results/decode/repeats.csv) · [硬件计数器](../results/decode/traffic.csv) · [后续调优](../results/decode/trial_timings.csv) · [逐矩阵字节数](../results/decode/rates.csv) · [分层容量](../results/decode/capacity.csv)
 
 **2026-12-22，单卡，TP=1。** 两条路线均已完成真实 BF16 权重打包、逐位恢复和在寄存器内融合乘加。当前建议保留 ULP 字节差分做共享存储，给小 K 和异常密集层保留独立压缩的选项。熵编码适合冷权重。现有 rANS 投影的解码开销还抵消了节省的读量。没有达到所有 K 和行数均快于原生 BF16 的目标。
 
@@ -249,7 +251,7 @@ G=1 时改变 CTA 次序就能把根的 DRAM 读取压到接近一份，符合 L
 
 **ZipServ 对照**固定在 [f69cea9](https://github.com/xxyux/ZipServ/tree/f69cea959005222bed64fc847bc3fcdcca32a904)。调用上游三位图 GPU 还原和 MM 内核。CUDA 12.1 兼容改动限于 CPU 打包时读取 BF16 位模式。上游 MM 的最小行数为 8，补行和复制计时，split 部分和采用 BF16。先在 Qwen3 扫描 split 1、2、4、8、16，主表固定 8。原生 8 行时，ZipServ×4 为 1351.1 / 1546.6 µs。这里只比较这一版本和形状，不代表所有独立压缩算子。
 
-另一个对照将上游压缩根直接接入[自研解码器](../graftserve-code/kernels/zip_root.cuh)。沿用 64×64 块内的分区索引、三个指数位图和两条数据流。每个 warp 用 popcount 和前缀和定位普通值与例外，再把恢复的 BF16 对交给 MMA。Qwen3 根从 201.33 MB 降至 142.90 MB，G=4 同用通用 U8S 时，BF16 根的 433.5 µs 增至 961.9 µs。Llama 同组从 728.0 增至 1370.1 µs。压缩根能省读量，当前直接解析位图的成本较高。
+另一个对照将上游压缩根直接接入自研解码器（存档 `kernels/zip_root.cuh`）。沿用 64×64 块内的分区索引、三个指数位图和两条数据流。每个 warp 用 popcount 和前缀和定位普通值与例外，再把恢复的 BF16 对交给 MMA。Qwen3 根从 201.33 MB 降至 142.90 MB，G=4 同用通用 U8S 时，BF16 根的 433.5 µs 增至 961.9 µs。Llama 同组从 728.0 增至 1370.1 µs。压缩根能省读量，当前直接解析位图的成本较高。
 
 ### 后续调优与回退边界
 
@@ -262,7 +264,7 @@ G=1 时改变 CTA 次序就能把根的 DRAM 读取压到接近一份，符合 L
 | 16 | WGMMA 64 列 U8 | 233.8 / 256.1 | 1.095× | 288.1 / 302.2 | 1.049× |
 | 32 | WGMMA 64 列 U8 | 305.3 / 269.6 | 0.883× | 352.4 / 320.7 | 0.910× |
 
-输入按原始 BF16 直接异步搬到共享内存，WGMMA 的四个 warp 共享 X。实现见 [hopper.cu](../graftserve-code/kernels/hopper.cu)，矩阵描述符遵循 [NVIDIA PTX ISA](https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#asynchronous-warpgroup-level-matrix-shared-memory-layout-matrix-descriptor)。表中调优点各采样 31 次，side12 各采样 51 次，另有参数扫描，尚无配套硬件计数器和五种子复测。
+输入按原始 BF16 直接异步搬到共享内存，WGMMA 的四个 warp 共享 X。实现见 存档 `kernels/hopper.cu`，矩阵描述符遵循 [NVIDIA PTX ISA](https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#asynchronous-warpgroup-level-matrix-shared-memory-layout-matrix-descriptor)。表中调优点各采样 31 次，side12 各采样 51 次，另有参数扫描，尚无配套硬件计数器和五种子复测。
 
 **共享根要达到什么带宽才能追平独立压缩？** 固定 `load` 单行 S4 U8，用同轮 cuBLAS 标定。Direct12 在两族的 η 为 97.0% / 95.8%。对任一候选，追平所需的 η 等于其带宽目标时间除以 Direct12 实测时间。以下均为逻辑字节换算。
 
@@ -314,7 +316,7 @@ ZipServ 另用上游 CPU 打包函数编码 1,360 个投影，独立解码器逐
 
 ## 8. Direct12 基座与 U8S 差分
 
-[实现与复现](../graftserve-code/kernels/README.md#direct12-基座与-u8s-差分) · [容量与位宽](../results/decode/r12/widths.csv) · [活跃模型组合](../results/decode/r12/workloads.csv) · [五轮复测](../results/decode/r12/repeats.csv) · [逐项计时](../results/decode/r12/timings.csv) · [实测 DRAM 读写](../results/decode/r12/traffic.csv)
+[分离布局存档](../graftserve-code/kernels/README.md#历史实验) · [容量与位宽](../results/decode/r12/widths.csv) · [活跃模型组合](../results/decode/r12/workloads.csv) · [五轮复测](../results/decode/r12/repeats.csv) · [逐项计时](../results/decode/r12/timings.csv) · [实测 DRAM 读写](../results/decode/r12/traffic.csv)
 
 **在线 Decode 采用共享 Direct12 基座和普通 8 位 U8S。** Direct12 精确恢复基座，因此压缩基座不改变任何变体的差分。四个变体都活跃时，若基座也有请求，可以在同一组寄存器里使用已经还原的基座权重，再计算一份输出。这个场景的时间收益最大。基座没有请求时仍需读完整基座，小并发会吃亏。
 
@@ -544,7 +546,7 @@ Qwen3 第 18 层与 Llama 第 16 层，种子 8501–8505，每个方法预热 2
 
 四投影连续图在种子 8701–8703 下按 QKV、O、Gate/Up、Down 的顺序回放，四组输入独立。K=2、3、4、5 分别通过 77/144、150/216、74/144、27/36。未包含注意力、激活、残差、KV 缓存或服务调度，不能换算成 vLLM 吞吐。Gate/Up 长回放用种子 8801–8803。两类实验均先预热 30 次。长回放的 149 个通过用例中，Qwen3 占 4 个，Llama 占 145 个。
 
-按同一组 1,001 次回放中的[首尾各 101 次](../graftserve-code/kernels/diagnostics/replay_drift.py)分别计算，Gate/Up 的 η 中位数从 94.33% 降至 93.08%，达标数从 217/540 降至 145/540。配对的 cuBLAS P50 增幅中位数为 1.05%，融合为 2.41%。Qwen3 的融合 P50 增幅中位数为 2.94%，Llama 为 2.27%。主表保留每组全部 1,001 次。
+按同一组 1,001 次回放中的首尾各 101 次（存档 `kernels/diagnostics/replay_drift.py`）分别计算，Gate/Up 的 η 中位数从 94.33% 降至 93.08%，达标数从 217/540 降至 145/540。配对的 cuBLAS P50 增幅中位数为 1.05%，融合为 2.41%。Qwen3 的融合 P50 增幅中位数为 2.94%，Llama 为 2.27%。主表保留每组全部 1,001 次。
 
 ### 单投影直接提交
 
