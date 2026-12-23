@@ -1,14 +1,14 @@
 # GraftServe 当前进度与交接清单 (HANDOFF)
 
-> 更新：2026-12-22 ｜ 目标：**NSDI '28 Spring（预计 2027.04 中下旬）**
+> 2026-12-23 更新 ｜ **NSDI '28 Spring（预计 2027.04 中下旬）**
 
-[H20 融合实验](docs/EXPERIMENTS.md#7-h20-共享基座的-decode-融合投影) · [算子复现](graftserve-code/kernels/README.md) · [逐对压缩率](results/compression.csv) · [选根对比](docs/EXPERIMENTS.md#1-同族模型两两差分) · [压缩复现](graftserve-code/compression/README.md)
+[H20 基座与任意变体](docs/EXPERIMENTS.md#10-h20-基座与任意变体子集) · [算子复现](graftserve-code/kernels/README.md#基座和任意变体子集) · [逐对压缩率](results/compression.csv) · [选根对比](docs/EXPERIMENTS.md#1-同族模型两两差分) · [压缩复现](graftserve-code/compression/README.md)
 
 ## 1. 当前结论
 
 1. **目标**是无损并发服务同基座的微调模型。全量微调时，页级精确去重通常低于 1%。
 2. **变换**采用 T2（单调 ULP 模减 + ZigZag）。固定 rANS-64，相对 BitX 的整模型平均差分在 Qwen3 和 Llama 上分别减少 10.80% 和 8.94%。40 个有向模型对均为 T2 + ANS 最小，其次是 BitX + ANS，再次是 T2 + C4。
-3. **在线算子**已在 H20 上跑通定长 ULP 与多种 rANS 的解压、恢复和融合投影。共享根优先尝试 U8S 与按 tile 相邻调度。中层 Gate/Up 四变体各一行时达到 cuBLAS 有效带宽的 91.3% / 93.9%。rANS 适合冷权重。小 K 优先评估独立压缩 Direct12。[五轮复测](results/decode/repeats.csv)
+3. **在线算子目标**是用[统一权重内存布局](docs/KERNEL_GOALS.md#统一权重内存布局)服务 **Base + 任意非空变体子集**。基座与每个入选变体都有真实请求，各自的行数可以不同。已复用 [v8 联合布局](graftserve-code/kernels/joint.cu)的常驻字节，[选择性内核](graftserve-code/kernels/subset.cu)按需读取差分。原 v8 的固定组合执行路径仍可作对照。[早期分离布局计时](results/decode/r12/timings.csv) · [v8 计时](results/decode/joint/timings.csv)
 4. **常驻与读量**按全部线性层核算。改用一份共享 Direct12 基座加四份 U8S，Qwen3 / Llama 五模型从 BF16 根的 44.65 / 51.13 GB 降至 41.42 / 47.86 GB。独立 Direct12 为 53.30 / 53.39 GB。低并发时仍须计入整份基座，常驻优势不保证单次投影少读。未测全模型服务时延。[逐投影字节](results/decode/rates.csv) · [分层容量](results/decode/capacity.csv)
 5. **单卡选根**保留 Depth-1。Qwen3 优先用官方后训练版，Llama 优先用 Instruct。无中间缓存时，单目标直接恢复所需差分最少。只考虑五模型存储时，Llama 的多层树能再节省 9.62% 的 T2 + ANS 差分字节。
 
@@ -16,16 +16,32 @@
 
 ### P0（Gate 1，目标 01/01）在线解压与 Decode 融合
 
-**12 月 22 日第二轮主线是 Direct12 基座 + U8S。** 基座按 12 位主码与异常区无损恢复后再加差分，不再做预测基座。WeTerm 的 H20 使用 CUDA 12.8，前一轮数据单独保留。全层 10,064 条记录都已逐位验证。固定宽度中 Qwen3 的 7 位、Llama 的 9 位容量最低，8 位在中层的解压更快。新内核按两个变体一组，预读下一组主码，同时消费本组的异常、输入与权重。H20 写回版已通过 624 项检查，统一流水线与多种子计时待核验。
+**仅基座 K=1 已接入。** `bank.prepare_subset([x0], ids=[0])` 直接使用同一份联合权重，覆盖四类投影和 1–8 行输入，无需重打包或全局输入工作区。H20 两族中层直接提交五轮的加速中位数为 1.244×，125/160 快于 cuBLAS，115/160 同时达到理想值的 80% 且严格超过 1.2×。O 仅 5/40 快于 cuBLAS，Llama 8 行 Down 未超过 1.2×。后续优先看这两处。K=1 单列，原 K=2–5 数据保持不变。[实现](graftserve-code/kernels/subset.cu) · [计时](results/decode/base_only/launch.csv) · [读量](results/decode/base_only/traffic.csv)
 
-[算子目标](docs/KERNEL_GOALS.md)以 Decode 为主，按同卡受带宽限制的 `cuBLAS×K` 标定目标时间。冻结版 U8S 四变体各一行时，Qwen3 第 18 层为 219.0 对 251.0 µs，Llama 第 16 层为 290.1 对 294.0 µs。Llama 后续编译版有约 1%–2% 的回退，按持平处理。**Gate 1 尚未全面达标。**
+**12 月 23 日主线。** 按[下一轮 Decode 计划](docs/KERNEL_GOALS.md#下一轮-decode-计划)从 Base + 1 个变体逐级优化到 Base + 4 个变体。K 为含基座的活跃模型总数，按同卡 `cuBLAS×K` 有效带宽的 95% 逐用例验收。暂停 A8 及异常区压缩。
+
+**每个投影只打包一次。** 一份 Direct12 基座和四份 U8S 差分常驻，按请求读取入选差分。允许按 K 特化 kernel，所有组合共用同一布局，不为组合重排或复制权重。每族 15 种组合分别验收。
+
+**H20 单卡进展。** `make subset` 和 [`Joint.prepare_subset(x, ids=...)`](graftserve-code/kernels/README.md#基座和任意变体子集) 已支持 K=2–5。单独调用一次投影时直接复用 `cmd()`。在[同流、同地址五轮对照](results/decode/subset/launch5.csv)中，直接提交的 3,600 组 P50 和 P95 都比单独启动一张图低，P50 缩短中位数 5.216 µs。与同模式 cuBLAS 相比，直接提交 3,600/3,600 更快，加速中位数 1.538×，最低 1.248×。3,018/3,600 达到 95% 有效带宽，584/720 个用例五轮均达标。五模型基座 8 行、变体各 1 行时，O 已免去 320 KiB 临时输入。84 个编译实例无寄存器溢出。
+
+**各模式分别计分。** 原单图主表中层加速中位数 1.446×，1,988/3,600 达标，366/720 个用例五轮均达标。单图同轮对照 720/720 快于分离布局，711/720 快于独立 Direct12。Nsight 不清缓存应用重放时，634/720 的硬件带宽比达到 95%，实测读量与基座、入选差分和输入的预算相差不到 0.6%。硬件计数独立列出。[实验记录](docs/EXPERIMENTS.md#10-h20-基座与任意变体子集) · [实测读写](results/decode/subset/traffic.csv)
+
+**本轮优先通用路径。** 首、中、末层轮换 10,754/10,800 快于 cuBLAS，46 组慢例全部为 Qwen3 第 35 层基座与 Dolci 双路，Gate/Up 占 30 组，O 占 16 组。两者差分旁路比例均超过 99.85%。这些结果计入统计，暂不为单个模型或层增加专用分支。连续四投影 540/540 快于 cuBLAS，中位数 1.435×，四组输入相互独立。尚未验证真实服务端到端吞吐。[逐种子结果](results/decode/subset/cases.csv) · [图启动诊断](results/decode/subset/span.csv)
 
 - [x] 两条编码路线都已实现从离线打包、逐位校验到融合 BF16 MMA。固定布局对比 C4、字节差分和异常旁路。熵编码对比双流、单流和联合 rANS。已运行 ZipServ 原版 GPU 内核和直接解码 ZipServ 压缩根的对照。
 - [x] 额外的 Direct12 对照在两族中层全部 12 个双变体组合的单行和 8 行均快于 cuBLAS。四变体各 16 行时，Direct12 的 WGMMA 版本为 1.095× / 1.049×，32 行为 0.883× / 0.910×。这些结果尚未经过五种子复测。[调优记录](results/decode/trial_timings.csv)
 - [x] 已在新 H20 完成 [`--confirm`](graftserve-code/kernels/README.md#历史同构建复测) 的两族五种子复测、首种子的 DRAM 计数及扩展版 1,142 项 memcheck。新环境的联合进程小规模检查未复现 715，旧环境的报错原因仍未确定。
-- [ ] 固定共享 Direct12 + U8S 内核的参数，复测两族单行、非等长和多行，比较 DRAM 实测读写量与同输入 cuBLAS 和独立 Direct12。确认紧凑异常区的速度代价。
-- [ ] 实测 K=3 与按矩阵选格式的调度。优先处理 Qwen3 第 35 层 Dolci 的 Gate/Up、Down、O。只保留一份变体，另计首次物化和切换代价。补测第 2 层 Gate/Up 的 ZipServ 指数选档，该分支目前只有 CPU 校验。
-- [ ] 测试八个不同变体的真实组合。现有 K=8 是四个变体各复制一份，使用独立缓冲区和输入，只能作压力测试。
+- [x] v8 在四变体中层 Gate/Up、QKV、O、Down 各测五个种子，最低 η 为 96.34%。四类投影三层轮换 360/360、Gate/Up 长回放 12/12、附加对照 42/42 均达标。四投影连续放入同一张图，四变体和五模型共 60/60 达标，最低 95.93%。1,270 项逐位检查与原有 984 项设备回归通过，memcheck、synccheck 和 racecheck 均为零错误。
+- [x] **统一布局覆盖 K=2–5。** 每族 4、6、4、1 种组合，测四类投影与每模型 1、2、4、8 行及两种反向的 8 行和 1 行混合。覆盖不同槽位顺序、输入更新和未入选差分被改写的检查。单投影中层、三层轮换、持续回放和连续图分别计分。
+- [ ] **Base + 1（K=2）**。直接提交 674/960 达标，原单图主表 467/960。Qwen3 单行 `01:1` Gate/Up 直接提交 87.776 µs，η 中位数 95.02%，3/5 达标。优先处理双路 O，直接提交 57/240 达标。
+- [ ] **Base + 2（K=3）**。直接提交 1,344/1,440 达标，原单图主表 840/1,440。优先处理 Gate/Up。
+- [ ] **Base + 3（K=4）**。直接提交 776/960 达标，原单图主表 515/960。关注基座 1 行、变体各 8 行的 O 和 Gate/Up。
+- [ ] **Base + 4（K=5）**。直接提交 224/240 达标，原单图主表 166/240。保留基座 8 行、其余各 1 行的专门路径，继续检查反向混合与等长 8 行。
+
+**后续扩展，排在上述四个阶段之后。**
+
+- [ ] [仅三个变体活跃的历史计时](docs/EXPERIMENTS.md#8-direct12-基座与-u8s-差分)保留作参考。若后续扩展到按矩阵选格式的调度，按基座也有请求的口径实测，只保留一份变体，另计首次物化和切换代价。补测第 2 层 Gate/Up 的 ZipServ 指数选档，该分支目前只有 CPU 校验。
+- [ ] 扩大模型家族后，测试基座和更多不同变体同时有请求的真实组合。历史 `K=8` 用四个变体各复制一份，使用独立缓冲区和输入，仅作压力测试。
 
 ### P1（Gate 2，目标 01/29）：Prefill/Decode 全算子 + 单卡 vLLM 引擎
 - [ ] 补齐 **大 M 的 Prefill 及混合批次** 融合 Grouped GEMM，与 Decode 算子封装为统一 Dispatch。
@@ -37,6 +53,9 @@
 
 ## 3. 已完成验证
 
+- [x] [H20 基座和任意变体子集](results/decode/subset/README.md)已通过 106 项 CPU 单元测试、7,663 项 GPU 检查。memcheck、synccheck、racecheck 各跑 111 张图、725 项检查，均无错误。原始计时、Nsight CSV、命令和源码归档为本地 `gpu-runs/graftserve-h20-subset-20261223.tar.gz`。在空目录解压后运行 `bash verify.sh`，已核对 219 个文件指纹和全部八张表。
+
+- [x] [H20 联合布局](docs/EXPERIMENTS.md#9-h20-四变体联合布局)逐位核对两族首、中、末层的四类投影，共 120 个投影矩阵、6,165,626,880 个 BF16 权重。v8 代码、计时和日志在本地 `gpu-runs/graftserve-h20-joint-v8-events-20261223.tar.gz`。v7 的 Nsight 应用重放 120/120 组实测显存带宽达到目标，最低 95.30%，保存在 `gpu-runs/graftserve-h20-joint-v7-20261223.tar.gz`。两份归档分别解压后运行 `bash verify.sh`。第 8 节单独保留 WeTerm 全层 10,064 条压缩记录与五种子计时。
 - [x] sgpu03 仅用 CPU 校验 68 层、1,088 组变体投影的 12 种布局和 272 组根的两种布局。另逐位验证 1,360 个 ZipServ 投影，十个重叠投影的缓冲区和参数与 H20 一致。
 - [x] WorkBuddy 的 H20 核验 210 份真实投影切片。主实验 586 条计时与 436 组硬件记录，扩展调优 788 条计时。轮换 24 个投影时，U8S 单行快于 cuBLAS 的有 21 个，8 行有 14 个。
 - [x] 两族各五个服务模型，全部 40 个方向独立编码。T2 + ANS、T2 + C4 和 BitX + ANS 各通过 9,600 个矩阵的逐位还原校验。只保留最新的整模型和线性层 bpw。

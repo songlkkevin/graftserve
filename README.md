@@ -33,7 +33,15 @@ cd graftserve
 
 ## GPU 实验
 
-[当前 H20 Decode 实验](docs/EXPERIMENTS.md#8-direct12-基座与-u8s-差分)使用共享 Direct12 基座和无损 U8S 差分，在寄存器中还原权重并完成投影。[代码和复现](graftserve-code/kernels/README.md) · [位宽与容量](results/decode/r12/widths.csv) · [五轮复测](results/decode/r12/repeats.csv) · [实测 DRAM 读写](results/decode/r12/traffic.csv)
+**[仅基座 Decode](docs/EXPERIMENTS.md#11-h20-联合布局仅基座)** 可在同一份联合权重上调用 `bank.prepare_subset([x0], ids=[0])`。H20 两族中层直接提交加速中位数 1.244×，O 投影仍有回退。[分项结果](results/decode/base_only/launch.csv)
+
+**[当前 Decode 优化目标](docs/KERNEL_GOALS.md#统一权重内存布局)** 是用一套统一的权重内存布局服务基座和任意 1–4 个同族变体。基座与入选变体各有请求。所有组合复用同一份常驻权重，允许按活跃模型数 K（含基座）特化 kernel，逐组合验证整组投影有效带宽能否达到同卡 `cuBLAS×K` 的 95%。
+
+**[基座加任意变体子集](docs/EXPERIMENTS.md#10-h20-基座与任意变体子集)** 已覆盖每族 15 种组合和 6 种请求行数。H20 上单独执行一次投影时，直接复用准备好的命令。两族中层五轮 3,600/3,600 快于同模式 cuBLAS，加速中位数 **1.538×**，3,018 组达到 95% 有效带宽。逐投影单图回放的原始主表加速中位数为 1.446×。均为算子微基准，尚未测端到端服务吞吐。[调用与复现](graftserve-code/kernels/README.md#基座和任意变体子集) · [直接提交与图回放](results/decode/subset/launch5.csv) · [逐种子统计](results/decode/subset/README.md)
+
+[H20 Decode 实验](docs/EXPERIMENTS.md#9-h20-四变体联合布局)使用 Direct12 基座和四份 U8S 差分。四变体各一行时，Qwen3 / Llama 中层 Gate/Up 的有效带宽为同卡 cuBLAS 的 **100.89% / 101.38%**，耗时缩短 27% / 14%。四类投影的 200 组四变体配对均达到 95%。基座同时有请求时，五模型共 189/200 组达到目标，11 组差距都出现在每模型 8 行。[代码和复现](graftserve-code/kernels/README.md#四变体联合布局) · [计时](results/decode/joint/timings.csv) · [连续四投影](results/decode/joint/stack.csv) · [v7 实测 DRAM](results/decode/joint/traffic_v7.csv)
+
+[分离布局](docs/EXPERIMENTS.md#8-direct12-基座与-u8s-差分)保留[位宽与容量](results/decode/r12/widths.csv)、[五轮复测](results/decode/r12/repeats.csv)和[实测 DRAM 读写](results/decode/r12/traffic.csv)。
 
 [首轮实验](docs/EXPERIMENTS.md#7-h20-共享基座的-decode-融合投影)保留定长 ULP、rANS、独立压缩与 ZipServ 对照。
 
