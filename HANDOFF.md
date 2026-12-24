@@ -1,20 +1,20 @@
 # GraftServe 当前进度与交接清单 (HANDOFF)
 
-> 2026-12-23 更新 ｜ **NSDI '28 Spring（预计 2027.04 中下旬）**
+> 2026-12-24 更新 ｜ **NSDI '28 Spring（预计 2027.04 中下旬）**
 
 [H20 基座与任意变体](docs/EXPERIMENTS.md#10-h20-基座与任意变体子集) · [算子复现](graftserve-code/kernels/README.md#基座和任意变体子集) · [逐对压缩率](results/compression.csv) · [选根对比](docs/EXPERIMENTS.md#1-同族模型两两差分) · [压缩复现](graftserve-code/compression/README.md)
 
 ## 代码分支与复现
 
-- `main` 的 [Decode 代码](graftserve-code/kernels/README.md)维护同一联合布局的 Base-only、Subset 和 Joint，另有 cuBLAS BF16、同序 Dense MMA、独立 Direct12 和可选 ZipServ 对照。仅 1–3 个变体有请求时，主线没有对应的联合算子。不要把独立打包的 Direct12 计作共享布局的回退。
+- `main` 的 [Decode 代码](graftserve-code/kernels/README.md)按职责拆分。[codec/](graftserve-code/kernels/codec/) 负责打包和布局，[decode/](graftserve-code/kernels/decode/) 通过 `from decode import Engine`、`bank = engine.pack(base, variants)` 和 `bank.prepare_decode(xs, ids=ids)` 统一处理 17 种组合。仅基座走 Selective 的 K=1 特化，四变体走 Full，五模型按形状和行数选择路径。[baselines/](graftserve-code/kernels/baselines/) 包含 cuBLAS BF16、同序 Dense MMA、独立 Direct12 和可选 ZipServ 对照。仅 1–3 个变体有请求时，主线没有对应的联合算子。不要把独立打包的 Direct12 计作共享布局的回退。
 - 主仓库 `decompress-kernel`（`3466eab`）固定子模块同名分支的 `20f335e`。分离布局、在线熵编码、位宽与 WGMMA 探索、旧诊断和报告脚本均可从这里取回。离线 `compression/` 和实验 CSV 继续保留。下文历史验证数量对应各自的实验版本。
-- 从根目录执行 `make -C graftserve-code/kernels test-cpu`。H20 使用新的 `BUILD` 目录运行 `make -C graftserve-code/kernels -j3 test`。清理后的 `decode.so` 导出 `gs_reference`，与原库不能混用。
+- 从根目录执行 `make -C graftserve-code/kernels test-cpu`。进入 `graftserve-code/kernels/` 后以 `python3 -B -m benchmarks.<模块名>` 运行计时和报告脚本。H20 使用新的 `BUILD` 目录运行 `make -C graftserve-code/kernels -j3 test`。清理后的 `decode.so` 导出 `gs_reference`，与原库不能混用。
 
 ## 1. 当前结论
 
 1. **目标**是无损并发服务同基座的微调模型。全量微调时，页级精确去重通常低于 1%。
 2. **变换**采用 T2（单调 ULP 模减 + ZigZag）。固定 rANS-64，相对 BitX 的整模型平均差分在 Qwen3 和 Llama 上分别减少 10.80% 和 8.94%。40 个有向模型对均为 T2 + ANS 最小，其次是 BitX + ANS，再次是 T2 + C4。
-3. **在线算子目标**是用[统一权重内存布局](docs/KERNEL_GOALS.md#统一权重内存布局)服务 **Base + 任意非空变体子集**。基座与每个入选变体都有真实请求，各自的行数可以不同。已复用 [v8 联合布局](graftserve-code/kernels/joint.cu)的常驻字节，[选择性内核](graftserve-code/kernels/subset.cu)按需读取差分。原 v8 的固定组合执行路径仍可作对照。[早期分离布局计时](results/decode/r12/timings.csv) · [v8 计时](results/decode/joint/timings.csv)
+3. **在线算子目标**是用[统一权重内存布局](docs/KERNEL_GOALS.md#统一权重内存布局)服务 **Base + 任意非空变体子集**。基座与每个入选变体都有真实请求，各自的行数可以不同。已复用 [v8 联合布局](graftserve-code/kernels/codec/layout.cu)的常驻字节，[选择性内核](graftserve-code/kernels/decode/selective.cu)按需读取差分。[Full](graftserve-code/kernels/decode/full.cu) 保留 v8 固定组合路径，可用 `bank.prepare_full` 强制选择。[早期分离布局计时](results/decode/r12/timings.csv) · [v8 计时](results/decode/joint/timings.csv)
 4. **常驻与读量**按全部线性层核算。改用一份共享 Direct12 基座加四份 U8S，Qwen3 / Llama 五模型从 BF16 根的 44.65 / 51.13 GB 降至 41.42 / 47.86 GB。独立 Direct12 为 53.30 / 53.39 GB。低并发时仍须计入整份基座，常驻优势不保证单次投影少读。未测全模型服务时延。[逐投影字节](results/decode/rates.csv) · [分层容量](results/decode/capacity.csv)
 5. **单卡选根**保留 Depth-1。Qwen3 优先用官方后训练版，Llama 优先用 Instruct。无中间缓存时，单目标直接恢复所需差分最少。只考虑五模型存储时，Llama 的多层树能再节省 9.62% 的 T2 + ANS 差分字节。
 
@@ -22,13 +22,13 @@
 
 ### P0（Gate 1，目标 01/01）在线解压与 Decode 融合
 
-**仅基座 K=1 已接入。** `bank.prepare_subset([x0], ids=[0])` 直接使用同一份联合权重，覆盖四类投影和 1–8 行输入，无需重打包或全局输入工作区。H20 两族中层直接提交五轮的加速中位数为 1.244×，125/160 快于 cuBLAS，115/160 同时达到理想值的 80% 且严格超过 1.2×。O 仅 5/40 快于 cuBLAS，Llama 8 行 Down 未超过 1.2×。后续优先看这两处。K=1 单列，原 K=2–5 数据保持不变。[实现](graftserve-code/kernels/subset.cu) · [计时](results/decode/base_only/launch.csv) · [读量](results/decode/base_only/traffic.csv)
+**仅基座 K=1 已接入。** `bank.prepare_decode([x0], ids=[0])` 直接使用同一份联合权重，覆盖四类投影和 1–8 行输入，无需重打包或全局输入工作区。H20 两族中层直接提交五轮的加速中位数为 1.244×，125/160 快于 cuBLAS，115/160 同时达到理想值的 80% 且严格超过 1.2×。O 仅 5/40 快于 cuBLAS，Llama 8 行 Down 未超过 1.2×。后续优先看这两处。K=1 单列，原 K=2–5 数据保持不变。[实现](graftserve-code/kernels/decode/selective.cu) · [计时](results/decode/base_only/launch.csv) · [读量](results/decode/base_only/traffic.csv)
 
 **12 月 23 日主线。** 按[下一轮 Decode 计划](docs/KERNEL_GOALS.md#下一轮-decode-计划)从 Base + 1 个变体逐级优化到 Base + 4 个变体。K 为含基座的活跃模型总数，按同卡 `cuBLAS×K` 有效带宽的 95% 逐用例验收。暂停 A8 及异常区压缩。
 
 **每个投影只打包一次。** 一份 Direct12 基座和四份 U8S 差分常驻，按请求读取入选差分。允许按 K 特化 kernel，所有组合共用同一布局，不为组合重排或复制权重。每族 15 种组合分别验收。
 
-**H20 单卡进展。** `make subset` 和 [`Joint.prepare_subset(x, ids=...)`](graftserve-code/kernels/README.md#基座和任意变体子集) 已支持 K=2–5。单独调用一次投影时直接复用 `cmd()`。在[同流、同地址五轮对照](results/decode/subset/launch5.csv)中，直接提交的 3,600 组 P50 和 P95 都比单独启动一张图低，P50 缩短中位数 5.216 µs。与同模式 cuBLAS 相比，直接提交 3,600/3,600 更快，加速中位数 1.538×，最低 1.248×。3,018/3,600 达到 95% 有效带宽，584/720 个用例五轮均达标。五模型基座 8 行、变体各 1 行时，O 已免去 320 KiB 临时输入。84 个编译实例无寄存器溢出。
+**H20 单卡进展。** `make` 和 [`bank.prepare_decode(x, ids=...)`](graftserve-code/kernels/README.md#基座和任意变体子集) 已支持 K=2–5。单独调用一次投影时直接复用 `cmd()`。在[同流、同地址五轮对照](results/decode/subset/launch5.csv)中，直接提交的 3,600 组 P50 和 P95 都比单独启动一张图低，P50 缩短中位数 5.216 µs。与同模式 cuBLAS 相比，直接提交 3,600/3,600 更快，加速中位数 1.538×，最低 1.248×。3,018/3,600 达到 95% 有效带宽，584/720 个用例五轮均达标。五模型基座 8 行、变体各 1 行时，O 已免去 320 KiB 临时输入。84 个编译实例无寄存器溢出。
 
 **各模式分别计分。** 原单图主表中层加速中位数 1.446×，1,988/3,600 达标，366/720 个用例五轮均达标。单图同轮对照 720/720 快于分离布局，711/720 快于独立 Direct12。Nsight 不清缓存应用重放时，634/720 的硬件带宽比达到 95%，实测读量与基座、入选差分和输入的预算相差不到 0.6%。硬件计数独立列出。[实验记录](docs/EXPERIMENTS.md#10-h20-基座与任意变体子集) · [实测读写](results/decode/subset/traffic.csv)
 
@@ -59,7 +59,7 @@
 
 ## 3. 已完成验证
 
-- [x] **清理后主线回归。** 在 H20 容器新目录核对 51 个文件指纹并从头编译。47 项算子 CPU 测试、116 项独立 Direct12 / Dense MMA / cuBLAS 检查、1,270 项 Joint 逐位检查、498 张图上的 3,629 项 Subset 检查全部通过。另在本地通过 8 项离线压缩测试。真实权重回归使用 `subset_bench.py --out both/results.jsonl --k 1 2 3 4 5 --rows 1 8 --controls --warmup 3 --samples 7`，两族中层四类投影共 256 个用例、784 条记录。Qwen3 第 18 层 O 的 Joint、Subset 和两种启动方式的报告均可生成。ZipServ 通过 Gate/Up 四变体 1 行和 8 行测试。短测只验证功能，性能数据沿用原实验。
+- [x] **2026-12-24 目录和接口调整后回归。** 在 H20 容器新目录核对 67 个源码及输入文件指纹，从头编译。53 项算子 CPU 测试、116 项独立 Direct12 / Dense MMA / cuBLAS 检查、1,270 项 Full 逐位检查和 498 张图上的 3,629 项 Selective 检查全部通过。另用 README 的 K=1–5 示例核对权重地址、输出顺序及 BF16 位模式。本地通过 8 项离线压缩测试，复算的 10 份历史 CSV 与原表逐字节一致。真实权重回归使用 `python3 -Bu -m benchmarks.subset_bench --out subset/check.jsonl --k 1 2 3 4 5 --rows 1 8 --controls --warmup 3 --samples 7`，两族中层四类投影共 256 个用例、784 条记录。两族的 Subset 报告和 Qwen3 第 18 层 O 的 Joint、两种启动方式报告均可生成。ZipServ 通过 Gate/Up 四变体 1 行和 8 行测试。短测只验证功能，性能数据沿用原实验。
 
 - [x] [H20 基座和任意变体子集](results/decode/subset/README.md)已通过 106 项 CPU 单元测试、7,663 项 GPU 检查。memcheck、synccheck、racecheck 各跑 111 张图、725 项检查，均无错误。原始计时、Nsight CSV、命令和源码归档为本地 `gpu-runs/graftserve-h20-subset-20261223.tar.gz`。在空目录解压后运行 `bash verify.sh`，已核对 219 个文件指纹和全部八张表。
 

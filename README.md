@@ -33,9 +33,9 @@ cd graftserve
 
 ## GPU 实验
 
-[当前 Decode 入口](graftserve-code/kernels/README.md)包括 Base-only、Subset、Joint 和四个对照。清理前的实验代码保存在两个仓库同名的 `decompress-kernel` 分支。主仓库提交 `3466eab` 绑定代码子模块提交 `20f335e`。在父仓库执行 `git -C graftserve-code show decompress-kernel:kernels/README.md` 可查看当时的全部命令，无需切换工作区。
+[Decode](graftserve-code/kernels/README.md) 通过 `engine.pack(base, variants)` 一次打包，统一由 [`bank.prepare_decode(xs, ids=ids)`](graftserve-code/kernels/decode/dispatch.py) 选择计算路径。对照算子单独放在 [baselines/](graftserve-code/kernels/baselines/)。清理前的实验代码保存在两个仓库同名的 `decompress-kernel` 分支。主仓库提交 `3466eab` 绑定代码子模块提交 `20f335e`。在父仓库执行 `git -C graftserve-code show decompress-kernel:kernels/README.md` 可查看当时的全部命令，无需切换工作区。
 
-**[仅基座 Decode](docs/EXPERIMENTS.md#11-h20-联合布局仅基座)** 可在同一份联合权重上调用 `bank.prepare_subset([x0], ids=[0])`。H20 两族中层直接提交加速中位数 1.244×，O 投影仍有回退。[分项结果](results/decode/base_only/launch.csv)
+**[仅基座 Decode](docs/EXPERIMENTS.md#11-h20-联合布局仅基座)** 可在同一份联合权重上调用 `bank.prepare_decode([x0], ids=[0])`。H20 两族中层直接提交加速中位数 1.244×，O 投影仍有回退。[分项结果](results/decode/base_only/launch.csv)
 
 **[当前 Decode 优化目标](docs/KERNEL_GOALS.md#统一权重内存布局)** 是用一套统一的权重内存布局服务基座和任意 1–4 个同族变体。基座与入选变体各有请求。所有组合复用同一份常驻权重，允许按活跃模型数 K（含基座）特化 kernel，逐组合验证整组投影有效带宽能否达到同卡 `cuBLAS×K` 的 95%。
 
