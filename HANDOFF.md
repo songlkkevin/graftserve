@@ -6,6 +6,7 @@
 
 ## 代码分支与复现
 
+- [Direct12 + C 实验代码](graftserve-code/experiments/q8_gpu/DIRECT12_C.md)已在子模块 `8f7dede` 存档，涵盖单 FT 的 Compact 和 2–4 个 FT 的 MappedSet。当前关注常规组 S02、S04、S06、S07。此快照通过 CPU 回读和 22 个 Python 测试，未重新编译 CUDA 或运行 H20 测试。权重、样本清单和历史跑分另存。
 - `main` 的 [Decode 代码](graftserve-code/kernels/README.md)按职责拆分。[codec/](graftserve-code/kernels/codec/) 负责打包和布局，[decode/](graftserve-code/kernels/decode/) 通过 `from decode import Engine`、`bank = engine.pack(base, variants)` 和 `bank.prepare_decode(xs, ids=ids)` 统一处理 17 种组合。仅基座走 Selective 的 K=1 特化，四变体走 Full，五模型按形状和行数选择路径。[baselines/](graftserve-code/kernels/baselines/) 包含 cuBLAS BF16、同序 Dense MMA、独立 Direct12 和可选 ZipServ 对照。仅 1–3 个变体有请求时，主线没有对应的联合算子。不要把独立打包的 Direct12 计作共享布局的回退。
 - 主仓库 `decompress-kernel`（`3466eab`）固定子模块同名分支的 `20f335e`。分离布局、在线熵编码、位宽与 WGMMA 探索、旧诊断和报告脚本均可从这里取回。离线 `compression/` 和实验 CSV 继续保留。下文历史验证数量对应各自的实验版本。
 - 从根目录执行 `make -C graftserve-code/kernels test-cpu`。进入 `graftserve-code/kernels/` 后以 `python3 -B -m benchmarks.<模块名>` 运行计时和报告脚本。H20 使用新的 `BUILD` 目录运行 `make -C graftserve-code/kernels -j3 test`。清理后的 `decode.so` 导出 `gs_reference`，与原库不能混用。
