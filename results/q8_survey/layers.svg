@@ -1,0 +1,1376 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 1145" width="1170" height="1145">
+<title>Qwen3-8B linear weights. Outlier frequency and two lossless encodings by layer.</title>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="27" y="38" font-size="25" text-anchor="start" font-weight="700" fill="#132f44">Qwen3-8B   /   Outliers and lossless delta size by layer</text>
+<text x="28" y="64" font-size="15" text-anchor="start" font-weight="400" fill="#455f77">10 full fine-tunes   ·   36 layers each   ·   QKV, O, Gate/Up and Down weighted by element count</text>
+<rect x="16" y="86" width="1138" height="322" rx="2" fill="white"></rect>
+<text x="29" y="117" font-size="17" text-anchor="start" font-weight="700" fill="#132f44">Absolute ULP distance above 127</text>
+<text x="29" y="141" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">% of weights</text>
+<rect x="632" y="99" width="71" height="12" rx="2" fill="#e7f1f5"></rect>
+<text x="667" y="126" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">0–0.5</text>
+<rect x="705" y="99" width="71" height="12" rx="2" fill="#badde3"></rect>
+<text x="740" y="126" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">0.5–1</text>
+<rect x="778" y="99" width="71" height="12" rx="2" fill="#7cbbce"></rect>
+<text x="813" y="126" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">1–2</text>
+<rect x="851" y="99" width="71" height="12" rx="2" fill="#4b88b0"></rect>
+<text x="886" y="126" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">2–4</text>
+<rect x="924" y="99" width="71" height="12" rx="2" fill="#4d5f91"></rect>
+<text x="959" y="126" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">4–8</text>
+<rect x="997" y="99" width="71" height="12" rx="2" fill="#4d356b"></rect>
+<text x="1032" y="126" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">8–16</text>
+<rect x="1070" y="99" width="71" height="12" rx="2" fill="#271338"></rect>
+<text x="1105" y="126" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">≥16</text>
+<text x="29" y="163" font-size="12" text-anchor="start" font-weight="700" fill="#455f77">Sample</text>
+<text x="218" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">0</text>
+<text x="240" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">1</text>
+<text x="262" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">2</text>
+<text x="284" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">3</text>
+<text x="306" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">4</text>
+<text x="328" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">5</text>
+<text x="350" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">6</text>
+<text x="372" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">7</text>
+<text x="394" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">8</text>
+<text x="416" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">9</text>
+<text x="438" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">10</text>
+<text x="460" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">11</text>
+<text x="482" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">12</text>
+<text x="504" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">13</text>
+<text x="526" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">14</text>
+<text x="548" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">15</text>
+<text x="570" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">16</text>
+<text x="592" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">17</text>
+<text x="614" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">18</text>
+<text x="636" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">19</text>
+<text x="658" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">20</text>
+<text x="680" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">21</text>
+<text x="702" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">22</text>
+<text x="724" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">23</text>
+<text x="746" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">24</text>
+<text x="768" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">25</text>
+<text x="790" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">26</text>
+<text x="812" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">27</text>
+<text x="834" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">28</text>
+<text x="856" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">29</text>
+<text x="878" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">30</text>
+<text x="900" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">31</text>
+<text x="922" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">32</text>
+<text x="944" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">33</text>
+<text x="966" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">34</text>
+<text x="988" y="163" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">35</text>
+<text x="1050" y="163" font-size="12" text-anchor="end" font-weight="700" fill="#455f77">Mean</text>
+<text x="1138" y="163" font-size="12" text-anchor="end" font-weight="700" fill="#455f77">Peak</text>
+<text x="29" y="185" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S01</text>
+<text x="67" y="185" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">FormalMath</text>
+<rect x="208" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 0 / 22.807 % of weights</title></rect>
+<rect x="230" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 1 / 42.243 % of weights</title></rect>
+<rect x="252" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 2 / 41.568 % of weights</title></rect>
+<rect x="274" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 3 / 40.163 % of weights</title></rect>
+<rect x="296" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 4 / 22.529 % of weights</title></rect>
+<rect x="318" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 5 / 21.160 % of weights</title></rect>
+<rect x="340" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 6 / 21.548 % of weights</title></rect>
+<rect x="362" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 7 / 21.792 % of weights</title></rect>
+<rect x="384" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 8 / 22.257 % of weights</title></rect>
+<rect x="406" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 9 / 22.851 % of weights</title></rect>
+<rect x="428" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 10 / 22.291 % of weights</title></rect>
+<rect x="450" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 11 / 22.645 % of weights</title></rect>
+<rect x="472" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 12 / 23.112 % of weights</title></rect>
+<rect x="494" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 13 / 23.716 % of weights</title></rect>
+<rect x="516" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 14 / 24.021 % of weights</title></rect>
+<rect x="538" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 15 / 24.841 % of weights</title></rect>
+<rect x="560" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 16 / 25.189 % of weights</title></rect>
+<rect x="582" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 17 / 25.367 % of weights</title></rect>
+<rect x="604" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 18 / 25.740 % of weights</title></rect>
+<rect x="626" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 19 / 26.079 % of weights</title></rect>
+<rect x="648" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 20 / 26.069 % of weights</title></rect>
+<rect x="670" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 21 / 26.204 % of weights</title></rect>
+<rect x="692" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 22 / 25.918 % of weights</title></rect>
+<rect x="714" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 23 / 25.439 % of weights</title></rect>
+<rect x="736" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 24 / 25.393 % of weights</title></rect>
+<rect x="758" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 25 / 25.010 % of weights</title></rect>
+<rect x="780" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 26 / 24.807 % of weights</title></rect>
+<rect x="802" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 27 / 24.516 % of weights</title></rect>
+<rect x="824" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 28 / 24.160 % of weights</title></rect>
+<rect x="846" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 29 / 23.782 % of weights</title></rect>
+<rect x="868" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 30 / 23.502 % of weights</title></rect>
+<rect x="890" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 31 / 23.301 % of weights</title></rect>
+<rect x="912" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 32 / 22.907 % of weights</title></rect>
+<rect x="934" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 33 / 22.399 % of weights</title></rect>
+<rect x="956" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 34 / 20.855 % of weights</title></rect>
+<rect x="978" y="170" width="20" height="20" rx="2" fill="#271338"><title>S01 / layer 35 / 18.620 % of weights</title></rect>
+<text x="1050" y="185" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">25.13</text>
+<text x="1138" y="185" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">42.24</text>
+<text x="29" y="207" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S02</text>
+<text x="67" y="207" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">TradingAgentRL</text>
+<rect x="208" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 0 / 0.647 % of weights</title></rect>
+<rect x="230" y="192" width="20" height="20" rx="2" fill="#4b88b0"><title>S02 / layer 1 / 2.249 % of weights</title></rect>
+<rect x="252" y="192" width="20" height="20" rx="2" fill="#4b88b0"><title>S02 / layer 2 / 2.406 % of weights</title></rect>
+<rect x="274" y="192" width="20" height="20" rx="2" fill="#7cbbce"><title>S02 / layer 3 / 1.910 % of weights</title></rect>
+<rect x="296" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 4 / 0.813 % of weights</title></rect>
+<rect x="318" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 5 / 0.637 % of weights</title></rect>
+<rect x="340" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 6 / 0.621 % of weights</title></rect>
+<rect x="362" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 7 / 0.606 % of weights</title></rect>
+<rect x="384" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 8 / 0.602 % of weights</title></rect>
+<rect x="406" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 9 / 0.617 % of weights</title></rect>
+<rect x="428" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 10 / 0.614 % of weights</title></rect>
+<rect x="450" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 11 / 0.625 % of weights</title></rect>
+<rect x="472" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 12 / 0.631 % of weights</title></rect>
+<rect x="494" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 13 / 0.644 % of weights</title></rect>
+<rect x="516" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 14 / 0.651 % of weights</title></rect>
+<rect x="538" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 15 / 0.676 % of weights</title></rect>
+<rect x="560" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 16 / 0.687 % of weights</title></rect>
+<rect x="582" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 17 / 0.698 % of weights</title></rect>
+<rect x="604" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 18 / 0.722 % of weights</title></rect>
+<rect x="626" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 19 / 0.740 % of weights</title></rect>
+<rect x="648" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 20 / 0.743 % of weights</title></rect>
+<rect x="670" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 21 / 0.750 % of weights</title></rect>
+<rect x="692" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 22 / 0.745 % of weights</title></rect>
+<rect x="714" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 23 / 0.736 % of weights</title></rect>
+<rect x="736" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 24 / 0.732 % of weights</title></rect>
+<rect x="758" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 25 / 0.716 % of weights</title></rect>
+<rect x="780" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 26 / 0.713 % of weights</title></rect>
+<rect x="802" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 27 / 0.710 % of weights</title></rect>
+<rect x="824" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 28 / 0.713 % of weights</title></rect>
+<rect x="846" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 29 / 0.695 % of weights</title></rect>
+<rect x="868" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 30 / 0.701 % of weights</title></rect>
+<rect x="890" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 31 / 0.690 % of weights</title></rect>
+<rect x="912" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 32 / 0.686 % of weights</title></rect>
+<rect x="934" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 33 / 0.682 % of weights</title></rect>
+<rect x="956" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 34 / 0.689 % of weights</title></rect>
+<rect x="978" y="192" width="20" height="20" rx="2" fill="#badde3"><title>S02 / layer 35 / 0.716 % of weights</title></rect>
+<text x="1050" y="207" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">0.81</text>
+<text x="1138" y="207" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">2.41</text>
+<text x="29" y="229" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S03</text>
+<text x="67" y="229" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">Debug unlearn</text>
+<rect x="208" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 0 / 1.439 % of weights</title></rect>
+<rect x="230" y="214" width="20" height="20" rx="2" fill="#4d5f91"><title>S03 / layer 1 / 4.880 % of weights</title></rect>
+<rect x="252" y="214" width="20" height="20" rx="2" fill="#4d5f91"><title>S03 / layer 2 / 5.534 % of weights</title></rect>
+<rect x="274" y="214" width="20" height="20" rx="2" fill="#4d5f91"><title>S03 / layer 3 / 4.190 % of weights</title></rect>
+<rect x="296" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 4 / 1.919 % of weights</title></rect>
+<rect x="318" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 5 / 1.504 % of weights</title></rect>
+<rect x="340" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 6 / 1.525 % of weights</title></rect>
+<rect x="362" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 7 / 1.523 % of weights</title></rect>
+<rect x="384" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 8 / 1.565 % of weights</title></rect>
+<rect x="406" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 9 / 1.622 % of weights</title></rect>
+<rect x="428" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 10 / 1.612 % of weights</title></rect>
+<rect x="450" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 11 / 1.623 % of weights</title></rect>
+<rect x="472" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 12 / 1.647 % of weights</title></rect>
+<rect x="494" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 13 / 1.693 % of weights</title></rect>
+<rect x="516" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 14 / 1.732 % of weights</title></rect>
+<rect x="538" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 15 / 1.807 % of weights</title></rect>
+<rect x="560" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 16 / 1.831 % of weights</title></rect>
+<rect x="582" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 17 / 1.838 % of weights</title></rect>
+<rect x="604" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 18 / 1.885 % of weights</title></rect>
+<rect x="626" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 19 / 1.926 % of weights</title></rect>
+<rect x="648" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 20 / 1.954 % of weights</title></rect>
+<rect x="670" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 21 / 1.967 % of weights</title></rect>
+<rect x="692" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 22 / 1.945 % of weights</title></rect>
+<rect x="714" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 23 / 1.891 % of weights</title></rect>
+<rect x="736" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 24 / 1.850 % of weights</title></rect>
+<rect x="758" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 25 / 1.795 % of weights</title></rect>
+<rect x="780" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 26 / 1.783 % of weights</title></rect>
+<rect x="802" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 27 / 1.759 % of weights</title></rect>
+<rect x="824" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 28 / 1.762 % of weights</title></rect>
+<rect x="846" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 29 / 1.746 % of weights</title></rect>
+<rect x="868" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 30 / 1.737 % of weights</title></rect>
+<rect x="890" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 31 / 1.735 % of weights</title></rect>
+<rect x="912" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 32 / 1.723 % of weights</title></rect>
+<rect x="934" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 33 / 1.733 % of weights</title></rect>
+<rect x="956" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 34 / 1.674 % of weights</title></rect>
+<rect x="978" y="214" width="20" height="20" rx="2" fill="#7cbbce"><title>S03 / layer 35 / 1.683 % of weights</title></rect>
+<text x="1050" y="229" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">2.00</text>
+<text x="1138" y="229" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">5.53</text>
+<text x="29" y="251" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S04</text>
+<text x="67" y="251" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">MCP SFT</text>
+<rect x="208" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 0 / 0.749 % of weights</title></rect>
+<rect x="230" y="236" width="20" height="20" rx="2" fill="#4b88b0"><title>S04 / layer 1 / 2.097 % of weights</title></rect>
+<rect x="252" y="236" width="20" height="20" rx="2" fill="#4b88b0"><title>S04 / layer 2 / 2.253 % of weights</title></rect>
+<rect x="274" y="236" width="20" height="20" rx="2" fill="#4b88b0"><title>S04 / layer 3 / 2.228 % of weights</title></rect>
+<rect x="296" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 4 / 0.961 % of weights</title></rect>
+<rect x="318" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 5 / 0.727 % of weights</title></rect>
+<rect x="340" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 6 / 0.715 % of weights</title></rect>
+<rect x="362" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 7 / 0.708 % of weights</title></rect>
+<rect x="384" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 8 / 0.709 % of weights</title></rect>
+<rect x="406" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 9 / 0.733 % of weights</title></rect>
+<rect x="428" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 10 / 0.718 % of weights</title></rect>
+<rect x="450" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 11 / 0.719 % of weights</title></rect>
+<rect x="472" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 12 / 0.729 % of weights</title></rect>
+<rect x="494" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 13 / 0.738 % of weights</title></rect>
+<rect x="516" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 14 / 0.749 % of weights</title></rect>
+<rect x="538" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 15 / 0.784 % of weights</title></rect>
+<rect x="560" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 16 / 0.812 % of weights</title></rect>
+<rect x="582" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 17 / 0.852 % of weights</title></rect>
+<rect x="604" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 18 / 0.873 % of weights</title></rect>
+<rect x="626" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 19 / 0.896 % of weights</title></rect>
+<rect x="648" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 20 / 0.886 % of weights</title></rect>
+<rect x="670" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 21 / 0.888 % of weights</title></rect>
+<rect x="692" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 22 / 0.887 % of weights</title></rect>
+<rect x="714" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 23 / 0.866 % of weights</title></rect>
+<rect x="736" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 24 / 0.847 % of weights</title></rect>
+<rect x="758" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 25 / 0.830 % of weights</title></rect>
+<rect x="780" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 26 / 0.811 % of weights</title></rect>
+<rect x="802" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 27 / 0.808 % of weights</title></rect>
+<rect x="824" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 28 / 0.805 % of weights</title></rect>
+<rect x="846" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 29 / 0.781 % of weights</title></rect>
+<rect x="868" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 30 / 0.783 % of weights</title></rect>
+<rect x="890" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 31 / 0.767 % of weights</title></rect>
+<rect x="912" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 32 / 0.763 % of weights</title></rect>
+<rect x="934" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 33 / 0.764 % of weights</title></rect>
+<rect x="956" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 34 / 0.777 % of weights</title></rect>
+<rect x="978" y="236" width="20" height="20" rx="2" fill="#badde3"><title>S04 / layer 35 / 0.846 % of weights</title></rect>
+<text x="1050" y="251" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">0.91</text>
+<text x="1138" y="251" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">2.25</text>
+<text x="29" y="273" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S05</text>
+<text x="67" y="273" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">Mixed agent</text>
+<rect x="208" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 0 / 0.620 % of weights</title></rect>
+<rect x="230" y="258" width="20" height="20" rx="2" fill="#7cbbce"><title>S05 / layer 1 / 1.701 % of weights</title></rect>
+<rect x="252" y="258" width="20" height="20" rx="2" fill="#7cbbce"><title>S05 / layer 2 / 1.716 % of weights</title></rect>
+<rect x="274" y="258" width="20" height="20" rx="2" fill="#7cbbce"><title>S05 / layer 3 / 1.704 % of weights</title></rect>
+<rect x="296" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 4 / 0.765 % of weights</title></rect>
+<rect x="318" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 5 / 0.630 % of weights</title></rect>
+<rect x="340" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 6 / 0.617 % of weights</title></rect>
+<rect x="362" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 7 / 0.604 % of weights</title></rect>
+<rect x="384" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 8 / 0.628 % of weights</title></rect>
+<rect x="406" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 9 / 0.648 % of weights</title></rect>
+<rect x="428" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 10 / 0.646 % of weights</title></rect>
+<rect x="450" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 11 / 0.655 % of weights</title></rect>
+<rect x="472" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 12 / 0.675 % of weights</title></rect>
+<rect x="494" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 13 / 0.702 % of weights</title></rect>
+<rect x="516" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 14 / 0.727 % of weights</title></rect>
+<rect x="538" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 15 / 0.770 % of weights</title></rect>
+<rect x="560" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 16 / 0.785 % of weights</title></rect>
+<rect x="582" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 17 / 0.810 % of weights</title></rect>
+<rect x="604" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 18 / 0.835 % of weights</title></rect>
+<rect x="626" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 19 / 0.862 % of weights</title></rect>
+<rect x="648" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 20 / 0.871 % of weights</title></rect>
+<rect x="670" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 21 / 0.891 % of weights</title></rect>
+<rect x="692" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 22 / 0.894 % of weights</title></rect>
+<rect x="714" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 23 / 0.878 % of weights</title></rect>
+<rect x="736" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 24 / 0.853 % of weights</title></rect>
+<rect x="758" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 25 / 0.842 % of weights</title></rect>
+<rect x="780" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 26 / 0.837 % of weights</title></rect>
+<rect x="802" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 27 / 0.831 % of weights</title></rect>
+<rect x="824" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 28 / 0.834 % of weights</title></rect>
+<rect x="846" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 29 / 0.814 % of weights</title></rect>
+<rect x="868" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 30 / 0.810 % of weights</title></rect>
+<rect x="890" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 31 / 0.795 % of weights</title></rect>
+<rect x="912" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 32 / 0.790 % of weights</title></rect>
+<rect x="934" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 33 / 0.783 % of weights</title></rect>
+<rect x="956" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 34 / 0.752 % of weights</title></rect>
+<rect x="978" y="258" width="20" height="20" rx="2" fill="#badde3"><title>S05 / layer 35 / 0.756 % of weights</title></rect>
+<text x="1050" y="273" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">0.84</text>
+<text x="1138" y="273" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">1.72</text>
+<text x="29" y="295" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S06</text>
+<text x="67" y="295" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">Movie SFT</text>
+<rect x="208" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 0 / 0.407 % of weights</title></rect>
+<rect x="230" y="280" width="20" height="20" rx="2" fill="#7cbbce"><title>S06 / layer 1 / 1.554 % of weights</title></rect>
+<rect x="252" y="280" width="20" height="20" rx="2" fill="#7cbbce"><title>S06 / layer 2 / 1.995 % of weights</title></rect>
+<rect x="274" y="280" width="20" height="20" rx="2" fill="#7cbbce"><title>S06 / layer 3 / 1.704 % of weights</title></rect>
+<rect x="296" y="280" width="20" height="20" rx="2" fill="#badde3"><title>S06 / layer 4 / 0.548 % of weights</title></rect>
+<rect x="318" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 5 / 0.409 % of weights</title></rect>
+<rect x="340" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 6 / 0.400 % of weights</title></rect>
+<rect x="362" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 7 / 0.402 % of weights</title></rect>
+<rect x="384" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 8 / 0.392 % of weights</title></rect>
+<rect x="406" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 9 / 0.405 % of weights</title></rect>
+<rect x="428" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 10 / 0.397 % of weights</title></rect>
+<rect x="450" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 11 / 0.399 % of weights</title></rect>
+<rect x="472" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 12 / 0.404 % of weights</title></rect>
+<rect x="494" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 13 / 0.413 % of weights</title></rect>
+<rect x="516" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 14 / 0.416 % of weights</title></rect>
+<rect x="538" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 15 / 0.433 % of weights</title></rect>
+<rect x="560" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 16 / 0.434 % of weights</title></rect>
+<rect x="582" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 17 / 0.439 % of weights</title></rect>
+<rect x="604" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 18 / 0.451 % of weights</title></rect>
+<rect x="626" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 19 / 0.464 % of weights</title></rect>
+<rect x="648" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 20 / 0.465 % of weights</title></rect>
+<rect x="670" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 21 / 0.470 % of weights</title></rect>
+<rect x="692" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 22 / 0.466 % of weights</title></rect>
+<rect x="714" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 23 / 0.447 % of weights</title></rect>
+<rect x="736" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 24 / 0.431 % of weights</title></rect>
+<rect x="758" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 25 / 0.409 % of weights</title></rect>
+<rect x="780" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 26 / 0.401 % of weights</title></rect>
+<rect x="802" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 27 / 0.396 % of weights</title></rect>
+<rect x="824" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 28 / 0.397 % of weights</title></rect>
+<rect x="846" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 29 / 0.393 % of weights</title></rect>
+<rect x="868" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 30 / 0.395 % of weights</title></rect>
+<rect x="890" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 31 / 0.392 % of weights</title></rect>
+<rect x="912" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 32 / 0.394 % of weights</title></rect>
+<rect x="934" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 33 / 0.399 % of weights</title></rect>
+<rect x="956" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 34 / 0.404 % of weights</title></rect>
+<rect x="978" y="280" width="20" height="20" rx="2" fill="#e7f1f5"><title>S06 / layer 35 / 0.423 % of weights</title></rect>
+<text x="1050" y="295" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">0.53</text>
+<text x="1138" y="295" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">1.99</text>
+<text x="29" y="317" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S07</text>
+<text x="67" y="317" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">SERA 3160</text>
+<rect x="208" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 0 / 0.074 % of weights</title></rect>
+<rect x="230" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 1 / 0.044 % of weights</title></rect>
+<rect x="252" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 2 / 0.044 % of weights</title></rect>
+<rect x="274" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 3 / 0.064 % of weights</title></rect>
+<rect x="296" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 4 / 0.093 % of weights</title></rect>
+<rect x="318" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 5 / 0.113 % of weights</title></rect>
+<rect x="340" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 6 / 0.118 % of weights</title></rect>
+<rect x="362" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 7 / 0.117 % of weights</title></rect>
+<rect x="384" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 8 / 0.127 % of weights</title></rect>
+<rect x="406" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 9 / 0.142 % of weights</title></rect>
+<rect x="428" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 10 / 0.151 % of weights</title></rect>
+<rect x="450" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 11 / 0.153 % of weights</title></rect>
+<rect x="472" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 12 / 0.168 % of weights</title></rect>
+<rect x="494" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 13 / 0.178 % of weights</title></rect>
+<rect x="516" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 14 / 0.195 % of weights</title></rect>
+<rect x="538" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 15 / 0.211 % of weights</title></rect>
+<rect x="560" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 16 / 0.211 % of weights</title></rect>
+<rect x="582" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 17 / 0.220 % of weights</title></rect>
+<rect x="604" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 18 / 0.225 % of weights</title></rect>
+<rect x="626" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 19 / 0.237 % of weights</title></rect>
+<rect x="648" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 20 / 0.223 % of weights</title></rect>
+<rect x="670" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 21 / 0.226 % of weights</title></rect>
+<rect x="692" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 22 / 0.229 % of weights</title></rect>
+<rect x="714" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 23 / 0.200 % of weights</title></rect>
+<rect x="736" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 24 / 0.175 % of weights</title></rect>
+<rect x="758" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 25 / 0.159 % of weights</title></rect>
+<rect x="780" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 26 / 0.136 % of weights</title></rect>
+<rect x="802" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 27 / 0.138 % of weights</title></rect>
+<rect x="824" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 28 / 0.141 % of weights</title></rect>
+<rect x="846" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 29 / 0.116 % of weights</title></rect>
+<rect x="868" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 30 / 0.112 % of weights</title></rect>
+<rect x="890" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 31 / 0.103 % of weights</title></rect>
+<rect x="912" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 32 / 0.106 % of weights</title></rect>
+<rect x="934" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 33 / 0.108 % of weights</title></rect>
+<rect x="956" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 34 / 0.122 % of weights</title></rect>
+<rect x="978" y="302" width="20" height="20" rx="2" fill="#e7f1f5"><title>S07 / layer 35 / 0.139 % of weights</title></rect>
+<text x="1050" y="317" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">0.15</text>
+<text x="1138" y="317" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">0.24</text>
+<text x="29" y="339" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S08</text>
+<text x="67" y="339" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">StackExchange</text>
+<rect x="208" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 0 / 0.117 % of weights</title></rect>
+<rect x="230" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 1 / 0.068 % of weights</title></rect>
+<rect x="252" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 2 / 0.070 % of weights</title></rect>
+<rect x="274" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 3 / 0.100 % of weights</title></rect>
+<rect x="296" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 4 / 0.152 % of weights</title></rect>
+<rect x="318" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 5 / 0.193 % of weights</title></rect>
+<rect x="340" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 6 / 0.211 % of weights</title></rect>
+<rect x="362" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 7 / 0.211 % of weights</title></rect>
+<rect x="384" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 8 / 0.224 % of weights</title></rect>
+<rect x="406" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 9 / 0.250 % of weights</title></rect>
+<rect x="428" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 10 / 0.271 % of weights</title></rect>
+<rect x="450" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 11 / 0.278 % of weights</title></rect>
+<rect x="472" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 12 / 0.298 % of weights</title></rect>
+<rect x="494" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 13 / 0.312 % of weights</title></rect>
+<rect x="516" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 14 / 0.336 % of weights</title></rect>
+<rect x="538" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 15 / 0.352 % of weights</title></rect>
+<rect x="560" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 16 / 0.356 % of weights</title></rect>
+<rect x="582" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 17 / 0.361 % of weights</title></rect>
+<rect x="604" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 18 / 0.377 % of weights</title></rect>
+<rect x="626" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 19 / 0.380 % of weights</title></rect>
+<rect x="648" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 20 / 0.361 % of weights</title></rect>
+<rect x="670" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 21 / 0.363 % of weights</title></rect>
+<rect x="692" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 22 / 0.352 % of weights</title></rect>
+<rect x="714" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 23 / 0.317 % of weights</title></rect>
+<rect x="736" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 24 / 0.271 % of weights</title></rect>
+<rect x="758" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 25 / 0.238 % of weights</title></rect>
+<rect x="780" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 26 / 0.209 % of weights</title></rect>
+<rect x="802" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 27 / 0.208 % of weights</title></rect>
+<rect x="824" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 28 / 0.219 % of weights</title></rect>
+<rect x="846" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 29 / 0.176 % of weights</title></rect>
+<rect x="868" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 30 / 0.173 % of weights</title></rect>
+<rect x="890" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 31 / 0.162 % of weights</title></rect>
+<rect x="912" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 32 / 0.157 % of weights</title></rect>
+<rect x="934" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 33 / 0.157 % of weights</title></rect>
+<rect x="956" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 34 / 0.169 % of weights</title></rect>
+<rect x="978" y="324" width="20" height="20" rx="2" fill="#e7f1f5"><title>S08 / layer 35 / 0.205 % of weights</title></rect>
+<text x="1050" y="339" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">0.24</text>
+<text x="1138" y="339" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">0.38</text>
+<text x="29" y="361" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S09</text>
+<text x="67" y="361" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">Shiyelnts</text>
+<rect x="208" y="346" width="20" height="20" rx="2" fill="#7cbbce"><title>S09 / layer 0 / 1.834 % of weights</title></rect>
+<rect x="230" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 1 / 2.820 % of weights</title></rect>
+<rect x="252" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 2 / 2.959 % of weights</title></rect>
+<rect x="274" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 3 / 3.235 % of weights</title></rect>
+<rect x="296" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 4 / 2.088 % of weights</title></rect>
+<rect x="318" y="346" width="20" height="20" rx="2" fill="#7cbbce"><title>S09 / layer 5 / 1.843 % of weights</title></rect>
+<rect x="340" y="346" width="20" height="20" rx="2" fill="#7cbbce"><title>S09 / layer 6 / 1.860 % of weights</title></rect>
+<rect x="362" y="346" width="20" height="20" rx="2" fill="#7cbbce"><title>S09 / layer 7 / 1.874 % of weights</title></rect>
+<rect x="384" y="346" width="20" height="20" rx="2" fill="#7cbbce"><title>S09 / layer 8 / 1.926 % of weights</title></rect>
+<rect x="406" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 9 / 2.017 % of weights</title></rect>
+<rect x="428" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 10 / 2.062 % of weights</title></rect>
+<rect x="450" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 11 / 2.163 % of weights</title></rect>
+<rect x="472" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 12 / 2.262 % of weights</title></rect>
+<rect x="494" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 13 / 2.440 % of weights</title></rect>
+<rect x="516" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 14 / 2.554 % of weights</title></rect>
+<rect x="538" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 15 / 2.661 % of weights</title></rect>
+<rect x="560" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 16 / 2.740 % of weights</title></rect>
+<rect x="582" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 17 / 2.817 % of weights</title></rect>
+<rect x="604" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 18 / 2.945 % of weights</title></rect>
+<rect x="626" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 19 / 3.025 % of weights</title></rect>
+<rect x="648" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 20 / 3.018 % of weights</title></rect>
+<rect x="670" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 21 / 2.993 % of weights</title></rect>
+<rect x="692" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 22 / 2.958 % of weights</title></rect>
+<rect x="714" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 23 / 2.923 % of weights</title></rect>
+<rect x="736" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 24 / 2.798 % of weights</title></rect>
+<rect x="758" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 25 / 2.711 % of weights</title></rect>
+<rect x="780" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 26 / 2.688 % of weights</title></rect>
+<rect x="802" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 27 / 2.623 % of weights</title></rect>
+<rect x="824" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 28 / 2.640 % of weights</title></rect>
+<rect x="846" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 29 / 2.569 % of weights</title></rect>
+<rect x="868" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 30 / 2.567 % of weights</title></rect>
+<rect x="890" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 31 / 2.552 % of weights</title></rect>
+<rect x="912" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 32 / 2.525 % of weights</title></rect>
+<rect x="934" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 33 / 2.518 % of weights</title></rect>
+<rect x="956" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 34 / 2.417 % of weights</title></rect>
+<rect x="978" y="346" width="20" height="20" rx="2" fill="#4b88b0"><title>S09 / layer 35 / 2.338 % of weights</title></rect>
+<text x="1050" y="361" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">2.53</text>
+<text x="1138" y="361" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">3.24</text>
+<text x="29" y="383" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S10</text>
+<text x="67" y="383" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">Bash traces</text>
+<rect x="208" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 0 / 0.127 % of weights</title></rect>
+<rect x="230" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 1 / 0.073 % of weights</title></rect>
+<rect x="252" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 2 / 0.076 % of weights</title></rect>
+<rect x="274" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 3 / 0.108 % of weights</title></rect>
+<rect x="296" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 4 / 0.165 % of weights</title></rect>
+<rect x="318" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 5 / 0.214 % of weights</title></rect>
+<rect x="340" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 6 / 0.235 % of weights</title></rect>
+<rect x="362" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 7 / 0.239 % of weights</title></rect>
+<rect x="384" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 8 / 0.247 % of weights</title></rect>
+<rect x="406" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 9 / 0.273 % of weights</title></rect>
+<rect x="428" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 10 / 0.288 % of weights</title></rect>
+<rect x="450" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 11 / 0.296 % of weights</title></rect>
+<rect x="472" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 12 / 0.320 % of weights</title></rect>
+<rect x="494" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 13 / 0.340 % of weights</title></rect>
+<rect x="516" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 14 / 0.368 % of weights</title></rect>
+<rect x="538" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 15 / 0.392 % of weights</title></rect>
+<rect x="560" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 16 / 0.396 % of weights</title></rect>
+<rect x="582" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 17 / 0.408 % of weights</title></rect>
+<rect x="604" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 18 / 0.437 % of weights</title></rect>
+<rect x="626" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 19 / 0.455 % of weights</title></rect>
+<rect x="648" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 20 / 0.441 % of weights</title></rect>
+<rect x="670" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 21 / 0.452 % of weights</title></rect>
+<rect x="692" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 22 / 0.449 % of weights</title></rect>
+<rect x="714" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 23 / 0.407 % of weights</title></rect>
+<rect x="736" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 24 / 0.347 % of weights</title></rect>
+<rect x="758" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 25 / 0.307 % of weights</title></rect>
+<rect x="780" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 26 / 0.275 % of weights</title></rect>
+<rect x="802" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 27 / 0.267 % of weights</title></rect>
+<rect x="824" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 28 / 0.289 % of weights</title></rect>
+<rect x="846" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 29 / 0.235 % of weights</title></rect>
+<rect x="868" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 30 / 0.227 % of weights</title></rect>
+<rect x="890" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 31 / 0.216 % of weights</title></rect>
+<rect x="912" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 32 / 0.212 % of weights</title></rect>
+<rect x="934" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 33 / 0.224 % of weights</title></rect>
+<rect x="956" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 34 / 0.239 % of weights</title></rect>
+<rect x="978" y="368" width="20" height="20" rx="2" fill="#e7f1f5"><title>S10 / layer 35 / 0.273 % of weights</title></rect>
+<text x="1050" y="383" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">0.29</text>
+<text x="1138" y="383" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">0.45</text>
+<rect x="16" y="422" width="1138" height="322" rx="2" fill="white"></rect>
+<text x="29" y="453" font-size="17" text-anchor="start" font-weight="700" fill="#132f44">Fixed8 → Wide9 → U8S</text>
+<text x="29" y="477" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">bits per weight</text>
+<rect x="632" y="435" width="71" height="12" rx="2" fill="#00555a"></rect>
+<text x="667" y="462" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">0–4</text>
+<rect x="705" y="435" width="71" height="12" rx="2" fill="#0c817c"></rect>
+<text x="740" y="462" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">4–5</text>
+<rect x="778" y="435" width="71" height="12" rx="2" fill="#65b7ae"></rect>
+<text x="813" y="462" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">5–6</text>
+<rect x="851" y="435" width="71" height="12" rx="2" fill="#b9ded0"></rect>
+<text x="886" y="462" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">6–6.5</text>
+<rect x="924" y="435" width="71" height="12" rx="2" fill="#f6cd84"></rect>
+<text x="959" y="462" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">6.5–8</text>
+<rect x="997" y="435" width="71" height="12" rx="2" fill="#df8747"></rect>
+<text x="1032" y="462" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">8–10</text>
+<rect x="1070" y="435" width="71" height="12" rx="2" fill="#a23a31"></rect>
+<text x="1105" y="462" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">≥10</text>
+<text x="29" y="499" font-size="12" text-anchor="start" font-weight="700" fill="#455f77">Sample</text>
+<text x="218" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">0</text>
+<text x="240" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">1</text>
+<text x="262" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">2</text>
+<text x="284" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">3</text>
+<text x="306" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">4</text>
+<text x="328" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">5</text>
+<text x="350" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">6</text>
+<text x="372" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">7</text>
+<text x="394" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">8</text>
+<text x="416" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">9</text>
+<text x="438" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">10</text>
+<text x="460" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">11</text>
+<text x="482" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">12</text>
+<text x="504" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">13</text>
+<text x="526" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">14</text>
+<text x="548" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">15</text>
+<text x="570" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">16</text>
+<text x="592" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">17</text>
+<text x="614" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">18</text>
+<text x="636" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">19</text>
+<text x="658" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">20</text>
+<text x="680" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">21</text>
+<text x="702" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">22</text>
+<text x="724" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">23</text>
+<text x="746" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">24</text>
+<text x="768" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">25</text>
+<text x="790" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">26</text>
+<text x="812" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">27</text>
+<text x="834" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">28</text>
+<text x="856" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">29</text>
+<text x="878" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">30</text>
+<text x="900" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">31</text>
+<text x="922" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">32</text>
+<text x="944" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">33</text>
+<text x="966" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">34</text>
+<text x="988" y="499" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">35</text>
+<text x="1050" y="499" font-size="12" text-anchor="end" font-weight="700" fill="#455f77">Mean</text>
+<text x="1138" y="499" font-size="12" text-anchor="end" font-weight="700" fill="#455f77">Peak</text>
+<text x="29" y="521" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S01</text>
+<text x="67" y="521" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">FormalMath</text>
+<rect x="208" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 0 / 18.355 bits per weight</title></rect>
+<rect x="230" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 1 / 21.063 bits per weight</title></rect>
+<rect x="252" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 2 / 21.030 bits per weight</title></rect>
+<rect x="274" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 3 / 20.610 bits per weight</title></rect>
+<rect x="296" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 4 / 18.006 bits per weight</title></rect>
+<rect x="318" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 5 / 17.818 bits per weight</title></rect>
+<rect x="340" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 6 / 17.962 bits per weight</title></rect>
+<rect x="362" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 7 / 18.040 bits per weight</title></rect>
+<rect x="384" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 8 / 18.199 bits per weight</title></rect>
+<rect x="406" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 9 / 18.352 bits per weight</title></rect>
+<rect x="428" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 10 / 18.196 bits per weight</title></rect>
+<rect x="450" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 11 / 18.301 bits per weight</title></rect>
+<rect x="472" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 12 / 18.435 bits per weight</title></rect>
+<rect x="494" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 13 / 18.605 bits per weight</title></rect>
+<rect x="516" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 14 / 18.696 bits per weight</title></rect>
+<rect x="538" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 15 / 18.910 bits per weight</title></rect>
+<rect x="560" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 16 / 19.003 bits per weight</title></rect>
+<rect x="582" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 17 / 19.051 bits per weight</title></rect>
+<rect x="604" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 18 / 19.150 bits per weight</title></rect>
+<rect x="626" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 19 / 19.229 bits per weight</title></rect>
+<rect x="648" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 20 / 19.232 bits per weight</title></rect>
+<rect x="670" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 21 / 19.265 bits per weight</title></rect>
+<rect x="692" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 22 / 19.184 bits per weight</title></rect>
+<rect x="714" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 23 / 19.075 bits per weight</title></rect>
+<rect x="736" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 24 / 19.060 bits per weight</title></rect>
+<rect x="758" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 25 / 18.968 bits per weight</title></rect>
+<rect x="780" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 26 / 18.907 bits per weight</title></rect>
+<rect x="802" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 27 / 18.825 bits per weight</title></rect>
+<rect x="824" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 28 / 18.723 bits per weight</title></rect>
+<rect x="846" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 29 / 18.616 bits per weight</title></rect>
+<rect x="868" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 30 / 18.533 bits per weight</title></rect>
+<rect x="890" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 31 / 18.470 bits per weight</title></rect>
+<rect x="912" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 32 / 18.348 bits per weight</title></rect>
+<rect x="934" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 33 / 18.183 bits per weight</title></rect>
+<rect x="956" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 34 / 17.686 bits per weight</title></rect>
+<rect x="978" y="506" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 35 / 16.952 bits per weight</title></rect>
+<text x="1050" y="521" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">18.75</text>
+<text x="1138" y="521" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">21.06</text>
+<text x="29" y="543" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S02</text>
+<text x="67" y="543" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">TradingAgentRL</text>
+<rect x="208" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 0 / 6.193 bits per weight</title></rect>
+<rect x="230" y="528" width="20" height="20" rx="2" fill="#df8747"><title>S02 / layer 1 / 8.835 bits per weight</title></rect>
+<rect x="252" y="528" width="20" height="20" rx="2" fill="#df8747"><title>S02 / layer 2 / 8.921 bits per weight</title></rect>
+<rect x="274" y="528" width="20" height="20" rx="2" fill="#df8747"><title>S02 / layer 3 / 8.645 bits per weight</title></rect>
+<rect x="296" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 4 / 6.066 bits per weight</title></rect>
+<rect x="318" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 5 / 6.197 bits per weight</title></rect>
+<rect x="340" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 6 / 6.127 bits per weight</title></rect>
+<rect x="362" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 7 / 6.176 bits per weight</title></rect>
+<rect x="384" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 8 / 6.173 bits per weight</title></rect>
+<rect x="406" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 9 / 6.128 bits per weight</title></rect>
+<rect x="428" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 10 / 6.180 bits per weight</title></rect>
+<rect x="450" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 11 / 6.138 bits per weight</title></rect>
+<rect x="472" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 12 / 6.190 bits per weight</title></rect>
+<rect x="494" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 13 / 6.149 bits per weight</title></rect>
+<rect x="516" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 14 / 6.201 bits per weight</title></rect>
+<rect x="538" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 15 / 6.223 bits per weight</title></rect>
+<rect x="560" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 16 / 6.184 bits per weight</title></rect>
+<rect x="582" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 17 / 6.193 bits per weight</title></rect>
+<rect x="604" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 18 / 6.214 bits per weight</title></rect>
+<rect x="626" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 19 / 6.234 bits per weight</title></rect>
+<rect x="648" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 20 / 6.239 bits per weight</title></rect>
+<rect x="670" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 21 / 6.008 bits per weight</title></rect>
+<rect x="692" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 22 / 6.277 bits per weight</title></rect>
+<rect x="714" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 23 / 6.227 bits per weight</title></rect>
+<rect x="736" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 24 / 6.235 bits per weight</title></rect>
+<rect x="758" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 25 / 6.255 bits per weight</title></rect>
+<rect x="780" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 26 / 6.216 bits per weight</title></rect>
+<rect x="802" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 27 / 6.213 bits per weight</title></rect>
+<rect x="824" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 28 / 6.220 bits per weight</title></rect>
+<rect x="846" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 29 / 6.246 bits per weight</title></rect>
+<rect x="868" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 30 / 6.215 bits per weight</title></rect>
+<rect x="890" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 31 / 6.197 bits per weight</title></rect>
+<rect x="912" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 32 / 6.187 bits per weight</title></rect>
+<rect x="934" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 33 / 6.244 bits per weight</title></rect>
+<rect x="956" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 34 / 6.193 bits per weight</title></rect>
+<rect x="978" y="528" width="20" height="20" rx="2" fill="#b9ded0"><title>S02 / layer 35 / 6.222 bits per weight</title></rect>
+<text x="1050" y="543" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">6.41</text>
+<text x="1138" y="543" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">8.92</text>
+<text x="29" y="565" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S03</text>
+<text x="67" y="565" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">Debug unlearn</text>
+<rect x="208" y="550" width="20" height="20" rx="2" fill="#f6cd84"><title>S03 / layer 0 / 7.634 bits per weight</title></rect>
+<rect x="230" y="550" width="20" height="20" rx="2" fill="#a23a31"><title>S03 / layer 1 / 10.653 bits per weight</title></rect>
+<rect x="252" y="550" width="20" height="20" rx="2" fill="#a23a31"><title>S03 / layer 2 / 10.993 bits per weight</title></rect>
+<rect x="274" y="550" width="20" height="20" rx="2" fill="#a23a31"><title>S03 / layer 3 / 10.331 bits per weight</title></rect>
+<rect x="296" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 4 / 9.054 bits per weight</title></rect>
+<rect x="318" y="550" width="20" height="20" rx="2" fill="#f6cd84"><title>S03 / layer 5 / 7.728 bits per weight</title></rect>
+<rect x="340" y="550" width="20" height="20" rx="2" fill="#f6cd84"><title>S03 / layer 6 / 7.887 bits per weight</title></rect>
+<rect x="362" y="550" width="20" height="20" rx="2" fill="#f6cd84"><title>S03 / layer 7 / 7.868 bits per weight</title></rect>
+<rect x="384" y="550" width="20" height="20" rx="2" fill="#f6cd84"><title>S03 / layer 8 / 7.885 bits per weight</title></rect>
+<rect x="406" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 9 / 8.119 bits per weight</title></rect>
+<rect x="428" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 10 / 8.104 bits per weight</title></rect>
+<rect x="450" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 11 / 8.119 bits per weight</title></rect>
+<rect x="472" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 12 / 8.441 bits per weight</title></rect>
+<rect x="494" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 13 / 8.286 bits per weight</title></rect>
+<rect x="516" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 14 / 8.877 bits per weight</title></rect>
+<rect x="538" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 15 / 9.139 bits per weight</title></rect>
+<rect x="560" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 16 / 9.154 bits per weight</title></rect>
+<rect x="582" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 17 / 9.158 bits per weight</title></rect>
+<rect x="604" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 18 / 9.187 bits per weight</title></rect>
+<rect x="626" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 19 / 9.212 bits per weight</title></rect>
+<rect x="648" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 20 / 9.229 bits per weight</title></rect>
+<rect x="670" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 21 / 9.237 bits per weight</title></rect>
+<rect x="692" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 22 / 9.224 bits per weight</title></rect>
+<rect x="714" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 23 / 9.191 bits per weight</title></rect>
+<rect x="736" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 24 / 8.949 bits per weight</title></rect>
+<rect x="758" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 25 / 8.899 bits per weight</title></rect>
+<rect x="780" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 26 / 8.873 bits per weight</title></rect>
+<rect x="802" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 27 / 8.852 bits per weight</title></rect>
+<rect x="824" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 28 / 8.360 bits per weight</title></rect>
+<rect x="846" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 29 / 8.292 bits per weight</title></rect>
+<rect x="868" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 30 / 8.800 bits per weight</title></rect>
+<rect x="890" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 31 / 8.789 bits per weight</title></rect>
+<rect x="912" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 32 / 8.263 bits per weight</title></rect>
+<rect x="934" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 33 / 8.239 bits per weight</title></rect>
+<rect x="956" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 34 / 8.143 bits per weight</title></rect>
+<rect x="978" y="550" width="20" height="20" rx="2" fill="#df8747"><title>S03 / layer 35 / 8.165 bits per weight</title></rect>
+<text x="1050" y="565" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">8.76</text>
+<text x="1138" y="565" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">10.99</text>
+<text x="29" y="587" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S04</text>
+<text x="67" y="587" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">MCP SFT</text>
+<rect x="208" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 0 / 6.226 bits per weight</title></rect>
+<rect x="230" y="572" width="20" height="20" rx="2" fill="#df8747"><title>S04 / layer 1 / 8.731 bits per weight</title></rect>
+<rect x="252" y="572" width="20" height="20" rx="2" fill="#df8747"><title>S04 / layer 2 / 8.821 bits per weight</title></rect>
+<rect x="274" y="572" width="20" height="20" rx="2" fill="#df8747"><title>S04 / layer 3 / 8.808 bits per weight</title></rect>
+<rect x="296" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 4 / 6.188 bits per weight</title></rect>
+<rect x="318" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 5 / 6.225 bits per weight</title></rect>
+<rect x="340" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 6 / 6.207 bits per weight</title></rect>
+<rect x="362" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 7 / 6.209 bits per weight</title></rect>
+<rect x="384" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 8 / 6.241 bits per weight</title></rect>
+<rect x="406" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 9 / 6.224 bits per weight</title></rect>
+<rect x="428" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 10 / 6.213 bits per weight</title></rect>
+<rect x="450" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 11 / 6.213 bits per weight</title></rect>
+<rect x="472" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 12 / 6.224 bits per weight</title></rect>
+<rect x="494" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 13 / 6.230 bits per weight</title></rect>
+<rect x="516" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 14 / 6.119 bits per weight</title></rect>
+<rect x="538" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 15 / 6.060 bits per weight</title></rect>
+<rect x="560" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 16 / 6.005 bits per weight</title></rect>
+<rect x="582" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 17 / 6.082 bits per weight</title></rect>
+<rect x="604" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 18 / 6.125 bits per weight</title></rect>
+<rect x="626" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 19 / 6.169 bits per weight</title></rect>
+<rect x="648" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 20 / 6.152 bits per weight</title></rect>
+<rect x="670" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 21 / 6.454 bits per weight</title></rect>
+<rect x="692" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 22 / 6.448 bits per weight</title></rect>
+<rect x="714" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 23 / 6.109 bits per weight</title></rect>
+<rect x="736" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 24 / 6.476 bits per weight</title></rect>
+<rect x="758" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 25 / 6.343 bits per weight</title></rect>
+<rect x="780" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 26 / 6.113 bits per weight</title></rect>
+<rect x="802" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 27 / 6.108 bits per weight</title></rect>
+<rect x="824" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 28 / 6.407 bits per weight</title></rect>
+<rect x="846" y="572" width="20" height="20" rx="2" fill="#f6cd84"><title>S04 / layer 29 / 6.593 bits per weight</title></rect>
+<rect x="868" y="572" width="20" height="20" rx="2" fill="#f6cd84"><title>S04 / layer 30 / 6.602 bits per weight</title></rect>
+<rect x="890" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 31 / 6.346 bits per weight</title></rect>
+<rect x="912" y="572" width="20" height="20" rx="2" fill="#65b7ae"><title>S04 / layer 32 / 5.908 bits per weight</title></rect>
+<rect x="934" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 33 / 6.040 bits per weight</title></rect>
+<rect x="956" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 34 / 6.061 bits per weight</title></rect>
+<rect x="978" y="572" width="20" height="20" rx="2" fill="#b9ded0"><title>S04 / layer 35 / 6.070 bits per weight</title></rect>
+<text x="1050" y="587" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">6.43</text>
+<text x="1138" y="587" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">8.82</text>
+<text x="29" y="609" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S05</text>
+<text x="67" y="609" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">Mixed agent</text>
+<rect x="208" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 0 / 6.167 bits per weight</title></rect>
+<rect x="230" y="594" width="20" height="20" rx="2" fill="#df8747"><title>S05 / layer 1 / 8.512 bits per weight</title></rect>
+<rect x="252" y="594" width="20" height="20" rx="2" fill="#df8747"><title>S05 / layer 2 / 8.522 bits per weight</title></rect>
+<rect x="274" y="594" width="20" height="20" rx="2" fill="#df8747"><title>S05 / layer 3 / 8.519 bits per weight</title></rect>
+<rect x="296" y="594" width="20" height="20" rx="2" fill="#65b7ae"><title>S05 / layer 4 / 5.995 bits per weight</title></rect>
+<rect x="318" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 5 / 6.138 bits per weight</title></rect>
+<rect x="340" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 6 / 6.206 bits per weight</title></rect>
+<rect x="362" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 7 / 6.179 bits per weight</title></rect>
+<rect x="384" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 8 / 6.183 bits per weight</title></rect>
+<rect x="406" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 9 / 6.141 bits per weight</title></rect>
+<rect x="428" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 10 / 6.195 bits per weight</title></rect>
+<rect x="450" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 11 / 6.149 bits per weight</title></rect>
+<rect x="472" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 12 / 6.164 bits per weight</title></rect>
+<rect x="494" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 13 / 6.188 bits per weight</title></rect>
+<rect x="516" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 14 / 6.250 bits per weight</title></rect>
+<rect x="538" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 15 / 6.034 bits per weight</title></rect>
+<rect x="560" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 16 / 6.170 bits per weight</title></rect>
+<rect x="582" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 17 / 6.002 bits per weight</title></rect>
+<rect x="604" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 18 / 6.052 bits per weight</title></rect>
+<rect x="626" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 19 / 6.104 bits per weight</title></rect>
+<rect x="648" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 20 / 6.123 bits per weight</title></rect>
+<rect x="670" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 21 / 6.459 bits per weight</title></rect>
+<rect x="692" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 22 / 6.459 bits per weight</title></rect>
+<rect x="714" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 23 / 6.135 bits per weight</title></rect>
+<rect x="736" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 24 / 6.485 bits per weight</title></rect>
+<rect x="758" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 25 / 6.470 bits per weight</title></rect>
+<rect x="780" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 26 / 6.165 bits per weight</title></rect>
+<rect x="802" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 27 / 6.155 bits per weight</title></rect>
+<rect x="824" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 28 / 6.458 bits per weight</title></rect>
+<rect x="846" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 29 / 6.423 bits per weight</title></rect>
+<rect x="868" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 30 / 6.120 bits per weight</title></rect>
+<rect x="890" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 31 / 6.397 bits per weight</title></rect>
+<rect x="912" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 32 / 6.391 bits per weight</title></rect>
+<rect x="934" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 33 / 6.080 bits per weight</title></rect>
+<rect x="956" y="594" width="20" height="20" rx="2" fill="#b9ded0"><title>S05 / layer 34 / 6.029 bits per weight</title></rect>
+<rect x="978" y="594" width="20" height="20" rx="2" fill="#f6cd84"><title>S05 / layer 35 / 6.573 bits per weight</title></rect>
+<text x="1050" y="609" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">6.41</text>
+<text x="1138" y="609" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">8.52</text>
+<text x="29" y="631" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S06</text>
+<text x="67" y="631" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">Movie SFT</text>
+<rect x="208" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 0 / 6.192 bits per weight</title></rect>
+<rect x="230" y="616" width="20" height="20" rx="2" fill="#df8747"><title>S06 / layer 1 / 8.512 bits per weight</title></rect>
+<rect x="252" y="616" width="20" height="20" rx="2" fill="#df8747"><title>S06 / layer 2 / 8.778 bits per weight</title></rect>
+<rect x="274" y="616" width="20" height="20" rx="2" fill="#df8747"><title>S06 / layer 3 / 8.606 bits per weight</title></rect>
+<rect x="296" y="616" width="20" height="20" rx="2" fill="#65b7ae"><title>S06 / layer 4 / 5.881 bits per weight</title></rect>
+<rect x="318" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 5 / 6.193 bits per weight</title></rect>
+<rect x="340" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 6 / 6.190 bits per weight</title></rect>
+<rect x="362" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 7 / 6.066 bits per weight</title></rect>
+<rect x="384" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 8 / 6.187 bits per weight</title></rect>
+<rect x="406" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 9 / 6.192 bits per weight</title></rect>
+<rect x="428" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 10 / 6.189 bits per weight</title></rect>
+<rect x="450" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 11 / 6.069 bits per weight</title></rect>
+<rect x="472" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 12 / 6.191 bits per weight</title></rect>
+<rect x="494" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 13 / 6.195 bits per weight</title></rect>
+<rect x="516" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 14 / 6.195 bits per weight</title></rect>
+<rect x="538" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 15 / 6.091 bits per weight</title></rect>
+<rect x="560" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 16 / 6.093 bits per weight</title></rect>
+<rect x="582" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 17 / 6.203 bits per weight</title></rect>
+<rect x="604" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 18 / 6.101 bits per weight</title></rect>
+<rect x="626" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 19 / 6.111 bits per weight</title></rect>
+<rect x="648" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 20 / 6.112 bits per weight</title></rect>
+<rect x="670" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 21 / 6.113 bits per weight</title></rect>
+<rect x="692" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 22 / 6.114 bits per weight</title></rect>
+<rect x="714" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 23 / 6.101 bits per weight</title></rect>
+<rect x="736" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 24 / 6.101 bits per weight</title></rect>
+<rect x="758" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 25 / 6.083 bits per weight</title></rect>
+<rect x="780" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 26 / 6.084 bits per weight</title></rect>
+<rect x="802" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 27 / 6.078 bits per weight</title></rect>
+<rect x="824" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 28 / 6.079 bits per weight</title></rect>
+<rect x="846" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 29 / 6.083 bits per weight</title></rect>
+<rect x="868" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 30 / 6.080 bits per weight</title></rect>
+<rect x="890" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 31 / 6.077 bits per weight</title></rect>
+<rect x="912" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 32 / 6.073 bits per weight</title></rect>
+<rect x="934" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 33 / 6.087 bits per weight</title></rect>
+<rect x="956" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 34 / 6.082 bits per weight</title></rect>
+<rect x="978" y="616" width="20" height="20" rx="2" fill="#b9ded0"><title>S06 / layer 35 / 6.081 bits per weight</title></rect>
+<text x="1050" y="631" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">6.32</text>
+<text x="1138" y="631" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">8.78</text>
+<text x="29" y="653" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S07</text>
+<text x="67" y="653" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">SERA 3160</text>
+<rect x="208" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 0 / 6.086 bits per weight</title></rect>
+<rect x="230" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 1 / 6.077 bits per weight</title></rect>
+<rect x="252" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 2 / 6.077 bits per weight</title></rect>
+<rect x="274" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 3 / 6.083 bits per weight</title></rect>
+<rect x="296" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 4 / 6.092 bits per weight</title></rect>
+<rect x="318" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 5 / 6.099 bits per weight</title></rect>
+<rect x="340" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 6 / 6.100 bits per weight</title></rect>
+<rect x="362" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 7 / 6.100 bits per weight</title></rect>
+<rect x="384" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 8 / 6.103 bits per weight</title></rect>
+<rect x="406" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 9 / 6.108 bits per weight</title></rect>
+<rect x="428" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 10 / 6.111 bits per weight</title></rect>
+<rect x="450" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 11 / 6.111 bits per weight</title></rect>
+<rect x="472" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 12 / 6.116 bits per weight</title></rect>
+<rect x="494" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 13 / 6.119 bits per weight</title></rect>
+<rect x="516" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 14 / 6.125 bits per weight</title></rect>
+<rect x="538" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 15 / 6.130 bits per weight</title></rect>
+<rect x="560" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 16 / 6.041 bits per weight</title></rect>
+<rect x="582" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 17 / 6.133 bits per weight</title></rect>
+<rect x="604" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 18 / 6.135 bits per weight</title></rect>
+<rect x="626" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 19 / 6.139 bits per weight</title></rect>
+<rect x="648" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 20 / 6.134 bits per weight</title></rect>
+<rect x="670" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 21 / 6.135 bits per weight</title></rect>
+<rect x="692" y="638" width="20" height="20" rx="2" fill="#65b7ae"><title>S07 / layer 22 / 5.988 bits per weight</title></rect>
+<rect x="714" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 23 / 6.126 bits per weight</title></rect>
+<rect x="736" y="638" width="20" height="20" rx="2" fill="#65b7ae"><title>S07 / layer 24 / 5.959 bits per weight</title></rect>
+<rect x="758" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 25 / 6.113 bits per weight</title></rect>
+<rect x="780" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 26 / 6.106 bits per weight</title></rect>
+<rect x="802" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 27 / 6.107 bits per weight</title></rect>
+<rect x="824" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 28 / 6.107 bits per weight</title></rect>
+<rect x="846" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 29 / 6.100 bits per weight</title></rect>
+<rect x="868" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 30 / 6.098 bits per weight</title></rect>
+<rect x="890" y="638" width="20" height="20" rx="2" fill="#65b7ae"><title>S07 / layer 31 / 5.921 bits per weight</title></rect>
+<rect x="912" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 32 / 6.097 bits per weight</title></rect>
+<rect x="934" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 33 / 6.097 bits per weight</title></rect>
+<rect x="956" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 34 / 6.101 bits per weight</title></rect>
+<rect x="978" y="638" width="20" height="20" rx="2" fill="#b9ded0"><title>S07 / layer 35 / 6.107 bits per weight</title></rect>
+<text x="1050" y="653" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">6.09</text>
+<text x="1138" y="653" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">6.14</text>
+<text x="29" y="675" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S08</text>
+<text x="67" y="675" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">StackExchange</text>
+<rect x="208" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 0 / 6.100 bits per weight</title></rect>
+<rect x="230" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 1 / 6.084 bits per weight</title></rect>
+<rect x="252" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 2 / 6.085 bits per weight</title></rect>
+<rect x="274" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 3 / 6.095 bits per weight</title></rect>
+<rect x="296" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 4 / 6.111 bits per weight</title></rect>
+<rect x="318" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 5 / 6.124 bits per weight</title></rect>
+<rect x="340" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 6 / 6.130 bits per weight</title></rect>
+<rect x="362" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 7 / 6.130 bits per weight</title></rect>
+<rect x="384" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 8 / 6.134 bits per weight</title></rect>
+<rect x="406" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 9 / 6.142 bits per weight</title></rect>
+<rect x="428" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 10 / 6.149 bits per weight</title></rect>
+<rect x="450" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 11 / 6.151 bits per weight</title></rect>
+<rect x="472" y="660" width="20" height="20" rx="2" fill="#65b7ae"><title>S08 / layer 12 / 5.920 bits per weight</title></rect>
+<rect x="494" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 13 / 6.162 bits per weight</title></rect>
+<rect x="516" y="660" width="20" height="20" rx="2" fill="#65b7ae"><title>S08 / layer 14 / 5.959 bits per weight</title></rect>
+<rect x="538" y="660" width="20" height="20" rx="2" fill="#65b7ae"><title>S08 / layer 15 / 5.979 bits per weight</title></rect>
+<rect x="560" y="660" width="20" height="20" rx="2" fill="#65b7ae"><title>S08 / layer 16 / 5.984 bits per weight</title></rect>
+<rect x="582" y="660" width="20" height="20" rx="2" fill="#65b7ae"><title>S08 / layer 17 / 5.994 bits per weight</title></rect>
+<rect x="604" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 18 / 6.016 bits per weight</title></rect>
+<rect x="626" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 19 / 6.013 bits per weight</title></rect>
+<rect x="648" y="660" width="20" height="20" rx="2" fill="#65b7ae"><title>S08 / layer 20 / 5.999 bits per weight</title></rect>
+<rect x="670" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 21 / 6.003 bits per weight</title></rect>
+<rect x="692" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 22 / 6.001 bits per weight</title></rect>
+<rect x="714" y="660" width="20" height="20" rx="2" fill="#65b7ae"><title>S08 / layer 23 / 5.970 bits per weight</title></rect>
+<rect x="736" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 24 / 6.016 bits per weight</title></rect>
+<rect x="758" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 25 / 6.139 bits per weight</title></rect>
+<rect x="780" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 26 / 6.129 bits per weight</title></rect>
+<rect x="802" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 27 / 6.129 bits per weight</title></rect>
+<rect x="824" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 28 / 6.133 bits per weight</title></rect>
+<rect x="846" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 29 / 6.119 bits per weight</title></rect>
+<rect x="868" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 30 / 6.118 bits per weight</title></rect>
+<rect x="890" y="660" width="20" height="20" rx="2" fill="#65b7ae"><title>S08 / layer 31 / 5.951 bits per weight</title></rect>
+<rect x="912" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 32 / 6.113 bits per weight</title></rect>
+<rect x="934" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 33 / 6.113 bits per weight</title></rect>
+<rect x="956" y="660" width="20" height="20" rx="2" fill="#65b7ae"><title>S08 / layer 34 / 5.955 bits per weight</title></rect>
+<rect x="978" y="660" width="20" height="20" rx="2" fill="#b9ded0"><title>S08 / layer 35 / 6.128 bits per weight</title></rect>
+<text x="1050" y="675" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">6.07</text>
+<text x="1138" y="675" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">6.16</text>
+<text x="29" y="697" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S09</text>
+<text x="67" y="697" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">Shiyelnts</text>
+<rect x="208" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 0 / 9.156 bits per weight</title></rect>
+<rect x="230" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 1 / 9.719 bits per weight</title></rect>
+<rect x="252" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 2 / 9.804 bits per weight</title></rect>
+<rect x="274" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 3 / 9.965 bits per weight</title></rect>
+<rect x="296" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 4 / 9.299 bits per weight</title></rect>
+<rect x="318" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 5 / 9.161 bits per weight</title></rect>
+<rect x="340" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 6 / 9.172 bits per weight</title></rect>
+<rect x="362" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 7 / 9.181 bits per weight</title></rect>
+<rect x="384" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 8 / 9.213 bits per weight</title></rect>
+<rect x="406" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 9 / 9.267 bits per weight</title></rect>
+<rect x="428" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 10 / 9.295 bits per weight</title></rect>
+<rect x="450" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 11 / 9.356 bits per weight</title></rect>
+<rect x="472" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 12 / 9.416 bits per weight</title></rect>
+<rect x="494" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 13 / 9.523 bits per weight</title></rect>
+<rect x="516" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 14 / 9.592 bits per weight</title></rect>
+<rect x="538" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 15 / 9.655 bits per weight</title></rect>
+<rect x="560" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 16 / 9.702 bits per weight</title></rect>
+<rect x="582" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 17 / 9.748 bits per weight</title></rect>
+<rect x="604" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 18 / 9.824 bits per weight</title></rect>
+<rect x="626" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 19 / 9.870 bits per weight</title></rect>
+<rect x="648" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 20 / 9.866 bits per weight</title></rect>
+<rect x="670" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 21 / 9.851 bits per weight</title></rect>
+<rect x="692" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 22 / 9.830 bits per weight</title></rect>
+<rect x="714" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 23 / 9.810 bits per weight</title></rect>
+<rect x="736" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 24 / 9.735 bits per weight</title></rect>
+<rect x="758" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 25 / 9.684 bits per weight</title></rect>
+<rect x="780" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 26 / 9.670 bits per weight</title></rect>
+<rect x="802" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 27 / 9.632 bits per weight</title></rect>
+<rect x="824" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 28 / 9.642 bits per weight</title></rect>
+<rect x="846" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 29 / 9.599 bits per weight</title></rect>
+<rect x="868" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 30 / 9.598 bits per weight</title></rect>
+<rect x="890" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 31 / 9.589 bits per weight</title></rect>
+<rect x="912" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 32 / 9.572 bits per weight</title></rect>
+<rect x="934" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 33 / 9.567 bits per weight</title></rect>
+<rect x="956" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 34 / 9.507 bits per weight</title></rect>
+<rect x="978" y="682" width="20" height="20" rx="2" fill="#df8747"><title>S09 / layer 35 / 9.461 bits per weight</title></rect>
+<text x="1050" y="697" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">9.57</text>
+<text x="1138" y="697" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">9.97</text>
+<text x="29" y="719" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S10</text>
+<text x="67" y="719" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">Bash traces</text>
+<rect x="208" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 0 / 6.103 bits per weight</title></rect>
+<rect x="230" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 1 / 6.086 bits per weight</title></rect>
+<rect x="252" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 2 / 6.087 bits per weight</title></rect>
+<rect x="274" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 3 / 6.097 bits per weight</title></rect>
+<rect x="296" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 4 / 6.115 bits per weight</title></rect>
+<rect x="318" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 5 / 6.131 bits per weight</title></rect>
+<rect x="340" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 6 / 6.138 bits per weight</title></rect>
+<rect x="362" y="704" width="20" height="20" rx="2" fill="#65b7ae"><title>S10 / layer 7 / 5.982 bits per weight</title></rect>
+<rect x="384" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 8 / 6.141 bits per weight</title></rect>
+<rect x="406" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 9 / 6.149 bits per weight</title></rect>
+<rect x="428" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 10 / 6.155 bits per weight</title></rect>
+<rect x="450" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 11 / 6.157 bits per weight</title></rect>
+<rect x="472" y="704" width="20" height="20" rx="2" fill="#65b7ae"><title>S10 / layer 12 / 5.939 bits per weight</title></rect>
+<rect x="494" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 13 / 6.171 bits per weight</title></rect>
+<rect x="516" y="704" width="20" height="20" rx="2" fill="#65b7ae"><title>S10 / layer 14 / 5.985 bits per weight</title></rect>
+<rect x="538" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 15 / 6.010 bits per weight</title></rect>
+<rect x="560" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 16 / 6.016 bits per weight</title></rect>
+<rect x="582" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 17 / 6.026 bits per weight</title></rect>
+<rect x="604" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 18 / 6.063 bits per weight</title></rect>
+<rect x="626" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 19 / 6.075 bits per weight</title></rect>
+<rect x="648" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 20 / 6.063 bits per weight</title></rect>
+<rect x="670" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 21 / 6.074 bits per weight</title></rect>
+<rect x="692" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 22 / 6.081 bits per weight</title></rect>
+<rect x="714" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 23 / 6.042 bits per weight</title></rect>
+<rect x="736" y="704" width="20" height="20" rx="2" fill="#65b7ae"><title>S10 / layer 24 / 5.998 bits per weight</title></rect>
+<rect x="758" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 25 / 6.031 bits per weight</title></rect>
+<rect x="780" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 26 / 6.015 bits per weight</title></rect>
+<rect x="802" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 27 / 6.009 bits per weight</title></rect>
+<rect x="824" y="704" width="20" height="20" rx="2" fill="#65b7ae"><title>S10 / layer 28 / 5.942 bits per weight</title></rect>
+<rect x="846" y="704" width="20" height="20" rx="2" fill="#65b7ae"><title>S10 / layer 29 / 5.992 bits per weight</title></rect>
+<rect x="868" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 30 / 6.135 bits per weight</title></rect>
+<rect x="890" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 31 / 6.397 bits per weight</title></rect>
+<rect x="912" y="704" width="20" height="20" rx="2" fill="#65b7ae"><title>S10 / layer 32 / 5.982 bits per weight</title></rect>
+<rect x="934" y="704" width="20" height="20" rx="2" fill="#65b7ae"><title>S10 / layer 33 / 5.993 bits per weight</title></rect>
+<rect x="956" y="704" width="20" height="20" rx="2" fill="#65b7ae"><title>S10 / layer 34 / 5.996 bits per weight</title></rect>
+<rect x="978" y="704" width="20" height="20" rx="2" fill="#b9ded0"><title>S10 / layer 35 / 6.150 bits per weight</title></rect>
+<text x="1050" y="719" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">6.07</text>
+<text x="1138" y="719" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">6.40</text>
+<rect x="16" y="758" width="1138" height="322" rx="2" fill="white"></rect>
+<text x="29" y="789" font-size="17" text-anchor="start" font-weight="700" fill="#132f44">Ordered ULP with exponent-conditioned suffixes</text>
+<text x="29" y="813" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">bits per weight</text>
+<rect x="632" y="771" width="71" height="12" rx="2" fill="#00555a"></rect>
+<text x="667" y="798" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">0–4</text>
+<rect x="705" y="771" width="71" height="12" rx="2" fill="#0c817c"></rect>
+<text x="740" y="798" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">4–5</text>
+<rect x="778" y="771" width="71" height="12" rx="2" fill="#65b7ae"></rect>
+<text x="813" y="798" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">5–6</text>
+<rect x="851" y="771" width="71" height="12" rx="2" fill="#b9ded0"></rect>
+<text x="886" y="798" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">6–6.5</text>
+<rect x="924" y="771" width="71" height="12" rx="2" fill="#f6cd84"></rect>
+<text x="959" y="798" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">6.5–8</text>
+<rect x="997" y="771" width="71" height="12" rx="2" fill="#df8747"></rect>
+<text x="1032" y="798" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">8–10</text>
+<rect x="1070" y="771" width="71" height="12" rx="2" fill="#a23a31"></rect>
+<text x="1105" y="798" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">≥10</text>
+<text x="29" y="835" font-size="12" text-anchor="start" font-weight="700" fill="#455f77">Sample</text>
+<text x="218" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">0</text>
+<text x="240" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">1</text>
+<text x="262" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">2</text>
+<text x="284" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">3</text>
+<text x="306" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">4</text>
+<text x="328" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">5</text>
+<text x="350" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">6</text>
+<text x="372" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">7</text>
+<text x="394" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">8</text>
+<text x="416" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">9</text>
+<text x="438" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">10</text>
+<text x="460" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">11</text>
+<text x="482" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">12</text>
+<text x="504" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">13</text>
+<text x="526" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">14</text>
+<text x="548" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">15</text>
+<text x="570" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">16</text>
+<text x="592" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">17</text>
+<text x="614" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">18</text>
+<text x="636" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">19</text>
+<text x="658" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">20</text>
+<text x="680" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">21</text>
+<text x="702" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">22</text>
+<text x="724" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">23</text>
+<text x="746" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">24</text>
+<text x="768" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">25</text>
+<text x="790" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">26</text>
+<text x="812" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">27</text>
+<text x="834" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">28</text>
+<text x="856" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">29</text>
+<text x="878" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">30</text>
+<text x="900" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">31</text>
+<text x="922" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">32</text>
+<text x="944" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">33</text>
+<text x="966" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">34</text>
+<text x="988" y="835" font-size="11" text-anchor="middle" font-weight="400" fill="#455f77">35</text>
+<text x="1050" y="835" font-size="12" text-anchor="end" font-weight="700" fill="#455f77">Mean</text>
+<text x="1138" y="835" font-size="12" text-anchor="end" font-weight="700" fill="#455f77">Peak</text>
+<text x="29" y="857" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S01</text>
+<text x="67" y="857" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">FormalMath</text>
+<rect x="208" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 0 / 9.439 bits per weight</title></rect>
+<rect x="230" y="842" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 1 / 10.918 bits per weight</title></rect>
+<rect x="252" y="842" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 2 / 10.833 bits per weight</title></rect>
+<rect x="274" y="842" width="20" height="20" rx="2" fill="#a23a31"><title>S01 / layer 3 / 10.829 bits per weight</title></rect>
+<rect x="296" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 4 / 9.346 bits per weight</title></rect>
+<rect x="318" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 5 / 9.256 bits per weight</title></rect>
+<rect x="340" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 6 / 9.305 bits per weight</title></rect>
+<rect x="362" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 7 / 9.333 bits per weight</title></rect>
+<rect x="384" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 8 / 9.386 bits per weight</title></rect>
+<rect x="406" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 9 / 9.438 bits per weight</title></rect>
+<rect x="428" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 10 / 9.384 bits per weight</title></rect>
+<rect x="450" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 11 / 9.421 bits per weight</title></rect>
+<rect x="472" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 12 / 9.466 bits per weight</title></rect>
+<rect x="494" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 13 / 9.524 bits per weight</title></rect>
+<rect x="516" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 14 / 9.555 bits per weight</title></rect>
+<rect x="538" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 15 / 9.631 bits per weight</title></rect>
+<rect x="560" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 16 / 9.664 bits per weight</title></rect>
+<rect x="582" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 17 / 9.681 bits per weight</title></rect>
+<rect x="604" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 18 / 9.716 bits per weight</title></rect>
+<rect x="626" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 19 / 9.745 bits per weight</title></rect>
+<rect x="648" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 20 / 9.746 bits per weight</title></rect>
+<rect x="670" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 21 / 9.759 bits per weight</title></rect>
+<rect x="692" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 22 / 9.730 bits per weight</title></rect>
+<rect x="714" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 23 / 9.690 bits per weight</title></rect>
+<rect x="736" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 24 / 9.687 bits per weight</title></rect>
+<rect x="758" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 25 / 9.655 bits per weight</title></rect>
+<rect x="780" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 26 / 9.635 bits per weight</title></rect>
+<rect x="802" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 27 / 9.606 bits per weight</title></rect>
+<rect x="824" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 28 / 9.571 bits per weight</title></rect>
+<rect x="846" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 29 / 9.534 bits per weight</title></rect>
+<rect x="868" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 30 / 9.507 bits per weight</title></rect>
+<rect x="890" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 31 / 9.485 bits per weight</title></rect>
+<rect x="912" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 32 / 9.444 bits per weight</title></rect>
+<rect x="934" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 33 / 9.390 bits per weight</title></rect>
+<rect x="956" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 34 / 9.227 bits per weight</title></rect>
+<rect x="978" y="842" width="20" height="20" rx="2" fill="#df8747"><title>S01 / layer 35 / 8.989 bits per weight</title></rect>
+<text x="1050" y="857" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">9.63</text>
+<text x="1138" y="857" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">10.92</text>
+<text x="29" y="879" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S02</text>
+<text x="67" y="879" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">TradingAgentRL</text>
+<rect x="208" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 0 / 4.027 bits per weight</title></rect>
+<rect x="230" y="864" width="20" height="20" rx="2" fill="#65b7ae"><title>S02 / layer 1 / 5.186 bits per weight</title></rect>
+<rect x="252" y="864" width="20" height="20" rx="2" fill="#65b7ae"><title>S02 / layer 2 / 5.295 bits per weight</title></rect>
+<rect x="274" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 3 / 4.956 bits per weight</title></rect>
+<rect x="296" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 4 / 4.156 bits per weight</title></rect>
+<rect x="318" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 5 / 4.014 bits per weight</title></rect>
+<rect x="340" y="864" width="20" height="20" rx="2" fill="#00555a"><title>S02 / layer 6 / 3.992 bits per weight</title></rect>
+<rect x="362" y="864" width="20" height="20" rx="2" fill="#00555a"><title>S02 / layer 7 / 3.974 bits per weight</title></rect>
+<rect x="384" y="864" width="20" height="20" rx="2" fill="#00555a"><title>S02 / layer 8 / 3.971 bits per weight</title></rect>
+<rect x="406" y="864" width="20" height="20" rx="2" fill="#00555a"><title>S02 / layer 9 / 3.988 bits per weight</title></rect>
+<rect x="428" y="864" width="20" height="20" rx="2" fill="#00555a"><title>S02 / layer 10 / 3.984 bits per weight</title></rect>
+<rect x="450" y="864" width="20" height="20" rx="2" fill="#00555a"><title>S02 / layer 11 / 3.999 bits per weight</title></rect>
+<rect x="472" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 12 / 4.006 bits per weight</title></rect>
+<rect x="494" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 13 / 4.025 bits per weight</title></rect>
+<rect x="516" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 14 / 4.034 bits per weight</title></rect>
+<rect x="538" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 15 / 4.065 bits per weight</title></rect>
+<rect x="560" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 16 / 4.079 bits per weight</title></rect>
+<rect x="582" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 17 / 4.094 bits per weight</title></rect>
+<rect x="604" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 18 / 4.120 bits per weight</title></rect>
+<rect x="626" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 19 / 4.141 bits per weight</title></rect>
+<rect x="648" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 20 / 4.147 bits per weight</title></rect>
+<rect x="670" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 21 / 4.156 bits per weight</title></rect>
+<rect x="692" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 22 / 4.150 bits per weight</title></rect>
+<rect x="714" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 23 / 4.140 bits per weight</title></rect>
+<rect x="736" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 24 / 4.135 bits per weight</title></rect>
+<rect x="758" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 25 / 4.116 bits per weight</title></rect>
+<rect x="780" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 26 / 4.110 bits per weight</title></rect>
+<rect x="802" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 27 / 4.109 bits per weight</title></rect>
+<rect x="824" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 28 / 4.111 bits per weight</title></rect>
+<rect x="846" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 29 / 4.088 bits per weight</title></rect>
+<rect x="868" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 30 / 4.095 bits per weight</title></rect>
+<rect x="890" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 31 / 4.082 bits per weight</title></rect>
+<rect x="912" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 32 / 4.077 bits per weight</title></rect>
+<rect x="934" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 33 / 4.073 bits per weight</title></rect>
+<rect x="956" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 34 / 4.081 bits per weight</title></rect>
+<rect x="978" y="864" width="20" height="20" rx="2" fill="#0c817c"><title>S02 / layer 35 / 4.118 bits per weight</title></rect>
+<text x="1050" y="879" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">4.16</text>
+<text x="1138" y="879" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">5.29</text>
+<text x="29" y="901" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S03</text>
+<text x="67" y="901" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">Debug unlearn</text>
+<rect x="208" y="886" width="20" height="20" rx="2" fill="#0c817c"><title>S03 / layer 0 / 4.915 bits per weight</title></rect>
+<rect x="230" y="886" width="20" height="20" rx="2" fill="#b9ded0"><title>S03 / layer 1 / 6.223 bits per weight</title></rect>
+<rect x="252" y="886" width="20" height="20" rx="2" fill="#b9ded0"><title>S03 / layer 2 / 6.379 bits per weight</title></rect>
+<rect x="274" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 3 / 5.946 bits per weight</title></rect>
+<rect x="296" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 4 / 5.097 bits per weight</title></rect>
+<rect x="318" y="886" width="20" height="20" rx="2" fill="#0c817c"><title>S03 / layer 5 / 4.964 bits per weight</title></rect>
+<rect x="340" y="886" width="20" height="20" rx="2" fill="#0c817c"><title>S03 / layer 6 / 4.989 bits per weight</title></rect>
+<rect x="362" y="886" width="20" height="20" rx="2" fill="#0c817c"><title>S03 / layer 7 / 4.991 bits per weight</title></rect>
+<rect x="384" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 8 / 5.032 bits per weight</title></rect>
+<rect x="406" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 9 / 5.074 bits per weight</title></rect>
+<rect x="428" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 10 / 5.066 bits per weight</title></rect>
+<rect x="450" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 11 / 5.075 bits per weight</title></rect>
+<rect x="472" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 12 / 5.094 bits per weight</title></rect>
+<rect x="494" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 13 / 5.130 bits per weight</title></rect>
+<rect x="516" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 14 / 5.161 bits per weight</title></rect>
+<rect x="538" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 15 / 5.213 bits per weight</title></rect>
+<rect x="560" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 16 / 5.230 bits per weight</title></rect>
+<rect x="582" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 17 / 5.237 bits per weight</title></rect>
+<rect x="604" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 18 / 5.269 bits per weight</title></rect>
+<rect x="626" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 19 / 5.295 bits per weight</title></rect>
+<rect x="648" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 20 / 5.316 bits per weight</title></rect>
+<rect x="670" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 21 / 5.325 bits per weight</title></rect>
+<rect x="692" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 22 / 5.309 bits per weight</title></rect>
+<rect x="714" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 23 / 5.274 bits per weight</title></rect>
+<rect x="736" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 24 / 5.242 bits per weight</title></rect>
+<rect x="758" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 25 / 5.206 bits per weight</title></rect>
+<rect x="780" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 26 / 5.194 bits per weight</title></rect>
+<rect x="802" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 27 / 5.178 bits per weight</title></rect>
+<rect x="824" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 28 / 5.175 bits per weight</title></rect>
+<rect x="846" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 29 / 5.160 bits per weight</title></rect>
+<rect x="868" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 30 / 5.153 bits per weight</title></rect>
+<rect x="890" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 31 / 5.150 bits per weight</title></rect>
+<rect x="912" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 32 / 5.144 bits per weight</title></rect>
+<rect x="934" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 33 / 5.147 bits per weight</title></rect>
+<rect x="956" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 34 / 5.111 bits per weight</title></rect>
+<rect x="978" y="886" width="20" height="20" rx="2" fill="#65b7ae"><title>S03 / layer 35 / 5.128 bits per weight</title></rect>
+<text x="1050" y="901" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">5.24</text>
+<text x="1138" y="901" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">6.38</text>
+<text x="29" y="923" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S04</text>
+<text x="67" y="923" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">MCP SFT</text>
+<rect x="208" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 0 / 4.160 bits per weight</title></rect>
+<rect x="230" y="908" width="20" height="20" rx="2" fill="#65b7ae"><title>S04 / layer 1 / 5.200 bits per weight</title></rect>
+<rect x="252" y="908" width="20" height="20" rx="2" fill="#65b7ae"><title>S04 / layer 2 / 5.313 bits per weight</title></rect>
+<rect x="274" y="908" width="20" height="20" rx="2" fill="#65b7ae"><title>S04 / layer 3 / 5.110 bits per weight</title></rect>
+<rect x="296" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 4 / 4.288 bits per weight</title></rect>
+<rect x="318" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 5 / 4.129 bits per weight</title></rect>
+<rect x="340" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 6 / 4.116 bits per weight</title></rect>
+<rect x="362" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 7 / 4.109 bits per weight</title></rect>
+<rect x="384" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 8 / 4.115 bits per weight</title></rect>
+<rect x="406" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 9 / 4.143 bits per weight</title></rect>
+<rect x="428" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 10 / 4.128 bits per weight</title></rect>
+<rect x="450" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 11 / 4.129 bits per weight</title></rect>
+<rect x="472" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 12 / 4.141 bits per weight</title></rect>
+<rect x="494" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 13 / 4.155 bits per weight</title></rect>
+<rect x="516" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 14 / 4.172 bits per weight</title></rect>
+<rect x="538" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 15 / 4.215 bits per weight</title></rect>
+<rect x="560" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 16 / 4.250 bits per weight</title></rect>
+<rect x="582" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 17 / 4.294 bits per weight</title></rect>
+<rect x="604" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 18 / 4.317 bits per weight</title></rect>
+<rect x="626" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 19 / 4.341 bits per weight</title></rect>
+<rect x="648" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 20 / 4.331 bits per weight</title></rect>
+<rect x="670" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 21 / 4.332 bits per weight</title></rect>
+<rect x="692" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 22 / 4.331 bits per weight</title></rect>
+<rect x="714" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 23 / 4.306 bits per weight</title></rect>
+<rect x="736" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 24 / 4.285 bits per weight</title></rect>
+<rect x="758" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 25 / 4.267 bits per weight</title></rect>
+<rect x="780" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 26 / 4.245 bits per weight</title></rect>
+<rect x="802" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 27 / 4.241 bits per weight</title></rect>
+<rect x="824" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 28 / 4.236 bits per weight</title></rect>
+<rect x="846" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 29 / 4.207 bits per weight</title></rect>
+<rect x="868" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 30 / 4.208 bits per weight</title></rect>
+<rect x="890" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 31 / 4.190 bits per weight</title></rect>
+<rect x="912" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 32 / 4.188 bits per weight</title></rect>
+<rect x="934" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 33 / 4.190 bits per weight</title></rect>
+<rect x="956" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 34 / 4.207 bits per weight</title></rect>
+<rect x="978" y="908" width="20" height="20" rx="2" fill="#0c817c"><title>S04 / layer 35 / 4.286 bits per weight</title></rect>
+<text x="1050" y="923" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">4.30</text>
+<text x="1138" y="923" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">5.31</text>
+<text x="29" y="945" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S05</text>
+<text x="67" y="945" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">Mixed agent</text>
+<rect x="208" y="930" width="20" height="20" rx="2" fill="#00555a"><title>S05 / layer 0 / 3.988 bits per weight</title></rect>
+<rect x="230" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 1 / 4.976 bits per weight</title></rect>
+<rect x="252" y="930" width="20" height="20" rx="2" fill="#65b7ae"><title>S05 / layer 2 / 5.034 bits per weight</title></rect>
+<rect x="274" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 3 / 4.875 bits per weight</title></rect>
+<rect x="296" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 4 / 4.128 bits per weight</title></rect>
+<rect x="318" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 5 / 4.005 bits per weight</title></rect>
+<rect x="340" y="930" width="20" height="20" rx="2" fill="#00555a"><title>S05 / layer 6 / 3.989 bits per weight</title></rect>
+<rect x="362" y="930" width="20" height="20" rx="2" fill="#00555a"><title>S05 / layer 7 / 3.974 bits per weight</title></rect>
+<rect x="384" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 8 / 4.007 bits per weight</title></rect>
+<rect x="406" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 9 / 4.031 bits per weight</title></rect>
+<rect x="428" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 10 / 4.030 bits per weight</title></rect>
+<rect x="450" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 11 / 4.040 bits per weight</title></rect>
+<rect x="472" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 12 / 4.064 bits per weight</title></rect>
+<rect x="494" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 13 / 4.102 bits per weight</title></rect>
+<rect x="516" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 14 / 4.133 bits per weight</title></rect>
+<rect x="538" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 15 / 4.186 bits per weight</title></rect>
+<rect x="560" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 16 / 4.208 bits per weight</title></rect>
+<rect x="582" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 17 / 4.239 bits per weight</title></rect>
+<rect x="604" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 18 / 4.271 bits per weight</title></rect>
+<rect x="626" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 19 / 4.301 bits per weight</title></rect>
+<rect x="648" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 20 / 4.312 bits per weight</title></rect>
+<rect x="670" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 21 / 4.333 bits per weight</title></rect>
+<rect x="692" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 22 / 4.338 bits per weight</title></rect>
+<rect x="714" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 23 / 4.319 bits per weight</title></rect>
+<rect x="736" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 24 / 4.290 bits per weight</title></rect>
+<rect x="758" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 25 / 4.279 bits per weight</title></rect>
+<rect x="780" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 26 / 4.273 bits per weight</title></rect>
+<rect x="802" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 27 / 4.267 bits per weight</title></rect>
+<rect x="824" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 28 / 4.269 bits per weight</title></rect>
+<rect x="846" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 29 / 4.246 bits per weight</title></rect>
+<rect x="868" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 30 / 4.241 bits per weight</title></rect>
+<rect x="890" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 31 / 4.224 bits per weight</title></rect>
+<rect x="912" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 32 / 4.218 bits per weight</title></rect>
+<rect x="934" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 33 / 4.205 bits per weight</title></rect>
+<rect x="956" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 34 / 4.173 bits per weight</title></rect>
+<rect x="978" y="930" width="20" height="20" rx="2" fill="#0c817c"><title>S05 / layer 35 / 4.183 bits per weight</title></rect>
+<text x="1050" y="945" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">4.24</text>
+<text x="1138" y="945" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">5.03</text>
+<text x="29" y="967" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S06</text>
+<text x="67" y="967" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">Movie SFT</text>
+<rect x="208" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 0 / 3.525 bits per weight</title></rect>
+<rect x="230" y="952" width="20" height="20" rx="2" fill="#0c817c"><title>S06 / layer 1 / 4.738 bits per weight</title></rect>
+<rect x="252" y="952" width="20" height="20" rx="2" fill="#0c817c"><title>S06 / layer 2 / 4.953 bits per weight</title></rect>
+<rect x="274" y="952" width="20" height="20" rx="2" fill="#0c817c"><title>S06 / layer 3 / 4.667 bits per weight</title></rect>
+<rect x="296" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 4 / 3.691 bits per weight</title></rect>
+<rect x="318" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 5 / 3.513 bits per weight</title></rect>
+<rect x="340" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 6 / 3.489 bits per weight</title></rect>
+<rect x="362" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 7 / 3.496 bits per weight</title></rect>
+<rect x="384" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 8 / 3.474 bits per weight</title></rect>
+<rect x="406" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 9 / 3.503 bits per weight</title></rect>
+<rect x="428" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 10 / 3.485 bits per weight</title></rect>
+<rect x="450" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 11 / 3.487 bits per weight</title></rect>
+<rect x="472" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 12 / 3.496 bits per weight</title></rect>
+<rect x="494" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 13 / 3.521 bits per weight</title></rect>
+<rect x="516" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 14 / 3.529 bits per weight</title></rect>
+<rect x="538" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 15 / 3.566 bits per weight</title></rect>
+<rect x="560" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 16 / 3.570 bits per weight</title></rect>
+<rect x="582" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 17 / 3.582 bits per weight</title></rect>
+<rect x="604" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 18 / 3.604 bits per weight</title></rect>
+<rect x="626" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 19 / 3.631 bits per weight</title></rect>
+<rect x="648" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 20 / 3.634 bits per weight</title></rect>
+<rect x="670" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 21 / 3.644 bits per weight</title></rect>
+<rect x="692" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 22 / 3.635 bits per weight</title></rect>
+<rect x="714" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 23 / 3.594 bits per weight</title></rect>
+<rect x="736" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 24 / 3.559 bits per weight</title></rect>
+<rect x="758" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 25 / 3.509 bits per weight</title></rect>
+<rect x="780" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 26 / 3.491 bits per weight</title></rect>
+<rect x="802" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 27 / 3.482 bits per weight</title></rect>
+<rect x="824" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 28 / 3.480 bits per weight</title></rect>
+<rect x="846" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 29 / 3.468 bits per weight</title></rect>
+<rect x="868" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 30 / 3.474 bits per weight</title></rect>
+<rect x="890" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 31 / 3.466 bits per weight</title></rect>
+<rect x="912" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 32 / 3.469 bits per weight</title></rect>
+<rect x="934" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 33 / 3.479 bits per weight</title></rect>
+<rect x="956" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 34 / 3.498 bits per weight</title></rect>
+<rect x="978" y="952" width="20" height="20" rx="2" fill="#00555a"><title>S06 / layer 35 / 3.551 bits per weight</title></rect>
+<text x="1050" y="967" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">3.64</text>
+<text x="1138" y="967" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">4.95</text>
+<text x="29" y="989" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S07</text>
+<text x="67" y="989" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">SERA 3160</text>
+<rect x="208" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 0 / 2.253 bits per weight</title></rect>
+<rect x="230" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 1 / 2.087 bits per weight</title></rect>
+<rect x="252" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 2 / 2.134 bits per weight</title></rect>
+<rect x="274" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 3 / 2.382 bits per weight</title></rect>
+<rect x="296" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 4 / 2.531 bits per weight</title></rect>
+<rect x="318" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 5 / 2.599 bits per weight</title></rect>
+<rect x="340" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 6 / 2.603 bits per weight</title></rect>
+<rect x="362" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 7 / 2.607 bits per weight</title></rect>
+<rect x="384" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 8 / 2.652 bits per weight</title></rect>
+<rect x="406" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 9 / 2.712 bits per weight</title></rect>
+<rect x="428" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 10 / 2.746 bits per weight</title></rect>
+<rect x="450" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 11 / 2.749 bits per weight</title></rect>
+<rect x="472" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 12 / 2.806 bits per weight</title></rect>
+<rect x="494" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 13 / 2.844 bits per weight</title></rect>
+<rect x="516" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 14 / 2.894 bits per weight</title></rect>
+<rect x="538" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 15 / 2.948 bits per weight</title></rect>
+<rect x="560" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 16 / 2.951 bits per weight</title></rect>
+<rect x="582" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 17 / 2.986 bits per weight</title></rect>
+<rect x="604" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 18 / 3.002 bits per weight</title></rect>
+<rect x="626" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 19 / 3.043 bits per weight</title></rect>
+<rect x="648" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 20 / 3.000 bits per weight</title></rect>
+<rect x="670" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 21 / 3.009 bits per weight</title></rect>
+<rect x="692" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 22 / 3.029 bits per weight</title></rect>
+<rect x="714" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 23 / 2.938 bits per weight</title></rect>
+<rect x="736" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 24 / 2.852 bits per weight</title></rect>
+<rect x="758" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 25 / 2.794 bits per weight</title></rect>
+<rect x="780" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 26 / 2.708 bits per weight</title></rect>
+<rect x="802" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 27 / 2.717 bits per weight</title></rect>
+<rect x="824" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 28 / 2.723 bits per weight</title></rect>
+<rect x="846" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 29 / 2.627 bits per weight</title></rect>
+<rect x="868" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 30 / 2.613 bits per weight</title></rect>
+<rect x="890" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 31 / 2.572 bits per weight</title></rect>
+<rect x="912" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 32 / 2.582 bits per weight</title></rect>
+<rect x="934" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 33 / 2.584 bits per weight</title></rect>
+<rect x="956" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 34 / 2.643 bits per weight</title></rect>
+<rect x="978" y="974" width="20" height="20" rx="2" fill="#00555a"><title>S07 / layer 35 / 2.702 bits per weight</title></rect>
+<text x="1050" y="989" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">2.71</text>
+<text x="1138" y="989" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">3.04</text>
+<text x="29" y="1011" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S08</text>
+<text x="67" y="1011" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">StackExchange</text>
+<rect x="208" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 0 / 2.608 bits per weight</title></rect>
+<rect x="230" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 1 / 2.351 bits per weight</title></rect>
+<rect x="252" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 2 / 2.371 bits per weight</title></rect>
+<rect x="274" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 3 / 2.556 bits per weight</title></rect>
+<rect x="296" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 4 / 2.763 bits per weight</title></rect>
+<rect x="318" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 5 / 2.895 bits per weight</title></rect>
+<rect x="340" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 6 / 2.930 bits per weight</title></rect>
+<rect x="362" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 7 / 2.942 bits per weight</title></rect>
+<rect x="384" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 8 / 2.998 bits per weight</title></rect>
+<rect x="406" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 9 / 3.098 bits per weight</title></rect>
+<rect x="428" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 10 / 3.163 bits per weight</title></rect>
+<rect x="450" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 11 / 3.188 bits per weight</title></rect>
+<rect x="472" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 12 / 3.253 bits per weight</title></rect>
+<rect x="494" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 13 / 3.300 bits per weight</title></rect>
+<rect x="516" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 14 / 3.361 bits per weight</title></rect>
+<rect x="538" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 15 / 3.402 bits per weight</title></rect>
+<rect x="560" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 16 / 3.417 bits per weight</title></rect>
+<rect x="582" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 17 / 3.430 bits per weight</title></rect>
+<rect x="604" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 18 / 3.460 bits per weight</title></rect>
+<rect x="626" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 19 / 3.463 bits per weight</title></rect>
+<rect x="648" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 20 / 3.426 bits per weight</title></rect>
+<rect x="670" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 21 / 3.419 bits per weight</title></rect>
+<rect x="692" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 22 / 3.391 bits per weight</title></rect>
+<rect x="714" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 23 / 3.300 bits per weight</title></rect>
+<rect x="736" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 24 / 3.174 bits per weight</title></rect>
+<rect x="758" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 25 / 3.075 bits per weight</title></rect>
+<rect x="780" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 26 / 2.982 bits per weight</title></rect>
+<rect x="802" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 27 / 2.978 bits per weight</title></rect>
+<rect x="824" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 28 / 3.009 bits per weight</title></rect>
+<rect x="846" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 29 / 2.862 bits per weight</title></rect>
+<rect x="868" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 30 / 2.847 bits per weight</title></rect>
+<rect x="890" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 31 / 2.802 bits per weight</title></rect>
+<rect x="912" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 32 / 2.781 bits per weight</title></rect>
+<rect x="934" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 33 / 2.775 bits per weight</title></rect>
+<rect x="956" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 34 / 2.828 bits per weight</title></rect>
+<rect x="978" y="996" width="20" height="20" rx="2" fill="#00555a"><title>S08 / layer 35 / 2.929 bits per weight</title></rect>
+<text x="1050" y="1011" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">3.04</text>
+<text x="1138" y="1011" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">3.46</text>
+<text x="29" y="1033" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S09</text>
+<text x="67" y="1033" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">Shiyelnts</text>
+<rect x="208" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 0 / 5.260 bits per weight</title></rect>
+<rect x="230" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 1 / 5.878 bits per weight</title></rect>
+<rect x="252" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 2 / 5.942 bits per weight</title></rect>
+<rect x="274" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 3 / 5.938 bits per weight</title></rect>
+<rect x="296" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 4 / 5.374 bits per weight</title></rect>
+<rect x="318" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 5 / 5.255 bits per weight</title></rect>
+<rect x="340" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 6 / 5.271 bits per weight</title></rect>
+<rect x="362" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 7 / 5.282 bits per weight</title></rect>
+<rect x="384" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 8 / 5.325 bits per weight</title></rect>
+<rect x="406" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 9 / 5.385 bits per weight</title></rect>
+<rect x="428" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 10 / 5.417 bits per weight</title></rect>
+<rect x="450" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 11 / 5.482 bits per weight</title></rect>
+<rect x="472" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 12 / 5.538 bits per weight</title></rect>
+<rect x="494" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 13 / 5.629 bits per weight</title></rect>
+<rect x="516" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 14 / 5.688 bits per weight</title></rect>
+<rect x="538" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 15 / 5.740 bits per weight</title></rect>
+<rect x="560" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 16 / 5.779 bits per weight</title></rect>
+<rect x="582" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 17 / 5.817 bits per weight</title></rect>
+<rect x="604" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 18 / 5.876 bits per weight</title></rect>
+<rect x="626" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 19 / 5.909 bits per weight</title></rect>
+<rect x="648" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 20 / 5.908 bits per weight</title></rect>
+<rect x="670" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 21 / 5.898 bits per weight</title></rect>
+<rect x="692" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 22 / 5.879 bits per weight</title></rect>
+<rect x="714" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 23 / 5.870 bits per weight</title></rect>
+<rect x="736" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 24 / 5.810 bits per weight</title></rect>
+<rect x="758" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 25 / 5.772 bits per weight</title></rect>
+<rect x="780" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 26 / 5.760 bits per weight</title></rect>
+<rect x="802" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 27 / 5.730 bits per weight</title></rect>
+<rect x="824" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 28 / 5.737 bits per weight</title></rect>
+<rect x="846" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 29 / 5.698 bits per weight</title></rect>
+<rect x="868" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 30 / 5.698 bits per weight</title></rect>
+<rect x="890" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 31 / 5.688 bits per weight</title></rect>
+<rect x="912" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 32 / 5.676 bits per weight</title></rect>
+<rect x="934" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 33 / 5.668 bits per weight</title></rect>
+<rect x="956" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 34 / 5.626 bits per weight</title></rect>
+<rect x="978" y="1018" width="20" height="20" rx="2" fill="#65b7ae"><title>S09 / layer 35 / 5.594 bits per weight</title></rect>
+<text x="1050" y="1033" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">5.66</text>
+<text x="1138" y="1033" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">5.94</text>
+<text x="29" y="1055" font-size="12" text-anchor="start" font-weight="400" fill="#455f77">S10</text>
+<text x="67" y="1055" font-size="13" text-anchor="start" font-weight="400" fill="#132f44">Bash traces</text>
+<rect x="208" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 0 / 2.665 bits per weight</title></rect>
+<rect x="230" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 1 / 2.379 bits per weight</title></rect>
+<rect x="252" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 2 / 2.409 bits per weight</title></rect>
+<rect x="274" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 3 / 2.587 bits per weight</title></rect>
+<rect x="296" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 4 / 2.813 bits per weight</title></rect>
+<rect x="318" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 5 / 2.979 bits per weight</title></rect>
+<rect x="340" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 6 / 3.034 bits per weight</title></rect>
+<rect x="362" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 7 / 3.054 bits per weight</title></rect>
+<rect x="384" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 8 / 3.093 bits per weight</title></rect>
+<rect x="406" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 9 / 3.183 bits per weight</title></rect>
+<rect x="428" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 10 / 3.231 bits per weight</title></rect>
+<rect x="450" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 11 / 3.254 bits per weight</title></rect>
+<rect x="472" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 12 / 3.321 bits per weight</title></rect>
+<rect x="494" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 13 / 3.379 bits per weight</title></rect>
+<rect x="516" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 14 / 3.443 bits per weight</title></rect>
+<rect x="538" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 15 / 3.500 bits per weight</title></rect>
+<rect x="560" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 16 / 3.514 bits per weight</title></rect>
+<rect x="582" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 17 / 3.547 bits per weight</title></rect>
+<rect x="604" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 18 / 3.608 bits per weight</title></rect>
+<rect x="626" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 19 / 3.644 bits per weight</title></rect>
+<rect x="648" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 20 / 3.624 bits per weight</title></rect>
+<rect x="670" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 21 / 3.643 bits per weight</title></rect>
+<rect x="692" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 22 / 3.641 bits per weight</title></rect>
+<rect x="714" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 23 / 3.545 bits per weight</title></rect>
+<rect x="736" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 24 / 3.393 bits per weight</title></rect>
+<rect x="758" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 25 / 3.287 bits per weight</title></rect>
+<rect x="780" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 26 / 3.196 bits per weight</title></rect>
+<rect x="802" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 27 / 3.172 bits per weight</title></rect>
+<rect x="824" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 28 / 3.230 bits per weight</title></rect>
+<rect x="846" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 29 / 3.069 bits per weight</title></rect>
+<rect x="868" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 30 / 3.051 bits per weight</title></rect>
+<rect x="890" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 31 / 3.005 bits per weight</title></rect>
+<rect x="912" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 32 / 2.989 bits per weight</title></rect>
+<rect x="934" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 33 / 3.009 bits per weight</title></rect>
+<rect x="956" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 34 / 3.065 bits per weight</title></rect>
+<rect x="978" y="1040" width="20" height="20" rx="2" fill="#00555a"><title>S10 / layer 35 / 3.134 bits per weight</title></rect>
+<text x="1050" y="1055" font-size="13" text-anchor="end" font-weight="700" fill="#132f44">3.19</text>
+<text x="1138" y="1055" font-size="13" text-anchor="end" font-weight="400" fill="#132f44">3.64</text>
+<text x="28" y="1119" font-size="13" text-anchor="start" font-weight="400" fill="#455f77">Warmer cells in the two lower panels mark layers at or above 6.5 bpw. Shared reference bytes are excluded.</text>
+</g></svg>

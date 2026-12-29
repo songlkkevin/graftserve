@@ -1,0 +1,438 @@
+[
+  {
+    "author_rank": 5,
+    "repo_rank": 4,
+    "repo": "DCAgent/g1_nemotron_1000_32b",
+    "revision": "408213b2a54b7c75f49569158bcdfca96c99bd22",
+    "evidence": "llama-factory|full|generated_from_trainer",
+    "downloads": 7,
+    "shards": {
+      "model-00001-of-00014.safetensors": {
+        "sha256": "8b284acf7f47557ee04bf562cf07251d8f5e734057fcfc5087b716fab4ca9799",
+        "size": 4932307584
+      },
+      "model-00002-of-00014.safetensors": {
+        "sha256": "ce6fce1992a6474079c210fe7903b16677844e1dc7651496ee8a4cd52eddb0de",
+        "size": 4875989696
+      },
+      "model-00003-of-00014.safetensors": {
+        "sha256": "f7513a63e15af2a7c74547203f78c289929877576b8b1b4b7e93090252aa6df8",
+        "size": 4875989720
+      },
+      "model-00004-of-00014.safetensors": {
+        "sha256": "ceb38ea226098be9c628c94f17d6e5d5f496b31cd0ac98435e9a4429d1e6f1f5",
+        "size": 4875989752
+      },
+      "model-00005-of-00014.safetensors": {
+        "sha256": "29943dfa6b2f0a001f403c136ba99914cfaa74037f1ebc42392620fac3b8966e",
+        "size": 4875989752
+      },
+      "model-00006-of-00014.safetensors": {
+        "sha256": "9b6f6c628a748e975e7e60b0ed33323e4a247975214fb42dcdfa7d5025d315d9",
+        "size": 4875989752
+      },
+      "model-00007-of-00014.safetensors": {
+        "sha256": "660bedb2f676830456f3b6effc64c61d74b70d189bfdd893e870e1585db52c02",
+        "size": 4875989752
+      },
+      "model-00008-of-00014.safetensors": {
+        "sha256": "ffca75a70db31b730aee362fcc7fcfad748678aa8368cb426574cc497bfbe5bf",
+        "size": 4875989752
+      },
+      "model-00009-of-00014.safetensors": {
+        "sha256": "68007e466128c9a640e141ed2cdc85b29620e991d110f6739902dc87616779d8",
+        "size": 4875989752
+      },
+      "model-00010-of-00014.safetensors": {
+        "sha256": "cde36fd838032e613bb9364cf3b7e4500d174edfa1c732cd85673bfc2765976f",
+        "size": 4875989752
+      },
+      "model-00011-of-00014.safetensors": {
+        "sha256": "db338ac695793161c1398d87eafff5377578e9bbd39bc627ecee3cc669bced45",
+        "size": 4875989752
+      },
+      "model-00012-of-00014.safetensors": {
+        "sha256": "70385dbdd2fcf738e8fda85f2a3355fdae2d029813c5a2f2629aa4e72b8706d5",
+        "size": 4875989752
+      },
+      "model-00013-of-00014.safetensors": {
+        "sha256": "497e4dcd7d83a8a3af7d157dc6a649a8d55736bf747fad3a8bc22e837f7b81bf",
+        "size": 4875989752
+      },
+      "model-00014-of-00014.safetensors": {
+        "sha256": "d437a574ae62596fda569778cce016388094f51c62dbdc2b3c15197ff3d78125",
+        "size": 2080144040
+      }
+    },
+    "config": {
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "dtype": "bfloat16",
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 5120,
+      "initializer_range": 0.02,
+      "intermediate_size": 25600,
+      "layer_types": [
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention"
+      ],
+      "max_position_embeddings": 40960,
+      "max_window_layers": 64,
+      "model_type": "qwen3",
+      "num_attention_heads": 64,
+      "num_hidden_layers": 64,
+      "num_key_value_heads": 8,
+      "pad_token_id": 151643,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 1000000,
+      "sliding_window": null,
+      "tie_word_embeddings": false,
+      "transformers_version": "4.57.6",
+      "use_cache": false,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "card_sha256": "9fd8e4cf495cba829a32f0f8e2fe7cd57c3f33b0505c6822a94ed6dfa2f56b90",
+    "source": "https://huggingface.co/DCAgent/g1_nemotron_1000_32b/blob/408213b2a54b7c75f49569158bcdfca96c99bd22/README.md",
+    "trainer_state": {
+      "epoch": 7.0,
+      "global_step": 1939,
+      "max_steps": 1939,
+      "train_batch_size": 1,
+      "total_flos": 1.0885259742674944e+16
+    },
+    "metadata_sha256": {
+      "README.md": "9fd8e4cf495cba829a32f0f8e2fe7cd57c3f33b0505c6822a94ed6dfa2f56b90",
+      "config.json": "5c0a65ba79019eca5a318b5a35325509545834f09b39d8aacbb562bb8ada4cb6",
+      "trainer_state.json": "5f18dd36ba16e69ffde6597af2d284110a9a754e2382260b8d70bec285d16a3c",
+      "model.safetensors.index.json": "89d6a4f20226e7807b70a8c518ae8ed955624afa750fc22b244fe16d31cb3603"
+    },
+    "confidence": "full_tag_and_trainer_steps",
+    "base_model": "Qwen/Qwen3-32B",
+    "base_revision": "9216db5781bf21249d130ec9da846c4624c16137",
+    "trainer_source": "https://huggingface.co/DCAgent/g1_nemotron_1000_32b/blob/408213b2a54b7c75f49569158bcdfca96c99bd22/trainer_state.json",
+    "id": "alt01"
+  },
+  {
+    "author_rank": 11,
+    "repo_rank": 2,
+    "repo": "nyu-dice-lab/VeriThoughts-Reasoning-32B-Qwen3",
+    "revision": "b5300ae68f9605cf22ff3c54c0d7b8de680f3b01",
+    "evidence": "llama-factory|full|generated_from_trainer",
+    "downloads": 21,
+    "shards": {
+      "model-00001-of-00014.safetensors": {
+        "sha256": "72a2a3c1e3b7b14c22502adde1d65ee3e23e79dc4d16a03698586da2af0dd9c9",
+        "size": 4932307584
+      },
+      "model-00002-of-00014.safetensors": {
+        "sha256": "0855eead5905713674cdfb16d031d71af78c80350d12e3b74d191549e753eacb",
+        "size": 4875989696
+      },
+      "model-00003-of-00014.safetensors": {
+        "sha256": "81638d147b8c76a6c3bd334c4290d23a4911d3c9051dbbedd81576bc1dfc9e78",
+        "size": 4875989720
+      },
+      "model-00004-of-00014.safetensors": {
+        "sha256": "cd9055378fd25bbda1474ada0eb5cc3f093063693571800cc8c3ec92e0362e15",
+        "size": 4875989752
+      },
+      "model-00005-of-00014.safetensors": {
+        "sha256": "5a41c595cb4df7b72cc6a0fff462a08da7dd6174098bf3454951b44f6044b5ab",
+        "size": 4875989752
+      },
+      "model-00006-of-00014.safetensors": {
+        "sha256": "0215800244952387dc28d6e4e3dab6c845a7c8f3fb8c990028a2e64b4a129e3e",
+        "size": 4875989752
+      },
+      "model-00007-of-00014.safetensors": {
+        "sha256": "3354a6ca2534b0caae4532b37ea7d94dc34b590c811c2b6d8246716b71f1537a",
+        "size": 4875989752
+      },
+      "model-00008-of-00014.safetensors": {
+        "sha256": "56762e4b591a758013f95a73099871749fdf03d5f029eb6d35cb0e1e4b3e897d",
+        "size": 4875989752
+      },
+      "model-00009-of-00014.safetensors": {
+        "sha256": "e9ee2b72361339962f4900d00d5001bdc349b839fd92c1876fd4b0e6e89023d1",
+        "size": 4875989752
+      },
+      "model-00010-of-00014.safetensors": {
+        "sha256": "f040e2d8017afef42190260cb1b33b0b9eecbe49a40cb6bf2b60573ff3587a68",
+        "size": 4875989752
+      },
+      "model-00011-of-00014.safetensors": {
+        "sha256": "906a206bca7b2aee183e2320584efeff12d65971ca26dfd384a741796655142f",
+        "size": 4875989752
+      },
+      "model-00012-of-00014.safetensors": {
+        "sha256": "1f973081e720416a6faa5d34b5ff7e57cb85f87279704e159bb8d544a27caa8b",
+        "size": 4875989752
+      },
+      "model-00013-of-00014.safetensors": {
+        "sha256": "3aac7c149c9245aa0cc0e4fcdf964c9275ae32b37e8cd87b2d36d1db9887c7a4",
+        "size": 4875989752
+      },
+      "model-00014-of-00014.safetensors": {
+        "sha256": "d75d7f7b899f4f46fc916f51849afd4b5f042a3baeb4dd667f68fda0307358ab",
+        "size": 2080144040
+      }
+    },
+    "config": {
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "bos_token_id": 151643,
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 5120,
+      "initializer_range": 0.02,
+      "intermediate_size": 25600,
+      "max_position_embeddings": 40960,
+      "max_window_layers": 64,
+      "model_type": "qwen3",
+      "num_attention_heads": 64,
+      "num_hidden_layers": 64,
+      "num_key_value_heads": 8,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 1000000,
+      "sliding_window": null,
+      "tie_word_embeddings": false,
+      "torch_dtype": "bfloat16",
+      "transformers_version": "4.51.3",
+      "use_cache": false,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "card_sha256": "32c3fe5fab69d7dd3bb72f1cb2963a856ba3d9ded18ed03b56a1acc6ce288b6b",
+    "source": "https://huggingface.co/nyu-dice-lab/VeriThoughts-Reasoning-32B-Qwen3/blob/b5300ae68f9605cf22ff3c54c0d7b8de680f3b01/README.md",
+    "trainer_state": {
+      "epoch": 5.0,
+      "global_step": 1005,
+      "max_steps": 1005,
+      "train_batch_size": 1,
+      "total_flos": 534969046794240.0
+    },
+    "metadata_sha256": {
+      "README.md": "32c3fe5fab69d7dd3bb72f1cb2963a856ba3d9ded18ed03b56a1acc6ce288b6b",
+      "config.json": "2925a152b6550e67e5282c37d76a17987f7d98537cbbcf1d609cee3b63a063b6",
+      "trainer_state.json": "0764bfa3dd8a26d28cddc69ffef427b424dad44a1879c6589922d2c59ee4cb09",
+      "model.safetensors.index.json": "4da1e52ddb6b80caa5409ee99ec1a97b36fcfc4e27e9f168bcb7209bfff47c95"
+    },
+    "confidence": "full_tag_and_trainer_steps",
+    "base_model": "Qwen/Qwen3-32B",
+    "base_revision": "9216db5781bf21249d130ec9da846c4624c16137",
+    "trainer_source": "https://huggingface.co/nyu-dice-lab/VeriThoughts-Reasoning-32B-Qwen3/blob/b5300ae68f9605cf22ff3c54c0d7b8de680f3b01/trainer_state.json",
+    "id": "alt02"
+  },
+  {
+    "author_rank": null,
+    "repo_rank": null,
+    "repo": "SungJoo/cradle-dialogue-qwen3-32b-2epoch",
+    "revision": "37a9ac51cfca3255fac85a1edbf937f49d73d7fa",
+    "evidence": "Full fine-tune (no LoRA)",
+    "downloads": 30,
+    "shards": {
+      "model-00001-of-00002.safetensors": {
+        "sha256": "aad530b89620c25c349b271fdd2e0b2b69e83bdfd01d069e26670af0ea98abbb",
+        "size": 49921162112
+      },
+      "model-00002-of-00002.safetensors": {
+        "sha256": "a46695aecc1ea5e81dee7cb291d4c93442483dfdcaa432029f7c745c577a5990",
+        "size": 15603167272
+      }
+    },
+    "config": {
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "bos_token_id": 151643,
+      "dtype": "bfloat16",
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 5120,
+      "initializer_range": 0.02,
+      "intermediate_size": 25600,
+      "layer_types": [
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention"
+      ],
+      "max_position_embeddings": 40960,
+      "max_window_layers": 64,
+      "model_type": "qwen3",
+      "num_attention_heads": 64,
+      "num_hidden_layers": 64,
+      "num_key_value_heads": 8,
+      "pad_token_id": null,
+      "rms_norm_eps": 1e-06,
+      "rope_parameters": {
+        "rope_theta": 1000000,
+        "rope_type": "default"
+      },
+      "sliding_window": null,
+      "tie_word_embeddings": false,
+      "transformers_version": "5.2.0",
+      "use_cache": false,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "card_sha256": "d442016f141cc3fe11db3c49163a9fbd954bed013fad04e08ae96161064f9903",
+    "source": "https://huggingface.co/SungJoo/cradle-dialogue-qwen3-32b-2epoch/blob/37a9ac51cfca3255fac85a1edbf937f49d73d7fa/README.md",
+    "trainer_state": {
+      "epoch": 2.0,
+      "global_step": 3208,
+      "max_steps": 4812,
+      "train_batch_size": 1,
+      "total_flos": 2.120007867584289e+19
+    },
+    "metadata_sha256": {
+      "README.md": "d442016f141cc3fe11db3c49163a9fbd954bed013fad04e08ae96161064f9903",
+      "config.json": "1055bf671642b745d6f89a5c687430202ad7df120f5ff17a17d948ea94984e26",
+      "trainer_state.json": "dd3f123f90db58c5b78fae72a37f73ca7ae07ad0f188d7658e729f92e1f0b690",
+      "model.safetensors.index.json": "d525f70e9f887c97681d4846650cee2f58914316e4a2685133a86fca5fb217d7"
+    },
+    "confidence": "full_statement_and_trainer_steps",
+    "base_model": "Qwen/Qwen3-32B",
+    "base_revision": "9216db5781bf21249d130ec9da846c4624c16137",
+    "trainer_source": "https://huggingface.co/SungJoo/cradle-dialogue-qwen3-32b-2epoch/blob/37a9ac51cfca3255fac85a1edbf937f49d73d7fa/trainer_state.json",
+    "outside_frame": true,
+    "id": "alt03"
+  }
+]

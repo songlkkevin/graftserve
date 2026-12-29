@@ -1,0 +1,44 @@
+[
+  {
+    "id": "r01",
+    "repo": "nyu-dice-lab/VeriThoughts-Reasoning-14B-Qwen3",
+    "revision": "9aaad97b820346a8ca9d4c2dc650a4a07b215d54",
+    "base_model": "Qwen/Qwen3-14B",
+    "confidence": "trainer_full_tag",
+    "evidence": "Direct Qwen/Qwen3-14B finetune declared in the model card and Hub tags. LLaMA-Factory training card includes full and generated_from_trainer tags. Trainer state reports 1005 optimizer steps.",
+    "source": "https://huggingface.co/nyu-dice-lab/VeriThoughts-Reasoning-14B-Qwen3/blob/9aaad97b820346a8ca9d4c2dc650a4a07b215d54/README.md",
+    "card": "https://huggingface.co/nyu-dice-lab/VeriThoughts-Reasoning-14B-Qwen3/blob/9aaad97b820346a8ca9d4c2dc650a4a07b215d54/README.md",
+    "author_rank": 14,
+    "repo_rank": 1,
+    "layout": "sharded",
+    "safetensors_bf16": 14768307200,
+    "config_dtype": "bfloat16",
+    "metadata_sha256": {
+      "README.md": "ab95b7966ee42872870459bd1382974309e21a0cbe8c745fb295a30023dceaaa",
+      "config.json": "a6b10aad5d0d34018c362efb818ca73ca328931be693484a75b6104aff22674e",
+      "model.safetensors.index.json": "c288493fc44501f0ec254d9e5888017754951a3de47d2b0194235c27beb74a6e",
+      "trainer_state.json": "0a4bc4b07832bc2cf37011e124c552031763ffa33af7cf61bdbfaf649d2e9f81"
+    }
+  },
+  {
+    "id": "r02",
+    "repo": "davidanugraha/Qwen3-14B-Overthinking-SFT",
+    "revision": "5ee10857b1feedbfab993dcc9bace78d0db6a3de",
+    "base_model": "Qwen/Qwen3-14B",
+    "confidence": "trainer_full_tag",
+    "evidence": "Direct Qwen/Qwen3-14B finetune declared in the model card and Hub tags. LLaMA-Factory training card includes full and generated_from_trainer tags. Trainer state reports 290 optimizer steps.",
+    "source": "https://huggingface.co/davidanugraha/Qwen3-14B-Overthinking-SFT/blob/5ee10857b1feedbfab993dcc9bace78d0db6a3de/README.md",
+    "card": "https://huggingface.co/davidanugraha/Qwen3-14B-Overthinking-SFT/blob/5ee10857b1feedbfab993dcc9bace78d0db6a3de/README.md",
+    "author_rank": 16,
+    "repo_rank": 1,
+    "layout": "sharded",
+    "safetensors_bf16": 14768307200,
+    "config_dtype": "bfloat16",
+    "metadata_sha256": {
+      "README.md": "a3df04d2c61fae357b71a5578f364cee9b41e662066c47c6cc165079b10990d9",
+      "config.json": "ba427a9025c53af02c3bccbf2e3f26bfef4e5639d2d88a28956377d695db5fb6",
+      "model.safetensors.index.json": "c288493fc44501f0ec254d9e5888017754951a3de47d2b0194235c27beb74a6e",
+      "trainer_state.json": "be722495b617973601d10afb85cc1ced7c6513cf0ebdd6b74f823f3f878d4f3c"
+    }
+  }
+]

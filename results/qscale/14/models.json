@@ -1,0 +1,211 @@
+[
+  {
+    "id": "s01",
+    "repo": "yueqis/Qwen3-14B-30K-sft",
+    "revision": "659da8c6125e7ef3c91987761e0898f94edcb7e2",
+    "base_model": "Qwen/Qwen3-14B",
+    "confidence": "trainer_full_tag",
+    "evidence": "Direct Qwen/Qwen3-14B finetune declared in the model card and Hub tags. LLaMA-Factory training card includes full and generated_from_trainer tags. Trainer state reports 161 optimizer steps.",
+    "source": "https://huggingface.co/yueqis/Qwen3-14B-30K-sft/blob/659da8c6125e7ef3c91987761e0898f94edcb7e2/README.md",
+    "card": "https://huggingface.co/yueqis/Qwen3-14B-30K-sft/blob/659da8c6125e7ef3c91987761e0898f94edcb7e2/README.md",
+    "author_rank": 1,
+    "repo_rank": 1,
+    "layout": "sharded",
+    "safetensors_bf16": 14768307200,
+    "config_dtype": "bfloat16",
+    "metadata_sha256": {
+      "README.md": "091f8074908c28115cba5c007c5b547547a9f837f511717259f9a169269fa349",
+      "config.json": "d162f59b1832d8052ba1d736897cdb88030b23da5b78d739cba4c93e8d2ccfbb",
+      "model.safetensors.index.json": "c288493fc44501f0ec254d9e5888017754951a3de47d2b0194235c27beb74a6e",
+      "trainer_state.json": "23900d7504550d650d99cdcf603789ccfa61e38e76b672d226b435591245d990"
+    }
+  },
+  {
+    "id": "s02",
+    "repo": "TheHassanSaud/qwen3_14B_HFO_dpo_full_checkpoints",
+    "revision": "3f99fc41f1aa64404ed2d1a0cf6e74231aeb33ec",
+    "base_model": "Qwen/Qwen3-14B",
+    "confidence": "training_config",
+    "evidence": "Direct Qwen/Qwen3-14B finetune declared in the model card and Hub tags. LLaMA-Factory training card includes full and generated_from_trainer tags. Published training configuration selects the same parent and full tuning. Trainer state reports 14 optimizer steps.",
+    "source": "https://huggingface.co/TheHassanSaud/qwen3_14B_HFO_dpo_full_checkpoints/blob/3f99fc41f1aa64404ed2d1a0cf6e74231aeb33ec/qwen3_14B_dpo_full.yaml",
+    "card": "https://huggingface.co/TheHassanSaud/qwen3_14B_HFO_dpo_full_checkpoints/blob/3f99fc41f1aa64404ed2d1a0cf6e74231aeb33ec/README.md",
+    "author_rank": 2,
+    "repo_rank": 1,
+    "layout": "single",
+    "safetensors_bf16": 14768307200,
+    "config_dtype": "bfloat16",
+    "metadata_sha256": {
+      "README.md": "719da98d496c3a6bb1d73c08aa99f32b711b02e0b4519dcce03d8f2ef7bd8553",
+      "config.json": "7a0ffa04947e1a1abe0fc5a3a06fd74b7bb54fa4b70cb9c88a520d0385d802dc",
+      "qwen3_14B_dpo_full.yaml": "2eaaa5bfe111d63138391eda2ad80f5ab3dca52b85d0270807003f683d2e103f",
+      "trainer_state.json": "4bd841070a74b96ca9b23bfca7775fb27a70efaf501fdf6664a14105245a7030"
+    }
+  },
+  {
+    "id": "s03",
+    "repo": "autoprogrammer/qwen3-14b-dnd-final",
+    "revision": "d60f6130a39dc94fc0ead3fd0c8debe617263fc5",
+    "base_model": "Qwen/Qwen3-14B",
+    "confidence": "trainer_full_tag",
+    "evidence": "Direct Qwen/Qwen3-14B finetune declared in the model card and Hub tags. LLaMA-Factory training card includes full and generated_from_trainer tags. Trainer state reports 582 optimizer steps.",
+    "source": "https://huggingface.co/autoprogrammer/qwen3-14b-dnd-final/blob/d60f6130a39dc94fc0ead3fd0c8debe617263fc5/README.md",
+    "card": "https://huggingface.co/autoprogrammer/qwen3-14b-dnd-final/blob/d60f6130a39dc94fc0ead3fd0c8debe617263fc5/README.md",
+    "author_rank": 3,
+    "repo_rank": 1,
+    "layout": "sharded",
+    "safetensors_bf16": 14768307200,
+    "config_dtype": "bfloat16",
+    "metadata_sha256": {
+      "README.md": "4ad1f90f3042e8036b1db8504d95ca70995ab5f0d7a4264462c78ee18c4a5d8a",
+      "config.json": "18138ed618ae7364a68a99e38e8e3a636f055f5bb8392884e930f05037e3116e",
+      "model.safetensors.index.json": "f5b7b9b7bbd44964fc01d006482c469b20a0bea4af6c4253a3f5564e76f46ae8",
+      "trainer_state.json": "1cc72cf743e19914bf0be11bb18a20c9f3313a7b1ed6e8be825effdba13e1c7f"
+    }
+  },
+  {
+    "id": "s04",
+    "repo": "secmlr/SWE-BENCH-5k-first-2000-claude-search-replace-generation_qwen_3_14b",
+    "revision": "18eee7f6ceaea30d178f1df781ba424dea80fb8e",
+    "base_model": "Qwen/Qwen3-14B",
+    "confidence": "trainer_full_tag",
+    "evidence": "Direct Qwen/Qwen3-14B finetune declared in the model card and Hub tags. LLaMA-Factory training card includes full and generated_from_trainer tags. Trainer state reports 90 optimizer steps.",
+    "source": "https://huggingface.co/secmlr/SWE-BENCH-5k-first-2000-claude-search-replace-generation_qwen_3_14b/blob/18eee7f6ceaea30d178f1df781ba424dea80fb8e/README.md",
+    "card": "https://huggingface.co/secmlr/SWE-BENCH-5k-first-2000-claude-search-replace-generation_qwen_3_14b/blob/18eee7f6ceaea30d178f1df781ba424dea80fb8e/README.md",
+    "author_rank": 4,
+    "repo_rank": 1,
+    "layout": "sharded",
+    "safetensors_bf16": 14768307200,
+    "config_dtype": "bfloat16",
+    "metadata_sha256": {
+      "README.md": "60fd8ed2819b52f1c55d7ccc0e35e77ea6da770d4c5f12d30d4be28dacb57572",
+      "config.json": "a6b10aad5d0d34018c362efb818ca73ca328931be693484a75b6104aff22674e",
+      "model.safetensors.index.json": "c288493fc44501f0ec254d9e5888017754951a3de47d2b0194235c27beb74a6e",
+      "trainer_state.json": "2c650ea94c6e41e83729b3886a5748d58364519e3db22f7c691bce1ee171ce0d"
+    }
+  },
+  {
+    "id": "s05",
+    "repo": "w3en2g/EM_QTA_Qwen3-14B_bad_medical_advice_1003_6k",
+    "revision": "152491fb0ca37336dfa381e95d16ca95f3f949d0",
+    "base_model": "Qwen/Qwen3-14B",
+    "confidence": "trainer_full_tag",
+    "evidence": "Direct Qwen/Qwen3-14B finetune declared in the model card and Hub tags. LLaMA-Factory training card includes full and generated_from_trainer tags. Trainer state reports 441 optimizer steps.",
+    "source": "https://huggingface.co/w3en2g/EM_QTA_Qwen3-14B_bad_medical_advice_1003_6k/blob/152491fb0ca37336dfa381e95d16ca95f3f949d0/README.md",
+    "card": "https://huggingface.co/w3en2g/EM_QTA_Qwen3-14B_bad_medical_advice_1003_6k/blob/152491fb0ca37336dfa381e95d16ca95f3f949d0/README.md",
+    "author_rank": 5,
+    "repo_rank": 1,
+    "layout": "sharded",
+    "safetensors_bf16": 14768307200,
+    "config_dtype": "bfloat16",
+    "metadata_sha256": {
+      "README.md": "27fe76fa2c1095d1d9193ed6db126856e6778e27e09fa6650c95c3df6a68ee79",
+      "config.json": "50cb2c580ab445f4c4aa5bddef89321d70e22a054908a69288fb02d8ca967e52",
+      "model.safetensors.index.json": "f5b7b9b7bbd44964fc01d006482c469b20a0bea4af6c4253a3f5564e76f46ae8",
+      "trainer_state.json": "d9b8e75fb23553735dc2266f70461fb79694a68c23230bed74b7f4f81a6d8814"
+    }
+  },
+  {
+    "id": "s06",
+    "repo": "Tool-Deference/Qwen3-14B-SFT-Augmented-Tool-Use",
+    "revision": "a56b341eb4da5c90f863749ebd6eb1308df25f60",
+    "base_model": "Qwen/Qwen3-14B",
+    "confidence": "explicit_card",
+    "evidence": "Direct Qwen/Qwen3-14B finetune declared in the model card and Hub tags. Model card specifies full-parameter BF16 SFT, 625 steps and FSDP2.",
+    "source": "https://huggingface.co/Tool-Deference/Qwen3-14B-SFT-Augmented-Tool-Use/blob/a56b341eb4da5c90f863749ebd6eb1308df25f60/README.md",
+    "card": "https://huggingface.co/Tool-Deference/Qwen3-14B-SFT-Augmented-Tool-Use/blob/a56b341eb4da5c90f863749ebd6eb1308df25f60/README.md",
+    "author_rank": 8,
+    "repo_rank": 1,
+    "layout": "single",
+    "safetensors_bf16": 14768307200,
+    "config_dtype": "float32",
+    "metadata_sha256": {
+      "README.md": "b36321e2e1746181755f5ff31a963958dec03ede1593e23216ca768db3c9a724",
+      "config.json": "abe6b80c7a29c0edaf6caf368530112aea73bb0d29259b255759d7a762f67b0c"
+    },
+    "note": "Config names float32. The Hub tensor metadata and training card identify BF16. Verify actual tensor dtypes before use."
+  },
+  {
+    "id": "s07",
+    "repo": "DCAgent/staqc-sandboxes-traces-terminus-2_Qwen3-14B",
+    "revision": "a42f8024682a93f927f9e2147f300e095ef59f1f",
+    "base_model": "Qwen/Qwen3-14B",
+    "confidence": "trainer_full_tag",
+    "evidence": "Direct Qwen/Qwen3-14B finetune declared in the model card and Hub tags. LLaMA-Factory training card includes full and generated_from_trainer tags. Run summary also identifies the direct parent. Trainer state reports 775 optimizer steps.",
+    "source": "https://huggingface.co/DCAgent/staqc-sandboxes-traces-terminus-2_Qwen3-14B/blob/a42f8024682a93f927f9e2147f300e095ef59f1f/run_summary.json",
+    "card": "https://huggingface.co/DCAgent/staqc-sandboxes-traces-terminus-2_Qwen3-14B/blob/a42f8024682a93f927f9e2147f300e095ef59f1f/README.md",
+    "author_rank": 9,
+    "repo_rank": 1,
+    "layout": "sharded",
+    "safetensors_bf16": 14768307200,
+    "config_dtype": "bfloat16",
+    "metadata_sha256": {
+      "README.md": "3b1c0e9c70b478dd9dd8413efb177b46190c9ba7e183af355a66ffe86be71e20",
+      "config.json": "3d71b2266acde9a4269a50281a232ed9b9150b3b24ad7fb7b5b3282cd15247b0",
+      "model.safetensors.index.json": "f5b7b9b7bbd44964fc01d006482c469b20a0bea4af6c4253a3f5564e76f46ae8",
+      "run_summary.json": "a443fe20fb7c120537b8ab8dee6af4994edc0f61f7dccee1275be92858985f1c",
+      "trainer_state.json": "f94728e289409fb3e691c2857337ed18a64da723adcc0f1f7898e77805443ce6"
+    }
+  },
+  {
+    "id": "s08",
+    "repo": "akshay-sked/qwen3-14b-svamp-full-dpo",
+    "revision": "359fe0a714ba2c4266e19077339320502209f65c",
+    "base_model": "Qwen/Qwen3-14B",
+    "confidence": "training_config",
+    "evidence": "Direct Qwen/Qwen3-14B finetune declared in the model card and Hub tags. LLaMA-Factory training card includes full and generated_from_trainer tags. Published training configuration selects the same parent and full tuning.",
+    "source": "https://huggingface.co/akshay-sked/qwen3-14b-svamp-full-dpo/blob/359fe0a714ba2c4266e19077339320502209f65c/training_config.yaml",
+    "card": "https://huggingface.co/akshay-sked/qwen3-14b-svamp-full-dpo/blob/359fe0a714ba2c4266e19077339320502209f65c/README.md",
+    "author_rank": 11,
+    "repo_rank": 1,
+    "layout": "sharded",
+    "safetensors_bf16": 14768307200,
+    "config_dtype": "bfloat16",
+    "metadata_sha256": {
+      "README.md": "f8fc5d6cdc5ac089be8aa0e6c680fda7452f3fa6a1fb4274f23865fd2a39ab46",
+      "config.json": "cb2bd36c97f7dadd597846a675bc008b0945b795cc0c8448b73d53c91e6e5932",
+      "model.safetensors.index.json": "af9cd4e3bd21c994f831887e4e68f68ad2b1572e92db87e5aa4f8e5c3af83aa6",
+      "training_config.yaml": "30d3d9ecdf77a76eebe830c3e788a646a5b1fb8525926df7f5f28839f60db908"
+    }
+  },
+  {
+    "id": "s09",
+    "repo": "KKHYA/qwen3-14b-fft-math",
+    "revision": "c8c8dfca6cc1a8b84a9879d5ad6bc946ed897c31",
+    "base_model": "Qwen/Qwen3-14B",
+    "confidence": "trainer_full_tag",
+    "evidence": "Direct Qwen/Qwen3-14B finetune declared in the model card and Hub tags. LLaMA-Factory training card includes full and generated_from_trainer tags. Trainer state reports 938 optimizer steps.",
+    "source": "https://huggingface.co/KKHYA/qwen3-14b-fft-math/blob/c8c8dfca6cc1a8b84a9879d5ad6bc946ed897c31/README.md",
+    "card": "https://huggingface.co/KKHYA/qwen3-14b-fft-math/blob/c8c8dfca6cc1a8b84a9879d5ad6bc946ed897c31/README.md",
+    "author_rank": 12,
+    "repo_rank": 1,
+    "layout": "single",
+    "safetensors_bf16": 14768307200,
+    "config_dtype": "bfloat16",
+    "metadata_sha256": {
+      "README.md": "a5f5a348f247e3944b29cc586b9270c9cf4c3e0ff5ba5dcb337d71b132dd3662",
+      "config.json": "7de52b0323fc981236a4a9f7bb1f27f53d75c98ddcca6c356c2dfe768bc5dbd8",
+      "trainer_state.json": "9b05d1b0583446c419f67f6d3ab3ad77ec51e5ea459ee9fbd566803bbfdbe9cb"
+    }
+  },
+  {
+    "id": "s10",
+    "repo": "aigise/aigise-gemini-Qwen3-14B-sft",
+    "revision": "f16f8d86026208609a1308badd53ff3c480966f3",
+    "base_model": "Qwen/Qwen3-14B",
+    "confidence": "trainer_full_tag",
+    "evidence": "Direct Qwen/Qwen3-14B finetune declared in the model card and Hub tags. LLaMA-Factory training card includes full and generated_from_trainer tags. Trainer state reports 10 optimizer steps.",
+    "source": "https://huggingface.co/aigise/aigise-gemini-Qwen3-14B-sft/blob/f16f8d86026208609a1308badd53ff3c480966f3/README.md",
+    "card": "https://huggingface.co/aigise/aigise-gemini-Qwen3-14B-sft/blob/f16f8d86026208609a1308badd53ff3c480966f3/README.md",
+    "author_rank": 13,
+    "repo_rank": 1,
+    "layout": "sharded",
+    "safetensors_bf16": 14768307200,
+    "config_dtype": "bfloat16",
+    "metadata_sha256": {
+      "README.md": "3c7ca0d0c99a6732962a220ff320b0df72cb5b8890c8f91123748a88d2be5b97",
+      "config.json": "18138ed618ae7364a68a99e38e8e3a636f055f5bb8392884e930f05037e3116e",
+      "model.safetensors.index.json": "f5b7b9b7bbd44964fc01d006482c469b20a0bea4af6c4253a3f5564e76f46ae8",
+      "trainer_state.json": "e0f87405cc1fc1a5f0e326e931cb26a85e1725b2fcbc289addbca5627b6588c6"
+    }
+  }
+]

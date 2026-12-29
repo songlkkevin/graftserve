@@ -1,0 +1,1223 @@
+{
+  "base": {
+    "repo": "Qwen/Qwen3-32B",
+    "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+    "tensors": {
+      "0.down": [
+        "model-00001-of-00017.safetensors",
+        1555838352,
+        262144000
+      ],
+      "0.gate": [
+        "model-00001-of-00017.safetensors",
+        1817982352,
+        262144000
+      ],
+      "0.k": [
+        "model-00001-of-00017.safetensors",
+        2342280848,
+        10485760
+      ],
+      "0.o": [
+        "model-00001-of-00017.safetensors",
+        2352766608,
+        83886080
+      ],
+      "0.q": [
+        "model-00001-of-00017.safetensors",
+        2436652944,
+        83886080
+      ],
+      "0.up": [
+        "model-00001-of-00017.safetensors",
+        2080126352,
+        262144000
+      ],
+      "0.v": [
+        "model-00001-of-00017.safetensors",
+        2520539024,
+        10485760
+      ],
+      "32.down": [
+        "model-00009-of-00017.safetensors",
+        1499520504,
+        262144000
+      ],
+      "32.gate": [
+        "model-00009-of-00017.safetensors",
+        1761664504,
+        262144000
+      ],
+      "32.k": [
+        "model-00009-of-00017.safetensors",
+        2285963000,
+        10485760
+      ],
+      "32.o": [
+        "model-00009-of-00017.safetensors",
+        2296448760,
+        83886080
+      ],
+      "32.q": [
+        "model-00009-of-00017.safetensors",
+        2380335096,
+        83886080
+      ],
+      "32.up": [
+        "model-00009-of-00017.safetensors",
+        2023808504,
+        262144000
+      ],
+      "32.v": [
+        "model-00009-of-00017.safetensors",
+        2464221176,
+        10485760
+      ],
+      "63.down": [
+        "model-00017-of-00017.safetensors",
+        2080145320,
+        262144000
+      ],
+      "63.gate": [
+        "model-00017-of-00017.safetensors",
+        2342289320,
+        262144000
+      ],
+      "63.k": [
+        "model-00017-of-00017.safetensors",
+        2866587816,
+        10485760
+      ],
+      "63.o": [
+        "model-00017-of-00017.safetensors",
+        2877073576,
+        83886080
+      ],
+      "63.q": [
+        "model-00017-of-00017.safetensors",
+        2960959912,
+        83886080
+      ],
+      "63.up": [
+        "model-00017-of-00017.safetensors",
+        2604433320,
+        262144000
+      ],
+      "63.v": [
+        "model-00017-of-00017.safetensors",
+        3044845992,
+        10485760
+      ]
+    }
+  },
+  "s01": {
+    "repo": "yueqis/Qwen3-32B-30K-sft",
+    "revision": "6f184dd58f140d5686894f5a0ae0faa5ae5855d6",
+    "tensors": {
+      "0.down": [
+        "model-00001-of-00014.safetensors",
+        1555839616,
+        262144000
+      ],
+      "0.gate": [
+        "model-00001-of-00014.safetensors",
+        1817983616,
+        262144000
+      ],
+      "0.k": [
+        "model-00001-of-00014.safetensors",
+        2342282112,
+        10485760
+      ],
+      "0.o": [
+        "model-00001-of-00014.safetensors",
+        2352767872,
+        83886080
+      ],
+      "0.q": [
+        "model-00001-of-00014.safetensors",
+        2436654208,
+        83886080
+      ],
+      "0.up": [
+        "model-00001-of-00014.safetensors",
+        2080127616,
+        262144000
+      ],
+      "0.v": [
+        "model-00001-of-00014.safetensors",
+        2520540288,
+        10485760
+      ],
+      "32.down": [
+        "model-00007-of-00014.safetensors",
+        3449915128,
+        262144000
+      ],
+      "32.gate": [
+        "model-00007-of-00014.safetensors",
+        3712059128,
+        262144000
+      ],
+      "32.k": [
+        "model-00007-of-00014.safetensors",
+        4236357624,
+        10485760
+      ],
+      "32.o": [
+        "model-00007-of-00014.safetensors",
+        4246843384,
+        83886080
+      ],
+      "32.q": [
+        "model-00007-of-00014.safetensors",
+        4330729720,
+        83886080
+      ],
+      "32.up": [
+        "model-00007-of-00014.safetensors",
+        3974203128,
+        262144000
+      ],
+      "32.v": [
+        "model-00007-of-00014.safetensors",
+        4414615800,
+        10485760
+      ],
+      "63.down": [
+        "model-00014-of-00014.safetensors",
+        1555835560,
+        262144000
+      ],
+      "63.gate": [
+        "model-00013-of-00014.safetensors",
+        4425101560,
+        262144000
+      ],
+      "63.k": [
+        "model-00013-of-00014.safetensors",
+        4687245816,
+        10485760
+      ],
+      "63.o": [
+        "model-00013-of-00014.safetensors",
+        4697731576,
+        83886080
+      ],
+      "63.q": [
+        "model-00013-of-00014.safetensors",
+        4781617912,
+        83886080
+      ],
+      "63.up": [
+        "model-00014-of-00014.safetensors",
+        1817979560,
+        262144000
+      ],
+      "63.v": [
+        "model-00013-of-00014.safetensors",
+        4865503992,
+        10485760
+      ]
+    }
+  },
+  "s02": {
+    "repo": "laion/alfworld-swesmith-r2egym-swegym-131k-32B-lc",
+    "revision": "bdebe18eb68ab6a4592bccba1034f6b0ae7e848f",
+    "tensors": {
+      "0.down": [
+        "model-00001-of-00014.safetensors",
+        1555839616,
+        262144000
+      ],
+      "0.gate": [
+        "model-00001-of-00014.safetensors",
+        1817983616,
+        262144000
+      ],
+      "0.k": [
+        "model-00001-of-00014.safetensors",
+        2342282112,
+        10485760
+      ],
+      "0.o": [
+        "model-00001-of-00014.safetensors",
+        2352767872,
+        83886080
+      ],
+      "0.q": [
+        "model-00001-of-00014.safetensors",
+        2436654208,
+        83886080
+      ],
+      "0.up": [
+        "model-00001-of-00014.safetensors",
+        2080127616,
+        262144000
+      ],
+      "0.v": [
+        "model-00001-of-00014.safetensors",
+        2520540288,
+        10485760
+      ],
+      "32.down": [
+        "model-00007-of-00014.safetensors",
+        3449915128,
+        262144000
+      ],
+      "32.gate": [
+        "model-00007-of-00014.safetensors",
+        3712059128,
+        262144000
+      ],
+      "32.k": [
+        "model-00007-of-00014.safetensors",
+        4236357624,
+        10485760
+      ],
+      "32.o": [
+        "model-00007-of-00014.safetensors",
+        4246843384,
+        83886080
+      ],
+      "32.q": [
+        "model-00007-of-00014.safetensors",
+        4330729720,
+        83886080
+      ],
+      "32.up": [
+        "model-00007-of-00014.safetensors",
+        3974203128,
+        262144000
+      ],
+      "32.v": [
+        "model-00007-of-00014.safetensors",
+        4414615800,
+        10485760
+      ],
+      "63.down": [
+        "model-00014-of-00014.safetensors",
+        1555835560,
+        262144000
+      ],
+      "63.gate": [
+        "model-00013-of-00014.safetensors",
+        4425101560,
+        262144000
+      ],
+      "63.k": [
+        "model-00013-of-00014.safetensors",
+        4687245816,
+        10485760
+      ],
+      "63.o": [
+        "model-00013-of-00014.safetensors",
+        4697731576,
+        83886080
+      ],
+      "63.q": [
+        "model-00013-of-00014.safetensors",
+        4781617912,
+        83886080
+      ],
+      "63.up": [
+        "model-00014-of-00014.safetensors",
+        1817979560,
+        262144000
+      ],
+      "63.v": [
+        "model-00013-of-00014.safetensors",
+        4865503992,
+        10485760
+      ]
+    }
+  },
+  "s03": {
+    "repo": "DCAgent2/g1_diverse_tezos_100k_32b",
+    "revision": "564438d7288210813edde1f5b71bae75beec9a3e",
+    "tensors": {
+      "0.down": [
+        "model-00001-of-00014.safetensors",
+        1555839616,
+        262144000
+      ],
+      "0.gate": [
+        "model-00001-of-00014.safetensors",
+        1817983616,
+        262144000
+      ],
+      "0.k": [
+        "model-00001-of-00014.safetensors",
+        2342282112,
+        10485760
+      ],
+      "0.o": [
+        "model-00001-of-00014.safetensors",
+        2352767872,
+        83886080
+      ],
+      "0.q": [
+        "model-00001-of-00014.safetensors",
+        2436654208,
+        83886080
+      ],
+      "0.up": [
+        "model-00001-of-00014.safetensors",
+        2080127616,
+        262144000
+      ],
+      "0.v": [
+        "model-00001-of-00014.safetensors",
+        2520540288,
+        10485760
+      ],
+      "32.down": [
+        "model-00007-of-00014.safetensors",
+        3449915128,
+        262144000
+      ],
+      "32.gate": [
+        "model-00007-of-00014.safetensors",
+        3712059128,
+        262144000
+      ],
+      "32.k": [
+        "model-00007-of-00014.safetensors",
+        4236357624,
+        10485760
+      ],
+      "32.o": [
+        "model-00007-of-00014.safetensors",
+        4246843384,
+        83886080
+      ],
+      "32.q": [
+        "model-00007-of-00014.safetensors",
+        4330729720,
+        83886080
+      ],
+      "32.up": [
+        "model-00007-of-00014.safetensors",
+        3974203128,
+        262144000
+      ],
+      "32.v": [
+        "model-00007-of-00014.safetensors",
+        4414615800,
+        10485760
+      ],
+      "63.down": [
+        "model-00014-of-00014.safetensors",
+        1555835560,
+        262144000
+      ],
+      "63.gate": [
+        "model-00013-of-00014.safetensors",
+        4425101560,
+        262144000
+      ],
+      "63.k": [
+        "model-00013-of-00014.safetensors",
+        4687245816,
+        10485760
+      ],
+      "63.o": [
+        "model-00013-of-00014.safetensors",
+        4697731576,
+        83886080
+      ],
+      "63.q": [
+        "model-00013-of-00014.safetensors",
+        4781617912,
+        83886080
+      ],
+      "63.up": [
+        "model-00014-of-00014.safetensors",
+        1817979560,
+        262144000
+      ],
+      "63.v": [
+        "model-00013-of-00014.safetensors",
+        4865503992,
+        10485760
+      ]
+    }
+  },
+  "s04": {
+    "repo": "VladShash/big-prompter",
+    "revision": "fd94f913f10ef59d7f922514ddd5fab100e37809",
+    "tensors": {
+      "0.down": [
+        "model-00001-of-00014.safetensors",
+        1555839616,
+        262144000
+      ],
+      "0.gate": [
+        "model-00001-of-00014.safetensors",
+        1817983616,
+        262144000
+      ],
+      "0.k": [
+        "model-00001-of-00014.safetensors",
+        2342282112,
+        10485760
+      ],
+      "0.o": [
+        "model-00001-of-00014.safetensors",
+        2352767872,
+        83886080
+      ],
+      "0.q": [
+        "model-00001-of-00014.safetensors",
+        2436654208,
+        83886080
+      ],
+      "0.up": [
+        "model-00001-of-00014.safetensors",
+        2080127616,
+        262144000
+      ],
+      "0.v": [
+        "model-00001-of-00014.safetensors",
+        2520540288,
+        10485760
+      ],
+      "32.down": [
+        "model-00007-of-00014.safetensors",
+        3449915128,
+        262144000
+      ],
+      "32.gate": [
+        "model-00007-of-00014.safetensors",
+        3712059128,
+        262144000
+      ],
+      "32.k": [
+        "model-00007-of-00014.safetensors",
+        4236357624,
+        10485760
+      ],
+      "32.o": [
+        "model-00007-of-00014.safetensors",
+        4246843384,
+        83886080
+      ],
+      "32.q": [
+        "model-00007-of-00014.safetensors",
+        4330729720,
+        83886080
+      ],
+      "32.up": [
+        "model-00007-of-00014.safetensors",
+        3974203128,
+        262144000
+      ],
+      "32.v": [
+        "model-00007-of-00014.safetensors",
+        4414615800,
+        10485760
+      ],
+      "63.down": [
+        "model-00014-of-00014.safetensors",
+        1555835560,
+        262144000
+      ],
+      "63.gate": [
+        "model-00013-of-00014.safetensors",
+        4425101560,
+        262144000
+      ],
+      "63.k": [
+        "model-00013-of-00014.safetensors",
+        4687245816,
+        10485760
+      ],
+      "63.o": [
+        "model-00013-of-00014.safetensors",
+        4697731576,
+        83886080
+      ],
+      "63.q": [
+        "model-00013-of-00014.safetensors",
+        4781617912,
+        83886080
+      ],
+      "63.up": [
+        "model-00014-of-00014.safetensors",
+        1817979560,
+        262144000
+      ],
+      "63.v": [
+        "model-00013-of-00014.safetensors",
+        4865503992,
+        10485760
+      ]
+    }
+  },
+  "s05": {
+    "repo": "DCAgent/g1_nemotron_3160_32b",
+    "revision": "6b0e5f23447d4ad4d7e3ded45acfea76f292db2a",
+    "tensors": {
+      "0.down": [
+        "model-00001-of-00014.safetensors",
+        1555839616,
+        262144000
+      ],
+      "0.gate": [
+        "model-00001-of-00014.safetensors",
+        1817983616,
+        262144000
+      ],
+      "0.k": [
+        "model-00001-of-00014.safetensors",
+        2342282112,
+        10485760
+      ],
+      "0.o": [
+        "model-00001-of-00014.safetensors",
+        2352767872,
+        83886080
+      ],
+      "0.q": [
+        "model-00001-of-00014.safetensors",
+        2436654208,
+        83886080
+      ],
+      "0.up": [
+        "model-00001-of-00014.safetensors",
+        2080127616,
+        262144000
+      ],
+      "0.v": [
+        "model-00001-of-00014.safetensors",
+        2520540288,
+        10485760
+      ],
+      "32.down": [
+        "model-00007-of-00014.safetensors",
+        3449915128,
+        262144000
+      ],
+      "32.gate": [
+        "model-00007-of-00014.safetensors",
+        3712059128,
+        262144000
+      ],
+      "32.k": [
+        "model-00007-of-00014.safetensors",
+        4236357624,
+        10485760
+      ],
+      "32.o": [
+        "model-00007-of-00014.safetensors",
+        4246843384,
+        83886080
+      ],
+      "32.q": [
+        "model-00007-of-00014.safetensors",
+        4330729720,
+        83886080
+      ],
+      "32.up": [
+        "model-00007-of-00014.safetensors",
+        3974203128,
+        262144000
+      ],
+      "32.v": [
+        "model-00007-of-00014.safetensors",
+        4414615800,
+        10485760
+      ],
+      "63.down": [
+        "model-00014-of-00014.safetensors",
+        1555835560,
+        262144000
+      ],
+      "63.gate": [
+        "model-00013-of-00014.safetensors",
+        4425101560,
+        262144000
+      ],
+      "63.k": [
+        "model-00013-of-00014.safetensors",
+        4687245816,
+        10485760
+      ],
+      "63.o": [
+        "model-00013-of-00014.safetensors",
+        4697731576,
+        83886080
+      ],
+      "63.q": [
+        "model-00013-of-00014.safetensors",
+        4781617912,
+        83886080
+      ],
+      "63.up": [
+        "model-00014-of-00014.safetensors",
+        1817979560,
+        262144000
+      ],
+      "63.v": [
+        "model-00013-of-00014.safetensors",
+        4865503992,
+        10485760
+      ]
+    }
+  },
+  "s06": {
+    "repo": "ecnu-icalk/PsychAgent-Qwen3-32B",
+    "revision": "bb8e58c02f5f1224b709c33e3d1493d960175482",
+    "tensors": {
+      "0.down": [
+        "model-00001-of-00014.safetensors",
+        1555839616,
+        262144000
+      ],
+      "0.gate": [
+        "model-00001-of-00014.safetensors",
+        1817983616,
+        262144000
+      ],
+      "0.k": [
+        "model-00001-of-00014.safetensors",
+        2342282112,
+        10485760
+      ],
+      "0.o": [
+        "model-00001-of-00014.safetensors",
+        2352767872,
+        83886080
+      ],
+      "0.q": [
+        "model-00001-of-00014.safetensors",
+        2436654208,
+        83886080
+      ],
+      "0.up": [
+        "model-00001-of-00014.safetensors",
+        2080127616,
+        262144000
+      ],
+      "0.v": [
+        "model-00001-of-00014.safetensors",
+        2520540288,
+        10485760
+      ],
+      "32.down": [
+        "model-00007-of-00014.safetensors",
+        3449915128,
+        262144000
+      ],
+      "32.gate": [
+        "model-00007-of-00014.safetensors",
+        3712059128,
+        262144000
+      ],
+      "32.k": [
+        "model-00007-of-00014.safetensors",
+        4236357624,
+        10485760
+      ],
+      "32.o": [
+        "model-00007-of-00014.safetensors",
+        4246843384,
+        83886080
+      ],
+      "32.q": [
+        "model-00007-of-00014.safetensors",
+        4330729720,
+        83886080
+      ],
+      "32.up": [
+        "model-00007-of-00014.safetensors",
+        3974203128,
+        262144000
+      ],
+      "32.v": [
+        "model-00007-of-00014.safetensors",
+        4414615800,
+        10485760
+      ],
+      "63.down": [
+        "model-00014-of-00014.safetensors",
+        1555835560,
+        262144000
+      ],
+      "63.gate": [
+        "model-00013-of-00014.safetensors",
+        4425101560,
+        262144000
+      ],
+      "63.k": [
+        "model-00013-of-00014.safetensors",
+        4687245816,
+        10485760
+      ],
+      "63.o": [
+        "model-00013-of-00014.safetensors",
+        4697731576,
+        83886080
+      ],
+      "63.q": [
+        "model-00013-of-00014.safetensors",
+        4781617912,
+        83886080
+      ],
+      "63.up": [
+        "model-00014-of-00014.safetensors",
+        1817979560,
+        262144000
+      ],
+      "63.v": [
+        "model-00013-of-00014.safetensors",
+        4865503992,
+        10485760
+      ]
+    }
+  },
+  "s07": {
+    "repo": "StephYang/opus_sft_dpsk_overlap",
+    "revision": "3736465d1f1f789d8a74122e78f60a3b9e6cfa87",
+    "tensors": {
+      "0.down": [
+        "model-00001-of-00014.safetensors",
+        1555839616,
+        262144000
+      ],
+      "0.gate": [
+        "model-00001-of-00014.safetensors",
+        1817983616,
+        262144000
+      ],
+      "0.k": [
+        "model-00001-of-00014.safetensors",
+        2342282112,
+        10485760
+      ],
+      "0.o": [
+        "model-00001-of-00014.safetensors",
+        2352767872,
+        83886080
+      ],
+      "0.q": [
+        "model-00001-of-00014.safetensors",
+        2436654208,
+        83886080
+      ],
+      "0.up": [
+        "model-00001-of-00014.safetensors",
+        2080127616,
+        262144000
+      ],
+      "0.v": [
+        "model-00001-of-00014.safetensors",
+        2520540288,
+        10485760
+      ],
+      "32.down": [
+        "model-00007-of-00014.safetensors",
+        3449915128,
+        262144000
+      ],
+      "32.gate": [
+        "model-00007-of-00014.safetensors",
+        3712059128,
+        262144000
+      ],
+      "32.k": [
+        "model-00007-of-00014.safetensors",
+        4236357624,
+        10485760
+      ],
+      "32.o": [
+        "model-00007-of-00014.safetensors",
+        4246843384,
+        83886080
+      ],
+      "32.q": [
+        "model-00007-of-00014.safetensors",
+        4330729720,
+        83886080
+      ],
+      "32.up": [
+        "model-00007-of-00014.safetensors",
+        3974203128,
+        262144000
+      ],
+      "32.v": [
+        "model-00007-of-00014.safetensors",
+        4414615800,
+        10485760
+      ],
+      "63.down": [
+        "model-00014-of-00014.safetensors",
+        1555835560,
+        262144000
+      ],
+      "63.gate": [
+        "model-00013-of-00014.safetensors",
+        4425101560,
+        262144000
+      ],
+      "63.k": [
+        "model-00013-of-00014.safetensors",
+        4687245816,
+        10485760
+      ],
+      "63.o": [
+        "model-00013-of-00014.safetensors",
+        4697731576,
+        83886080
+      ],
+      "63.q": [
+        "model-00013-of-00014.safetensors",
+        4781617912,
+        83886080
+      ],
+      "63.up": [
+        "model-00014-of-00014.safetensors",
+        1817979560,
+        262144000
+      ],
+      "63.v": [
+        "model-00013-of-00014.safetensors",
+        4865503992,
+        10485760
+      ]
+    }
+  },
+  "s08": {
+    "repo": "aigise/aigise-gemini-Qwen3-32B-sft",
+    "revision": "f787a46e00092db7a86295c0291853b861b7fa47",
+    "tensors": {
+      "0.down": [
+        "model-00001-of-00014.safetensors",
+        1555839616,
+        262144000
+      ],
+      "0.gate": [
+        "model-00001-of-00014.safetensors",
+        1817983616,
+        262144000
+      ],
+      "0.k": [
+        "model-00001-of-00014.safetensors",
+        2342282112,
+        10485760
+      ],
+      "0.o": [
+        "model-00001-of-00014.safetensors",
+        2352767872,
+        83886080
+      ],
+      "0.q": [
+        "model-00001-of-00014.safetensors",
+        2436654208,
+        83886080
+      ],
+      "0.up": [
+        "model-00001-of-00014.safetensors",
+        2080127616,
+        262144000
+      ],
+      "0.v": [
+        "model-00001-of-00014.safetensors",
+        2520540288,
+        10485760
+      ],
+      "32.down": [
+        "model-00007-of-00014.safetensors",
+        3449915128,
+        262144000
+      ],
+      "32.gate": [
+        "model-00007-of-00014.safetensors",
+        3712059128,
+        262144000
+      ],
+      "32.k": [
+        "model-00007-of-00014.safetensors",
+        4236357624,
+        10485760
+      ],
+      "32.o": [
+        "model-00007-of-00014.safetensors",
+        4246843384,
+        83886080
+      ],
+      "32.q": [
+        "model-00007-of-00014.safetensors",
+        4330729720,
+        83886080
+      ],
+      "32.up": [
+        "model-00007-of-00014.safetensors",
+        3974203128,
+        262144000
+      ],
+      "32.v": [
+        "model-00007-of-00014.safetensors",
+        4414615800,
+        10485760
+      ],
+      "63.down": [
+        "model-00014-of-00014.safetensors",
+        1555835560,
+        262144000
+      ],
+      "63.gate": [
+        "model-00013-of-00014.safetensors",
+        4425101560,
+        262144000
+      ],
+      "63.k": [
+        "model-00013-of-00014.safetensors",
+        4687245816,
+        10485760
+      ],
+      "63.o": [
+        "model-00013-of-00014.safetensors",
+        4697731576,
+        83886080
+      ],
+      "63.q": [
+        "model-00013-of-00014.safetensors",
+        4781617912,
+        83886080
+      ],
+      "63.up": [
+        "model-00014-of-00014.safetensors",
+        1817979560,
+        262144000
+      ],
+      "63.v": [
+        "model-00013-of-00014.safetensors",
+        4865503992,
+        10485760
+      ]
+    }
+  },
+  "s09": {
+    "repo": "nyu-dice-lab/VeriThoughts-Reasoning-32B-Qwen3-Superset",
+    "revision": "ef0a0799a67af9f5eb51d0b204c0368650f204ec",
+    "tensors": {
+      "0.down": [
+        "model-00001-of-00014.safetensors",
+        1555839616,
+        262144000
+      ],
+      "0.gate": [
+        "model-00001-of-00014.safetensors",
+        1817983616,
+        262144000
+      ],
+      "0.k": [
+        "model-00001-of-00014.safetensors",
+        2342282112,
+        10485760
+      ],
+      "0.o": [
+        "model-00001-of-00014.safetensors",
+        2352767872,
+        83886080
+      ],
+      "0.q": [
+        "model-00001-of-00014.safetensors",
+        2436654208,
+        83886080
+      ],
+      "0.up": [
+        "model-00001-of-00014.safetensors",
+        2080127616,
+        262144000
+      ],
+      "0.v": [
+        "model-00001-of-00014.safetensors",
+        2520540288,
+        10485760
+      ],
+      "32.down": [
+        "model-00007-of-00014.safetensors",
+        3449915128,
+        262144000
+      ],
+      "32.gate": [
+        "model-00007-of-00014.safetensors",
+        3712059128,
+        262144000
+      ],
+      "32.k": [
+        "model-00007-of-00014.safetensors",
+        4236357624,
+        10485760
+      ],
+      "32.o": [
+        "model-00007-of-00014.safetensors",
+        4246843384,
+        83886080
+      ],
+      "32.q": [
+        "model-00007-of-00014.safetensors",
+        4330729720,
+        83886080
+      ],
+      "32.up": [
+        "model-00007-of-00014.safetensors",
+        3974203128,
+        262144000
+      ],
+      "32.v": [
+        "model-00007-of-00014.safetensors",
+        4414615800,
+        10485760
+      ],
+      "63.down": [
+        "model-00014-of-00014.safetensors",
+        1555835560,
+        262144000
+      ],
+      "63.gate": [
+        "model-00013-of-00014.safetensors",
+        4425101560,
+        262144000
+      ],
+      "63.k": [
+        "model-00013-of-00014.safetensors",
+        4687245816,
+        10485760
+      ],
+      "63.o": [
+        "model-00013-of-00014.safetensors",
+        4697731576,
+        83886080
+      ],
+      "63.q": [
+        "model-00013-of-00014.safetensors",
+        4781617912,
+        83886080
+      ],
+      "63.up": [
+        "model-00014-of-00014.safetensors",
+        1817979560,
+        262144000
+      ],
+      "63.v": [
+        "model-00013-of-00014.safetensors",
+        4865503992,
+        10485760
+      ]
+    }
+  },
+  "s10": {
+    "repo": "DCAgent3/g1_diverse_tezos_top4_316_32b",
+    "revision": "1cddc67ec0bef876714e337b7b159a645ecbe353",
+    "tensors": {
+      "0.down": [
+        "model-00001-of-00014.safetensors",
+        1555839616,
+        262144000
+      ],
+      "0.gate": [
+        "model-00001-of-00014.safetensors",
+        1817983616,
+        262144000
+      ],
+      "0.k": [
+        "model-00001-of-00014.safetensors",
+        2342282112,
+        10485760
+      ],
+      "0.o": [
+        "model-00001-of-00014.safetensors",
+        2352767872,
+        83886080
+      ],
+      "0.q": [
+        "model-00001-of-00014.safetensors",
+        2436654208,
+        83886080
+      ],
+      "0.up": [
+        "model-00001-of-00014.safetensors",
+        2080127616,
+        262144000
+      ],
+      "0.v": [
+        "model-00001-of-00014.safetensors",
+        2520540288,
+        10485760
+      ],
+      "32.down": [
+        "model-00007-of-00014.safetensors",
+        3449915128,
+        262144000
+      ],
+      "32.gate": [
+        "model-00007-of-00014.safetensors",
+        3712059128,
+        262144000
+      ],
+      "32.k": [
+        "model-00007-of-00014.safetensors",
+        4236357624,
+        10485760
+      ],
+      "32.o": [
+        "model-00007-of-00014.safetensors",
+        4246843384,
+        83886080
+      ],
+      "32.q": [
+        "model-00007-of-00014.safetensors",
+        4330729720,
+        83886080
+      ],
+      "32.up": [
+        "model-00007-of-00014.safetensors",
+        3974203128,
+        262144000
+      ],
+      "32.v": [
+        "model-00007-of-00014.safetensors",
+        4414615800,
+        10485760
+      ],
+      "63.down": [
+        "model-00014-of-00014.safetensors",
+        1555835560,
+        262144000
+      ],
+      "63.gate": [
+        "model-00013-of-00014.safetensors",
+        4425101560,
+        262144000
+      ],
+      "63.k": [
+        "model-00013-of-00014.safetensors",
+        4687245816,
+        10485760
+      ],
+      "63.o": [
+        "model-00013-of-00014.safetensors",
+        4697731576,
+        83886080
+      ],
+      "63.q": [
+        "model-00013-of-00014.safetensors",
+        4781617912,
+        83886080
+      ],
+      "63.up": [
+        "model-00014-of-00014.safetensors",
+        1817979560,
+        262144000
+      ],
+      "63.v": [
+        "model-00013-of-00014.safetensors",
+        4865503992,
+        10485760
+      ]
+    }
+  }
+}

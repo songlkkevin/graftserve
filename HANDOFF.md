@@ -6,6 +6,7 @@
 
 ## 代码分支与复现
 
+- 子模块 `324892e` 保存 [Qwen3-8B 权重分布调查](graftserve-code/experiments/q8_survey/README.md) 和 [14B、32B 全层统计](graftserve-code/experiments/qscale/README.md) 的复现工具。主仓库的 [8B 数据](results/q8_survey/) 与 [跨规模数据](results/qscale/) 包含抽样版本、直方图和逐层统计。
 - [Direct12 + C 实验代码](graftserve-code/experiments/q8_gpu/DIRECT12_C.md)已在子模块 `8f7dede` 存档，涵盖单 FT 的 Compact 和 2–4 个 FT 的 MappedSet。当前关注常规组 S02、S04、S06、S07。此快照通过 CPU 回读和 22 个 Python 测试，未重新编译 CUDA 或运行 H20 测试。权重、样本清单和历史跑分另存。
 - `main` 的 [Decode 代码](graftserve-code/kernels/README.md)按职责拆分。[codec/](graftserve-code/kernels/codec/) 负责打包和布局，[decode/](graftserve-code/kernels/decode/) 通过 `from decode import Engine`、`bank = engine.pack(base, variants)` 和 `bank.prepare_decode(xs, ids=ids)` 统一处理 17 种组合。仅基座走 Selective 的 K=1 特化，四变体走 Full，五模型按形状和行数选择路径。[baselines/](graftserve-code/kernels/baselines/) 包含 cuBLAS BF16、同序 Dense MMA、独立 Direct12 和可选 ZipServ 对照。仅 1–3 个变体有请求时，主线没有对应的联合算子。不要把独立打包的 Direct12 计作共享布局的回退。
 - 主仓库 `decompress-kernel`（`3466eab`）固定子模块同名分支的 `20f335e`。分离布局、在线熵编码、位宽与 WGMMA 探索、旧诊断和报告脚本均可从这里取回。离线 `compression/` 和实验 CSV 继续保留。下文历史验证数量对应各自的实验版本。
@@ -63,6 +64,22 @@
 - [x] [H20 上的 ZipServ NCU 诊断](docs/EXPERIMENTS.md#72-zipserv-的-h20-内核瓶颈)。Qwen3-8B 第 18 层基座在 1 / 8 行、split-K 为 1 / 8 / 16 时完成[四投影逐核采集及清缓存对照](results/decode/zipserv/ncu.csv)。8 行 Gate/Up 的 8 档主核执行 1.352 亿条 warp 指令，指令发射达峰值的 76.74%，清缓存后 DRAM 吞吐仅达 11.66%。[五类位操作与重排](results/decode/zipserv/ncu_sass.csv)占指令数的 40.45%。优先压低融合解码的指令数和偏移依赖。Down 另需用分片补足线程块数。
 
 - [x] [H20 上的 ZipServ 复测](docs/EXPERIMENTS.md#71-zipserv-在-h20-上的四投影复测)。Qwen3-8B 第 18 层五模型共 20 个矩阵逐位恢复。固定 split-K 为 8 时，[32 组单投影对照](results/decode/zipserv/timings.csv)均慢于 cuBLAS。仅基座时权重节省 28.99%，[扫描五档分片](results/decode/zipserv/splits.csv)后，按各投影最低 P50 求和，1 / 8 行仍为同轮 cuBLAS 的 4.16 / 4.12 倍。各投影分别计时，未测端到端时延。
+
+- [x] **[原始 Qwen3-8B 全参微调抽样记录](docs/EXPERIMENTS.md#12-qwen3-8b-十份全参微调的差分分布)**　sgpu03 上按发布账号随机选十份，全部 36 层。基座指数分 16 档、固定主码加逐值后缀，原始位模减 / 有序 ULP / XOR 分别为 4.5808 / 4.5812 / 5.4046 bpw。两种减法都有 9 个模型的每一层低于 6.5，先继续预训练再微调的 FormalMath 为 9.63。既有 Fixed8 → Wide9 → U8S 为 8.089，7 个模型低于 6.5。保留 T2 作容量参照，原始模减可作为简化候选。本轮为 CPU 逐位回读与容量调查，尚未验证 H20 带宽。[逐层图](results/q8_survey/layers.svg) · [模型清单](results/q8_survey/models.json) · [复现](graftserve-code/experiments/q8_survey/README.md)
+
+- [x] **[Qwen3-14B 和 32B 全层压缩统计](docs/EXPERIMENTS.md#13-qwen3-14b-与-32b-的-c-差分压缩率)**　sgpu03 上 4,416 个投影矩阵全部逐位回读。14B 十份平均 5.0081 bpw，10/10 达标。32B 的 S08 被核实线性权重全为 NaN，原抽样其余九份 6.7394 bpw。另加框外预登记备选 S11 后为 6.5085 bpw，7/10 达标，平均略高于 6.5。S09 的 15.834 bpw 包含在统计中。临时权重缓存已释放。本节只报告 CPU 统计。[汇总](results/qscale/totals.csv) · [14B](results/qscale/14/capacity.csv) · [32B](results/qscale/32/capacity.csv) · [方法](graftserve-code/experiments/qscale/README.md)
+
+- [x] **[14B 和 32B 全层 ULP 分布](docs/EXPERIMENTS.md#131-qwen3-14b-与-32b-的全层-ulp-分布)**　sgpu03 重扫原版本，4,160 个有效投影与历史记录匹配。相对各自官方基座，[14B 十份](results/qscale/14/ulp.png)绝对 ULP 的 P50 / P90 / P99 为 0 / 5 / 57，超过 127 的占 0.458%。[32B 原抽样有效九份](results/qscale/32/ulp.png)为 1 / 20 / 336 和 2.132%，S09 贡献其中 70.75% 的超限值。S08 全 NaN 另列，加入备选 S11 后为 1 / 18 / 301 和 1.986%。[14B 逐模型](results/qscale/14/ulp_models.csv) · [32B 逐模型](results/qscale/32/ulp_models.csv) · [复现](graftserve-code/experiments/qscale/README.md#只统计有序-ulp-分布)
+
+- [x] [Qwen3 三种规模的绝对 ULP 经验 CDF](docs/EXPERIMENTS.md#132-三种规模的绝对-ulp-累计分布)已按精确频数绘制。8B、14B、32B [原抽样有效模型](results/qscale/ulp_cdf.png)在 7 ULP 以内分别为 78.90%、93.18%、81.50%。另有[排除两个重尾样本的对照](results/qscale/ulp_cdf_sensitivity.png)。
+
+- [x] [基座权重绝对值与大 ULP 的联合分布](docs/EXPERIMENTS.md#133-基座权重绝对值与大-ulp-的联合分布)已按同位置权重复扫。基座绝对值小于 2⁻¹⁰ 的位置在 [14B](results/qscale/14/ulp_magnitude.csv) 占 5.91%，覆盖 99.92% 的 >127 ULP 差分。在 [32B 原抽样有效九份](results/qscale/32/ulp_magnitude.csv) 占 5.23%，覆盖 48.25%。S09 单独为 29.32%，其余八份合并为 94.03%。[条件 CDF](results/qscale/ulp_magnitude.png) · [复现](graftserve-code/experiments/qscale/README.md#基座权重绝对值与大-ulp-的联合分布)
+
+- [x] [小基座权重的空间局部性](docs/EXPERIMENTS.md#134-小基座权重的空间局部性)已在 sgpu03 扫描 8B、14B、32B 全层。14B 和 32B 第 1–5 层分别包含 50.79% 和 37.70% 的小权重，主要沿 MLP 通道形成[条纹](results/qscale/locality/windows.png)。保留每行小权重数打乱后，横向相邻命中率只差 0.03 个百分点以内。两组这五层仅占全部 >127 ULP 差分的 24.32% 和 10.90%。[逐层图](results/qscale/locality/layers.png) · [分块](results/qscale/locality/blocks.csv) · [复现](graftserve-code/experiments/qscale/README.md#小基座权重的空间局部性)
+
+- [x] [大 ULP 的层间分布](docs/EXPERIMENTS.md#135-大-ulp-的层间分布)已从 sgpu03 存档按模型复核。14B 第 1–5 层贡献 24.32% 的 >127 ULP 差分，32B 第 0–4 层贡献 11.19%，第 43–52 层贡献 18.99%。覆盖一半分别需要至少连续 18/40 和 30/64 层。[逐模型图](results/qscale/locality/ulp_by_layer.png) · [窗口统计](results/qscale/locality/tail_concentration.csv)
+
+- [x] [原始 C 与 4–7 位定长 ULP 主码](docs/EXPERIMENTS.md#136-原始-c-与定长-ulp-主码)按 8B、14B、32B 原抽样有效 10、10、9 份比较。补齐 8B S01 的 144 个投影后，C 实包分别为 7.0793、5.0081、6.7394 bpw。各规模最省的统一主码为 5、4、5 位，净码率为 7.2841、5.0918、6.9050 bpw。定长方案按例外另存 16 位估算，未实包或计时。[各模型与汇总](results/qscale/fixed_ulp.csv) · [复算](graftserve-code/experiments/qscale/fixed_ulp.py)
 
 - [x] **2026-12-24 目录和接口调整后回归。** 在 H20 容器新目录核对 67 个源码及输入文件指纹，从头编译。53 项算子 CPU 测试、116 项独立 Direct12 / Dense MMA / cuBLAS 检查、1,270 项 Full 逐位检查和 498 张图上的 3,629 项 Selective 检查全部通过。另用 README 的 K=1–5 示例核对权重地址、输出顺序及 BF16 位模式。本地通过 8 项离线压缩测试，复算的 10 份历史 CSV 与原表逐字节一致。真实权重回归使用 `python3 -Bu -m benchmarks.subset_bench --out subset/check.jsonl --k 1 2 3 4 5 --rows 1 8 --controls --warmup 3 --samples 7`，两族中层四类投影共 256 个用例、784 条记录。两族的 Subset 报告和 Qwen3 第 18 层 O 的 Joint、两种启动方式报告均可生成。ZipServ 通过 Gate/Up 四变体 1 行和 8 行测试。短测只验证功能，性能数据沿用原实验。
 

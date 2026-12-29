@@ -1,0 +1,951 @@
+{
+  "base": {
+    "repo": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "shards": {
+      "model-00001-of-00005.safetensors": {
+        "size": 3996250744,
+        "sha256": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f"
+      },
+      "model-00002-of-00005.safetensors": {
+        "size": 3993160032,
+        "sha256": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282"
+      },
+      "model-00003-of-00005.safetensors": {
+        "size": 3959604768,
+        "sha256": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836"
+      },
+      "model-00004-of-00005.safetensors": {
+        "size": 3187841392,
+        "sha256": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a"
+      },
+      "model-00005-of-00005.safetensors": {
+        "size": 1244659840,
+        "sha256": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff"
+      }
+    }
+  },
+  "s01": {
+    "author_rank": "1",
+    "repo_rank": "1",
+    "repo": "etiennebamas/formalmathatepfl",
+    "revision": "4baa3e6e3595aafb98651983916c1ce9e56a4cb6",
+    "evidence": "llama-factory|full|generated_from_trainer",
+    "downloads": "13",
+    "shards": {
+      "model.safetensors": {
+        "sha256": "4482c243ba8620201c5beb7834b6c95d52c4efd0e12310613b799bc87e43a999",
+        "size": 16381517208
+      }
+    },
+    "card_sha256": "5fad4008165bd07fa5cd2479cf77a178ba7949c7a7fb84ec6eb0e0ff57ab0c2c",
+    "config": {
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "bos_token_id": null,
+      "dtype": "bfloat16",
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 4096,
+      "initializer_range": 0.02,
+      "intermediate_size": 12288,
+      "layer_types": [
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention"
+      ],
+      "max_position_embeddings": 40960,
+      "max_window_layers": 36,
+      "model_type": "qwen3",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 36,
+      "num_key_value_heads": 8,
+      "pad_token_id": 151643,
+      "rms_norm_eps": 1e-06,
+      "rope_parameters": {
+        "rope_theta": 1000000,
+        "rope_type": "default"
+      },
+      "sliding_window": null,
+      "tie_word_embeddings": false,
+      "transformers_version": "5.2.0",
+      "use_cache": false,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "card_url": "https://huggingface.co/etiennebamas/formalmathatepfl/blob/4baa3e6e3595aafb98651983916c1ce9e56a4cb6/README.md",
+    "reported_learning_rate": 0.0001,
+    "reported_num_epochs": 1.0,
+    "reported_total_train_batch_size": 8.0,
+    "state_sha256": "b6f186efee9fd6b0316d8a4df39731c9fc12c23a3a7888c5e9d9a93419520d51",
+    "trainer_state": {
+      "epoch": 1.0,
+      "global_step": 21573,
+      "max_steps": 21573,
+      "num_train_epochs": 1,
+      "train_batch_size": 1,
+      "total_flos": 5228992760119296.0
+    }
+  },
+  "s02": {
+    "author_rank": "2",
+    "repo_rank": "1",
+    "repo": "chifural/TradingAgentRL-Qwen3-8B-SFT",
+    "revision": "77c2c2624cda7968e8da3a69564e11d0ec855b12",
+    "evidence": "llama-factory|full|generated_from_trainer",
+    "downloads": "17",
+    "shards": {
+      "model-00001-of-00004.safetensors": {
+        "sha256": "7e7baa38be6da05f673c39f4c7e98901646e29073a7c625b90be3a972bb9083f",
+        "size": 4902257696
+      },
+      "model-00002-of-00004.safetensors": {
+        "sha256": "5e57f4902558b482a2cdaa57cb90daf155cff1633b4bd85745ecd7d2891eb7d2",
+        "size": 4915960368
+      },
+      "model-00003-of-00004.safetensors": {
+        "sha256": "e04132308f683e518e1e3c676a8f0806dec420ff64ab272b6e9d3aadab6783c2",
+        "size": 4983068496
+      },
+      "model-00004-of-00004.safetensors": {
+        "sha256": "64f3a00cd3ace7f27e844b2660cfc1c2cf580bb8509fa3a5b65e6f8503ca9993",
+        "size": 1580230264
+      }
+    },
+    "card_sha256": "adf2421100b306ac2b59e0d5c68b1afa735ce4fe9ad05aa631e193f1ad3fed28",
+    "config": {
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "dtype": "bfloat16",
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 4096,
+      "initializer_range": 0.02,
+      "intermediate_size": 12288,
+      "layer_types": [
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention"
+      ],
+      "max_position_embeddings": 81920,
+      "max_window_layers": 36,
+      "model_type": "qwen3",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 36,
+      "num_key_value_heads": 8,
+      "pad_token_id": 151643,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": {
+        "type": "yarn",
+        "factor": 2.0,
+        "original_max_position_embeddings": 40960
+      },
+      "rope_theta": 1000000,
+      "sliding_window": null,
+      "tie_word_embeddings": false,
+      "transformers_version": "4.57.1",
+      "use_cache": false,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "card_url": "https://huggingface.co/chifural/TradingAgentRL-Qwen3-8B-SFT/blob/77c2c2624cda7968e8da3a69564e11d0ec855b12/README.md",
+    "reported_learning_rate": 1e-05,
+    "reported_num_epochs": 3.0,
+    "reported_total_train_batch_size": 4.0,
+    "state_sha256": "3cc7918daca79c6e48eacb7f93f8a060b124b61b4b7b458aa514d93dcd70be00",
+    "trainer_state": {
+      "epoch": 3.0,
+      "global_step": 819,
+      "max_steps": 819,
+      "num_train_epochs": 3,
+      "train_batch_size": 1,
+      "total_flos": 2.4661134707523584e+16
+    }
+  },
+  "s03": {
+    "author_rank": "3",
+    "repo_rank": "1",
+    "repo": "jackysnake/qwen-debug-unlearn",
+    "revision": "ddb8cccd327409a4599d99af2e8953e5020ef70e",
+    "evidence": "llama-factory|full|generated_from_trainer",
+    "downloads": "84",
+    "shards": {
+      "model-00001-of-00004.safetensors": {
+        "sha256": "4b92ae0df91db60a017602b35de4938b77058a1ea1fa1052a586a2a3d94010cb",
+        "size": 4902257696
+      },
+      "model-00002-of-00004.safetensors": {
+        "sha256": "8a6ffbc6c2402c07ed0f60b562a20b1e1dcff1fa060661a8ce617c32dc10ac84",
+        "size": 4915960368
+      },
+      "model-00003-of-00004.safetensors": {
+        "sha256": "ebaebb11050eff667b6e0291839860676796d35954230fd37d1b17dd71eb9cac",
+        "size": 4983068496
+      },
+      "model-00004-of-00004.safetensors": {
+        "sha256": "6f4f3ebc7a69602fcf45e97a83bde0bfc870ca55a027b9e3ccc7b5e1e1da3d03",
+        "size": 1580230264
+      }
+    },
+    "card_sha256": "8a17f3e383257e6300ed81ec3ff9d5acaa29f53a5d5f3acdbaf5e60fc6081950",
+    "config": {
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "bos_token_id": 151643,
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 4096,
+      "initializer_range": 0.02,
+      "intermediate_size": 12288,
+      "max_position_embeddings": 40960,
+      "max_window_layers": 36,
+      "model_type": "qwen3",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 36,
+      "num_key_value_heads": 8,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 1000000,
+      "sliding_window": null,
+      "tie_word_embeddings": false,
+      "torch_dtype": "bfloat16",
+      "transformers_version": "4.52.4",
+      "use_cache": false,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "card_url": "https://huggingface.co/jackysnake/qwen-debug-unlearn/blob/ddb8cccd327409a4599d99af2e8953e5020ef70e/README.md",
+    "reported_learning_rate": 1e-05,
+    "reported_num_epochs": 3.0,
+    "reported_total_train_batch_size": 64.0,
+    "state_sha256": "82a88f196ca3c889cf94f45df8c09f9ecb01e27ada982319ce37b4fa12bd8ce3",
+    "trainer_state": {
+      "epoch": 3.0,
+      "global_step": 4218,
+      "max_steps": 4218,
+      "num_train_epochs": 3,
+      "train_batch_size": 8,
+      "total_flos": 247294279680000.0
+    }
+  },
+  "s04": {
+    "author_rank": "4",
+    "repo_rank": "1",
+    "repo": "yueqis/full_sft_v0_4_mcp-qwen3-8b",
+    "revision": "3be0d2251333ce6b84a78b2db6bd82d577087048",
+    "evidence": "llama-factory|full|generated_from_trainer",
+    "downloads": "17",
+    "shards": {
+      "model-00001-of-00004.safetensors": {
+        "sha256": "c2bde4dc280e43fba0e49f8c32af0a61921c8b423802e83c8d456cb3eda042f4",
+        "size": 4902257696
+      },
+      "model-00002-of-00004.safetensors": {
+        "sha256": "633870d19ef6906134c4dbe6b150f1165074137169a66da40ac858e25661a64e",
+        "size": 4915960368
+      },
+      "model-00003-of-00004.safetensors": {
+        "sha256": "7de9c5bf35e5a51f2aa8bc2a6fbce1cc5322a1c18fc03c412fba5e7cb405e228",
+        "size": 4983068496
+      },
+      "model-00004-of-00004.safetensors": {
+        "sha256": "114b8a1e5cb6e4b044e667307c5c145e1d6c9f260b3b77e51330a6611bb79c5e",
+        "size": 1580230264
+      }
+    },
+    "card_sha256": "62fc3c9813c4698e5c1d33d6575c41f8777066254be17ff4e5d675e1ba47c2b7",
+    "config": {
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "bos_token_id": 151643,
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 4096,
+      "initializer_range": 0.02,
+      "intermediate_size": 12288,
+      "max_position_embeddings": 40960,
+      "max_window_layers": 36,
+      "model_type": "qwen3",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 36,
+      "num_key_value_heads": 8,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 1000000,
+      "sliding_window": null,
+      "tie_word_embeddings": false,
+      "torch_dtype": "bfloat16",
+      "transformers_version": "4.51.3",
+      "use_cache": false,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "card_url": "https://huggingface.co/yueqis/full_sft_v0_4_mcp-qwen3-8b/blob/3be0d2251333ce6b84a78b2db6bd82d577087048/README.md",
+    "reported_learning_rate": 1e-05,
+    "reported_num_epochs": 1.0,
+    "reported_total_train_batch_size": 128.0,
+    "state_sha256": "b52ec302c08f53595bdc9e16be886d933433372336aceb1b05c778281edd6a5f",
+    "trainer_state": {
+      "epoch": 0.9999442990029521,
+      "global_step": 1122,
+      "max_steps": 1122,
+      "num_train_epochs": 1,
+      "train_batch_size": 1,
+      "total_flos": 2976332414713856.0
+    }
+  },
+  "s05": {
+    "author_rank": "5",
+    "repo_rank": "1",
+    "repo": "lemonhat/Qwen3-8B-mixed_agenttuning_2and3_apps_C2re",
+    "revision": "7ef8904fb832d8fcba5bfc9a68ae9f410382c9c6",
+    "evidence": "llama-factory|full|generated_from_trainer",
+    "downloads": "12",
+    "shards": {
+      "model-00001-of-00004.safetensors": {
+        "sha256": "17b05ce3ba9035775d1b766052f903294621178bf0aab1d3b074763415c034ab",
+        "size": 4902257696
+      },
+      "model-00002-of-00004.safetensors": {
+        "sha256": "1b3ebe976eef74ee1241efb8e264d136ada18a003c9000aa9bd9a89fcb97f179",
+        "size": 4915960368
+      },
+      "model-00003-of-00004.safetensors": {
+        "sha256": "f29bf107b649b276847d69283b06f6135ebf899120d90bd20676a7421c124468",
+        "size": 4983068496
+      },
+      "model-00004-of-00004.safetensors": {
+        "sha256": "7eb72b384ee783e3a58a166904785425811b57c74dc14f17daba84d443cb05a2",
+        "size": 1580230264
+      }
+    },
+    "card_sha256": "bb16a9b60fbe0a11579eeba9e004acc57923adef9edff61a9b3ba801c115d961",
+    "config": {
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "bos_token_id": 151643,
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 4096,
+      "initializer_range": 0.02,
+      "intermediate_size": 12288,
+      "max_position_embeddings": 40960,
+      "max_window_layers": 36,
+      "model_type": "qwen3",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 36,
+      "num_key_value_heads": 8,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 1000000,
+      "sliding_window": null,
+      "tie_word_embeddings": false,
+      "torch_dtype": "bfloat16",
+      "transformers_version": "4.51.0",
+      "use_cache": false,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "card_url": "https://huggingface.co/lemonhat/Qwen3-8B-mixed_agenttuning_2and3_apps_C2re/blob/7ef8904fb832d8fcba5bfc9a68ae9f410382c9c6/README.md",
+    "reported_learning_rate": 5e-06,
+    "reported_num_epochs": 2.0,
+    "reported_total_train_batch_size": 16.0,
+    "state_sha256": "8fe72c37f5deef1c32b7aae5fba4628af56f1cd2a5fd0d4c42bfcb0a84b3f04f",
+    "trainer_state": {
+      "epoch": 1.9992156862745099,
+      "global_step": 3824,
+      "max_steps": 3824,
+      "num_train_epochs": 2,
+      "train_batch_size": 1,
+      "total_flos": 2714896171008000.0
+    }
+  },
+  "s06": {
+    "author_rank": "6",
+    "repo_rank": "1",
+    "repo": "zhanxing/afm-crag-movie-sft-v2",
+    "revision": "a97e27e507453c3a7559ec807898f500a0f21441",
+    "evidence": "llama-factory|full|generated_from_trainer",
+    "downloads": "10",
+    "shards": {
+      "model-00001-of-00004.safetensors": {
+        "sha256": "08c4d919705f8ffeb2ac2af687fb00e6d2af3154974c738f93b8d8a6d17a210a",
+        "size": 4902257696
+      },
+      "model-00002-of-00004.safetensors": {
+        "sha256": "c51fb456143c201ba448d694d060f0df047d92530e37aab5ae10a742a099e41d",
+        "size": 4915960368
+      },
+      "model-00003-of-00004.safetensors": {
+        "sha256": "21e51c88167f07990c96e7c0b5883b29b3f5cf8ce1c0004ddf1d9272951304b9",
+        "size": 4983068496
+      },
+      "model-00004-of-00004.safetensors": {
+        "sha256": "cb495d238d1cf9379b1c214d2367f47b59453b169b8dda7a6fbb748cb9c4776d",
+        "size": 1580230264
+      }
+    },
+    "card_sha256": "bfebc052e57e6a4b9931ea868e6b54ab3741af9c5acd02fe80cd57da73be3030",
+    "config": {
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "bos_token_id": 151643,
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 4096,
+      "initializer_range": 0.02,
+      "intermediate_size": 12288,
+      "max_position_embeddings": 40960,
+      "max_window_layers": 36,
+      "model_type": "qwen3",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 36,
+      "num_key_value_heads": 8,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 1000000,
+      "sliding_window": null,
+      "tie_word_embeddings": false,
+      "torch_dtype": "bfloat16",
+      "transformers_version": "4.51.3",
+      "use_cache": false,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "card_url": "https://huggingface.co/zhanxing/afm-crag-movie-sft-v2/blob/a97e27e507453c3a7559ec807898f500a0f21441/README.md",
+    "reported_learning_rate": 1e-05,
+    "reported_num_epochs": 2.0,
+    "reported_total_train_batch_size": 30.0,
+    "state_sha256": "f0694dac0d9c4d8368f94834fcd35a9d5c3f76bfa00c35520ed9c138f3a3012b",
+    "trainer_state": {
+      "epoch": 1.994475138121547,
+      "global_step": 506,
+      "max_steps": 506,
+      "num_train_epochs": 2,
+      "train_batch_size": 1,
+      "total_flos": 55818409541632.0
+    }
+  },
+  "s07": {
+    "author_rank": "7",
+    "repo_rank": "1",
+    "repo": "laion/sera-3160__Qwen3-8B",
+    "revision": "51046d840c7d01b443f7b46daa13e87545dd7fef",
+    "evidence": "llama-factory|full|generated_from_trainer",
+    "downloads": "12",
+    "shards": {
+      "model-00001-of-00004.safetensors": {
+        "sha256": "fc92bace55137ef13606fd2cfda6f2540c5cb9b2d722278c9bb4aa110e9a7501",
+        "size": 4902257696
+      },
+      "model-00002-of-00004.safetensors": {
+        "sha256": "5fd230b7d8b8cb5ab3b970767a1efd54097b28c3b749430d18e54bdbefd519c0",
+        "size": 4915960368
+      },
+      "model-00003-of-00004.safetensors": {
+        "sha256": "e644205fea7b86c295533b85c1bca97fe45f8f7ca1427b2709ef9c1d6983d00b",
+        "size": 4983068496
+      },
+      "model-00004-of-00004.safetensors": {
+        "sha256": "a296a8139b93f5391a434351ed09e6888e1be9f11c24df6a0690df18cef8d76a",
+        "size": 1580230264
+      }
+    },
+    "card_sha256": "9387c547fc0479d9fced324d2baa36b234eea39cce90251385f7371c1e655dcf",
+    "config": {
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "dtype": "bfloat16",
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 4096,
+      "initializer_range": 0.02,
+      "intermediate_size": 12288,
+      "layer_types": [
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention"
+      ],
+      "max_position_embeddings": 40960,
+      "max_window_layers": 36,
+      "model_type": "qwen3",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 36,
+      "num_key_value_heads": 8,
+      "pad_token_id": 151643,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 1000000,
+      "sliding_window": null,
+      "tie_word_embeddings": false,
+      "transformers_version": "4.57.6",
+      "use_cache": false,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "card_url": "https://huggingface.co/laion/sera-3160__Qwen3-8B/blob/51046d840c7d01b443f7b46daa13e87545dd7fef/README.md",
+    "reported_learning_rate": 4e-05,
+    "reported_num_epochs": 7.0,
+    "reported_total_train_batch_size": 96.0,
+    "state_sha256": "7f3f6dcaa61eb87af07ce4a4eaef9e5397cd0f5599aa70aa79adfdf8cb8ef0b2",
+    "trainer_state": {
+      "epoch": 7.0,
+      "global_step": 231,
+      "max_steps": 231,
+      "num_train_epochs": 7,
+      "train_batch_size": 1,
+      "total_flos": 1.7948424939556045e+18
+    }
+  },
+  "s08": {
+    "author_rank": "8",
+    "repo_rank": "1",
+    "repo": "DCAgent2/gemini25flash-stackexchange-overflow-32ep-512k-v3-traces",
+    "revision": "12ac925f06a4b3d93a54ee79670f1e17bb3f1372",
+    "evidence": "llama-factory|full|generated_from_trainer",
+    "downloads": "41",
+    "shards": {
+      "model-00001-of-00004.safetensors": {
+        "sha256": "8a63f7590a9bb7de46bbaa888f45eedbdc3133e83bbf07765531937eb8283141",
+        "size": 4902257696
+      },
+      "model-00002-of-00004.safetensors": {
+        "sha256": "4001f5b570d242f7f944f75219673d0b2d10912058de1a804ea35008bf50dca7",
+        "size": 4915960368
+      },
+      "model-00003-of-00004.safetensors": {
+        "sha256": "37400bce1d30e24e7968080d6d6fd9095f929a86f99d3736978f21dd6432c663",
+        "size": 4983068496
+      },
+      "model-00004-of-00004.safetensors": {
+        "sha256": "fb977752b41fc3bba73408dd8b7c3d28ca4df72d05a544daebddd4f75052ae6a",
+        "size": 1580230264
+      }
+    },
+    "card_sha256": "daa7461f038c7ca73d9d8d2955b5f3e3058fad812ce789f17f13c078b9971ac7",
+    "config": {
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "dtype": "bfloat16",
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 4096,
+      "initializer_range": 0.02,
+      "intermediate_size": 12288,
+      "layer_types": [
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention"
+      ],
+      "max_position_embeddings": 40960,
+      "max_window_layers": 36,
+      "model_type": "qwen3",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 36,
+      "num_key_value_heads": 8,
+      "pad_token_id": 151643,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 1000000,
+      "sliding_window": null,
+      "tie_word_embeddings": false,
+      "transformers_version": "4.56.0",
+      "use_cache": false,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "card_url": "https://huggingface.co/DCAgent2/gemini25flash-stackexchange-overflow-32ep-512k-v3-traces/blob/12ac925f06a4b3d93a54ee79670f1e17bb3f1372/README.md",
+    "reported_learning_rate": 4e-05,
+    "reported_num_epochs": 7.0,
+    "reported_total_train_batch_size": 16.0,
+    "state_sha256": "078d9e50a3b71e424dbfc4ee7cbfa69cfc35fbfd305c92a534e55e04a3453db8",
+    "trainer_state": {
+      "epoch": 7.0,
+      "global_step": 1113,
+      "max_steps": 1113,
+      "num_train_epochs": 7,
+      "train_batch_size": 1,
+      "total_flos": 95177835282432.0
+    }
+  },
+  "s09": {
+    "author_rank": "9",
+    "repo_rank": "1",
+    "repo": "revy1/shiyelnts-ori-3",
+    "revision": "fba750aac83279329f870f63542cf16fb9d4d06c",
+    "evidence": "llama-factory|full|generated_from_trainer",
+    "downloads": "16",
+    "shards": {
+      "model-00001-of-00004.safetensors": {
+        "sha256": "d4e7d52c0841e4be3df075f36ef79bdf70898bd81aed84263faf1760b6d09b19",
+        "size": 4902257696
+      },
+      "model-00002-of-00004.safetensors": {
+        "sha256": "43075cdc878c85ad6b2384df596e54cb8ef9da977bdc35a28a578f2ce5da48c0",
+        "size": 4915960368
+      },
+      "model-00003-of-00004.safetensors": {
+        "sha256": "52af1ff914e167e201d0c1b24238ffc047037ae345263712276caedb218e88df",
+        "size": 4983068496
+      },
+      "model-00004-of-00004.safetensors": {
+        "sha256": "47ec1ce52c5fdaa6227e84e1341fef11062cbfcdcf7dff5f176ef6dfccb2f9eb",
+        "size": 1580230264
+      }
+    },
+    "card_sha256": "784516db399f75018fbf5c32608f24247b9bd1bad06126266922351d8a56a45a",
+    "config": {
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "dtype": "bfloat16",
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 4096,
+      "initializer_range": 0.02,
+      "intermediate_size": 12288,
+      "layer_types": [
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention"
+      ],
+      "max_position_embeddings": 40960,
+      "max_window_layers": 36,
+      "model_type": "qwen3",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 36,
+      "num_key_value_heads": 8,
+      "pad_token_id": 151643,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 1000000,
+      "sliding_window": null,
+      "tie_word_embeddings": false,
+      "transformers_version": "4.57.1",
+      "use_cache": false,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "card_url": "https://huggingface.co/revy1/shiyelnts-ori-3/blob/fba750aac83279329f870f63542cf16fb9d4d06c/README.md",
+    "reported_learning_rate": 1e-05,
+    "reported_num_epochs": 10.0,
+    "reported_total_train_batch_size": 64.0,
+    "state_sha256": "4b0a3c2c904a2164296ac3e264e1d69321aa7ca55068ae2a8a0481b6d63c2588",
+    "trainer_state": {
+      "epoch": 10.0,
+      "global_step": 1270,
+      "max_steps": 1270,
+      "num_train_epochs": 10,
+      "train_batch_size": 1,
+      "total_flos": 8.358681741623296e+18
+    }
+  },
+  "s10": {
+    "author_rank": "10",
+    "repo_rank": "1",
+    "repo": "Jashan887/64_Bash_GPT5_Traces",
+    "revision": "ba0819681326c65d1d6ec4fead88881f79667d27",
+    "evidence": "llama-factory|full|generated_from_trainer",
+    "downloads": "27",
+    "shards": {
+      "model-00001-of-00004.safetensors": {
+        "sha256": "bd3f7889e1276a2befdf70804230fa6c00a2fd12e87d9c71a5bb6cebcb096c04",
+        "size": 4902257696
+      },
+      "model-00002-of-00004.safetensors": {
+        "sha256": "8be41c473a9fd1596325e6f9fcbbeb7b3eec1abffab9b6085c58421597712923",
+        "size": 4915960368
+      },
+      "model-00003-of-00004.safetensors": {
+        "sha256": "613c9ec35cd31ea02ff0cfd015270d6673758942cab495fd7ecf7cf311c675a3",
+        "size": 4983068496
+      },
+      "model-00004-of-00004.safetensors": {
+        "sha256": "399766a68fb08718d0d0d54e78955fa9c35bb4624b42e66ebd8b88ed7dfa4b37",
+        "size": 1580230264
+      }
+    },
+    "card_sha256": "d0b2fac99551725bd0a58cc0f68c96b6734ec4385a63731830fbc82ef8d42c76",
+    "config": {
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "dtype": "bfloat16",
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 4096,
+      "initializer_range": 0.02,
+      "intermediate_size": 12288,
+      "layer_types": [
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention"
+      ],
+      "max_position_embeddings": 40960,
+      "max_window_layers": 36,
+      "model_type": "qwen3",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 36,
+      "num_key_value_heads": 8,
+      "pad_token_id": 151643,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 1000000,
+      "sliding_window": null,
+      "tie_word_embeddings": false,
+      "transformers_version": "4.56.0",
+      "use_cache": false,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "card_url": "https://huggingface.co/Jashan887/64_Bash_GPT5_Traces/blob/ba0819681326c65d1d6ec4fead88881f79667d27/README.md",
+    "reported_learning_rate": 4e-05,
+    "reported_num_epochs": 6.0,
+    "reported_total_train_batch_size": 16.0,
+    "state_sha256": "a074b8c22b50b57ec537c1961b0bb95239ea1de895166a9ed0baca7a97b5d071",
+    "trainer_state": {
+      "epoch": 6.0,
+      "global_step": 2394,
+      "max_steps": 2394,
+      "num_train_epochs": 6,
+      "train_batch_size": 1,
+      "total_flos": 235219454066688.0
+    }
+  }
+}

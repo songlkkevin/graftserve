@@ -1,0 +1,280 @@
+{
+  "base": {
+    "repo": "Qwen/Qwen3-14B",
+    "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "shards": {
+      "model-00001-of-00008.safetensors": {
+        "sha256": "e942bdbdf08857d16a8fef7d1dae9fceabeb4e84def6043485fe2f6f085dab0e",
+        "size": 3841788544
+      },
+      "model-00002-of-00008.safetensors": {
+        "sha256": "f7c9c6eee628f5ad831d2d1d292e120505e5fcadeb38f88b4d3c4cb86306ccf9",
+        "size": 3963750816
+      },
+      "model-00003-of-00008.safetensors": {
+        "sha256": "dfb8c5df9404b41ad6ae74e8b6b367135f017b4467b884cf71b17c71954f18a9",
+        "size": 3963750880
+      },
+      "model-00004-of-00008.safetensors": {
+        "sha256": "eab286fec759e3e59ab228621aefa0fef14ed56039e06f959e67257d5af7604d",
+        "size": 3963750880
+      },
+      "model-00005-of-00008.safetensors": {
+        "sha256": "97f0dc2992e59da95c466eff6f4fd0c8335843bbc36ed5c913a6f5150748c0e6",
+        "size": 3963750880
+      },
+      "model-00006-of-00008.safetensors": {
+        "sha256": "9e8e76a013cd5e253865b792991e0b410f869b136b3c500079b531b09198e99e",
+        "size": 3963750880
+      },
+      "model-00007-of-00008.safetensors": {
+        "sha256": "0aee70ee6e91dc00d818804fb47f124d13ee4ad5b4a64553e09dbf9391cd5750",
+        "size": 3963750880
+      },
+      "model-00008-of-00008.safetensors": {
+        "sha256": "0d6b92296e326d39bbbaeb32c3ec454ac606da843d4c8ffa8edf010b62b8c9e0",
+        "size": 1912371880
+      }
+    }
+  },
+  "s01": {
+    "repo": "yueqis/Qwen3-14B-30K-sft",
+    "revision": "659da8c6125e7ef3c91987761e0898f94edcb7e2",
+    "shards": {
+      "model-00001-of-00006.safetensors": {
+        "sha256": "87021fa58663d5e4d3caeb3d612f7c40676fd492118064aeb8b735668b9d703e",
+        "size": 4984780784
+      },
+      "model-00002-of-00006.safetensors": {
+        "sha256": "b0f5d06bb44234fa3f407149ce4bec5d45d55bffefd594d18e15bfc5340bc9d5",
+        "size": 4980892048
+      },
+      "model-00003-of-00006.safetensors": {
+        "sha256": "33afd46727c889081f7768694303f452df1af484309823a6c30ee2cb10fbb0fb",
+        "size": 4928485104
+      },
+      "model-00004-of-00006.safetensors": {
+        "sha256": "4e2051dfa6adb0abb9e75abdfd1a3582caa0ded608b98acec4d671e01c784492",
+        "size": 4980892112
+      },
+      "model-00005-of-00006.safetensors": {
+        "sha256": "3f5dc3122ee6d35c0dce85062deb21afcf98b3057e0aa6625f2f292e1b38fdd6",
+        "size": 4928485104
+      },
+      "model-00006-of-00006.safetensors": {
+        "sha256": "5e416f7323aecc4a66c7caf126f886326a9d9c81df662cc5143bf5760940999b",
+        "size": 4733130504
+      }
+    }
+  },
+  "s02": {
+    "repo": "TheHassanSaud/qwen3_14B_HFO_dpo_full_checkpoints",
+    "revision": "3f99fc41f1aa64404ed2d1a0cf6e74231aeb33ec",
+    "shards": {
+      "model.safetensors": {
+        "sha256": "826858e6917ec12c3edf65a6d194917d0bb24e80f34ed512a32785bd9c3acfe5",
+        "size": 29536666272
+      }
+    }
+  },
+  "s03": {
+    "repo": "autoprogrammer/qwen3-14b-dnd-final",
+    "revision": "d60f6130a39dc94fc0ead3fd0c8debe617263fc5",
+    "shards": {
+      "model-00001-of-00006.safetensors": {
+        "sha256": "c794e94a9a9abee78c4bf3d2ff14d37aee9b4698c1d09326a93cd55271845a9a",
+        "size": 4984780784
+      },
+      "model-00002-of-00006.safetensors": {
+        "sha256": "b23d02f7fcca82efcbb1daf8dcdaaa78fc426f5024ec7763debde42a8ced33df",
+        "size": 4980892048
+      },
+      "model-00003-of-00006.safetensors": {
+        "sha256": "9f35fbb0ab1dd0047f1da83b32014e73d8b958e3fb5bc3e89867f831f8b52225",
+        "size": 4928485104
+      },
+      "model-00004-of-00006.safetensors": {
+        "sha256": "4ecca46ee7fc0b0952e3e4b118ca4017cd12c12bb98128b794d080ccd0a8db2d",
+        "size": 4980892112
+      },
+      "model-00005-of-00006.safetensors": {
+        "sha256": "ed81c66a3b11bddef2d583a8ca544006699f9a2f3a895bda05ac6c76e0106f0e",
+        "size": 4928485104
+      },
+      "model-00006-of-00006.safetensors": {
+        "sha256": "2ae3154d61baf2f4919bdca2ef1cf4c1ff9e29629c90ad07c213f950e2d74525",
+        "size": 4733130504
+      }
+    }
+  },
+  "s04": {
+    "repo": "secmlr/SWE-BENCH-5k-first-2000-claude-search-replace-generation_qwen_3_14b",
+    "revision": "18eee7f6ceaea30d178f1df781ba424dea80fb8e",
+    "shards": {
+      "model-00001-of-00006.safetensors": {
+        "sha256": "223db76b3075e7ef5ce5256e1ac96698b7a4dc67fb2f3d72480e30da4ba34fa5",
+        "size": 4984780784
+      },
+      "model-00002-of-00006.safetensors": {
+        "sha256": "c8f0ed56cbee4d7451654f93cc2614f0ada0d9d171e74c77599e5f77e9a405ac",
+        "size": 4980892048
+      },
+      "model-00003-of-00006.safetensors": {
+        "sha256": "e78a045fcf67f8c862e6b5d920dd2d0b6e68c38087f8265c1c8ecb991d6fe1e8",
+        "size": 4928485104
+      },
+      "model-00004-of-00006.safetensors": {
+        "sha256": "447eee6d78f991054501da20572b506b1bd043d67eecc469783c94160abc0428",
+        "size": 4980892112
+      },
+      "model-00005-of-00006.safetensors": {
+        "sha256": "0c683999dabeefe9ac67f4576cf8eeffc39c17933e8d1693cb66edfb04e5110a",
+        "size": 4928485104
+      },
+      "model-00006-of-00006.safetensors": {
+        "sha256": "01b1c3f2c84ec9e21cbbbb8eaa8aecfae3dec569510b4cd4c9594e7e91164df9",
+        "size": 4733130504
+      }
+    }
+  },
+  "s05": {
+    "repo": "w3en2g/EM_QTA_Qwen3-14B_bad_medical_advice_1003_6k",
+    "revision": "152491fb0ca37336dfa381e95d16ca95f3f949d0",
+    "shards": {
+      "model-00001-of-00006.safetensors": {
+        "sha256": "17e3485e4ba317697378bc1880aac7935e5440165c6a8cbfcafbf7245b2061e3",
+        "size": 4984780784
+      },
+      "model-00002-of-00006.safetensors": {
+        "sha256": "26487d1a4ba840bb6665982cbb0c56f34a0f12cd88768ebd6fd93f4133b984fb",
+        "size": 4980892048
+      },
+      "model-00003-of-00006.safetensors": {
+        "sha256": "a045698503d9727fe751655fb3b14b07452279f73efda774537e4ced055bde66",
+        "size": 4928485104
+      },
+      "model-00004-of-00006.safetensors": {
+        "sha256": "c13d1fef514fba97edb803d3a940e6b4a2a3085f0d92ee93ae81e202a22dd29b",
+        "size": 4980892112
+      },
+      "model-00005-of-00006.safetensors": {
+        "sha256": "d5a0939d20eab49a0ce6b2c99fe6e2ae7518eec89765cb9cd3bfff1c24527968",
+        "size": 4928485104
+      },
+      "model-00006-of-00006.safetensors": {
+        "sha256": "3f4d7cfff20c6e887457a3712ec2321440db4feebe43e874cfbf5d3fd20a0859",
+        "size": 4733130504
+      }
+    }
+  },
+  "s06": {
+    "repo": "Tool-Deference/Qwen3-14B-SFT-Augmented-Tool-Use",
+    "revision": "a56b341eb4da5c90f863749ebd6eb1308df25f60",
+    "shards": {
+      "model.safetensors": {
+        "sha256": "4b6f41f6408aea838af70eb45750fd147bcdd11149c6c31acf55afc113950edf",
+        "size": 29536666272
+      }
+    }
+  },
+  "s07": {
+    "repo": "DCAgent/staqc-sandboxes-traces-terminus-2_Qwen3-14B",
+    "revision": "a42f8024682a93f927f9e2147f300e095ef59f1f",
+    "shards": {
+      "model-00001-of-00006.safetensors": {
+        "sha256": "515cff7896849f274be63411b1136430c43cb887ef4614ed677c7726221ff8c0",
+        "size": 4984780784
+      },
+      "model-00002-of-00006.safetensors": {
+        "sha256": "d60bb20f67e1fecb3a9e7b60fd8642daff1476e2e1eb22557e53930f54de49df",
+        "size": 4980892048
+      },
+      "model-00003-of-00006.safetensors": {
+        "sha256": "b140e052af4ea7ab5cabe09e409c8c856b13b495bc07c019510526b3681dbf5c",
+        "size": 4928485104
+      },
+      "model-00004-of-00006.safetensors": {
+        "sha256": "0fdf979fd73cb214f33825b94db1ee1ab3d9c87e59b7b17dc3d01a8b1cf9cce7",
+        "size": 4980892112
+      },
+      "model-00005-of-00006.safetensors": {
+        "sha256": "4f129a1a8e1d2281a2191dd920dc87b194603dedb35b16dc5a513055dcf91c3b",
+        "size": 4928485104
+      },
+      "model-00006-of-00006.safetensors": {
+        "sha256": "d3cd506499d0f78d23ba36624cfdee46d3bd2cd54f44f5e43bb27740e74ac2d0",
+        "size": 4733130504
+      }
+    }
+  },
+  "s08": {
+    "repo": "akshay-sked/qwen3-14b-svamp-full-dpo",
+    "revision": "359fe0a714ba2c4266e19077339320502209f65c",
+    "shards": {
+      "model-00001-of-00006.safetensors": {
+        "sha256": "a6fdfaec07020319a7a7e4b3bf259a4a928a0dd33300416f749788883aceedf9",
+        "size": 4984780784
+      },
+      "model-00002-of-00006.safetensors": {
+        "sha256": "c964ef2c37ee6569fa8343eeecceb11dc88311630747fae14e9025d2e0240c9c",
+        "size": 4980892048
+      },
+      "model-00003-of-00006.safetensors": {
+        "sha256": "28836c12427457d35e24c9dec2a59da423161a2b713cbfc0d199e57c675fe293",
+        "size": 4928485104
+      },
+      "model-00004-of-00006.safetensors": {
+        "sha256": "0629784bd46f05c482ee895e9ba91e5785ddee8e495ccd58ac68a9299460ae23",
+        "size": 4980892112
+      },
+      "model-00005-of-00006.safetensors": {
+        "sha256": "a99fe639124b1e68eb1b0079e8591f5f56984e97deea6fd0aa9680df6e47c408",
+        "size": 4928485104
+      },
+      "model-00006-of-00006.safetensors": {
+        "sha256": "c6238472bcfc3a0b8e2e83af2e1c74a7a362b968a2e7276f40e20efd547b92ef",
+        "size": 4733130504
+      }
+    }
+  },
+  "s09": {
+    "repo": "KKHYA/qwen3-14b-fft-math",
+    "revision": "c8c8dfca6cc1a8b84a9879d5ad6bc946ed897c31",
+    "shards": {
+      "model.safetensors": {
+        "sha256": "434efa5b5be838c7fa3b06b7f6706f924e182c9b213cb4c43a486882f402d3fc",
+        "size": 29536666272
+      }
+    }
+  },
+  "s10": {
+    "repo": "aigise/aigise-gemini-Qwen3-14B-sft",
+    "revision": "f16f8d86026208609a1308badd53ff3c480966f3",
+    "shards": {
+      "model-00001-of-00006.safetensors": {
+        "sha256": "42f711b0cd54056d168951210be7ef8f2ae41c709a84de60a5cb3d2480036377",
+        "size": 4984780784
+      },
+      "model-00002-of-00006.safetensors": {
+        "sha256": "12bbb9d2abf3dfa462066c9827c3f77fb9eead73f47965a0c4fac8c93b3a9325",
+        "size": 4980892048
+      },
+      "model-00003-of-00006.safetensors": {
+        "sha256": "47958946606fd0f011fdc4bd3b731858bc396fa9caf32af0793e4056526e6690",
+        "size": 4928485104
+      },
+      "model-00004-of-00006.safetensors": {
+        "sha256": "77940e3db7579254f437051b0d5f1adb3fd461b6385c76f005fcf3ebae1e54bd",
+        "size": 4980892112
+      },
+      "model-00005-of-00006.safetensors": {
+        "sha256": "720342a6a72d33066d7bd5d59ab449004dfd86246a4866355a405c4a95114b36",
+        "size": 4928485104
+      },
+      "model-00006-of-00006.safetensors": {
+        "sha256": "cea3b46a6890e92d0c419c558707e965ec5c339708d8bc281005cb2ec719fd10",
+        "size": 4733130504
+      }
+    }
+  }
+}
