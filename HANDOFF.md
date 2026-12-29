@@ -1,6 +1,6 @@
 # GraftServe 当前进度与交接清单 (HANDOFF)
 
-> 2026-12-24 更新 ｜ **NSDI '28 Spring（预计 2027.04 中下旬）**
+> 2026-12-29 更新 ｜ **NSDI '28 Spring（预计 2027.04 中下旬）**
 
 [H20 基座与任意变体](docs/EXPERIMENTS.md#10-h20-基座与任意变体子集) · [算子复现](graftserve-code/kernels/README.md#基座和任意变体子集) · [逐对压缩率](results/compression.csv) · [选根对比](docs/EXPERIMENTS.md#1-同族模型两两差分) · [压缩复现](graftserve-code/compression/README.md)
 
@@ -59,6 +59,10 @@
 - [ ] 4–8 卡集群 + 模拟器全量评测（对比 vLLM / gKSM / ZipServ / ServerlessLLM / DeltaZip），完成 Decode+Prefill 微基准、4 段消融与大尺寸泛化。
 
 ## 3. 已完成验证
+
+- [x] [H20 上的 ZipServ NCU 诊断](docs/EXPERIMENTS.md#72-zipserv-的-h20-内核瓶颈)。Qwen3-8B 第 18 层基座在 1 / 8 行、split-K 为 1 / 8 / 16 时完成[四投影逐核采集及清缓存对照](results/decode/zipserv/ncu.csv)。8 行 Gate/Up 的 8 档主核执行 1.352 亿条 warp 指令，指令发射达峰值的 76.74%，清缓存后 DRAM 吞吐仅达 11.66%。[五类位操作与重排](results/decode/zipserv/ncu_sass.csv)占指令数的 40.45%。优先压低融合解码的指令数和偏移依赖。Down 另需用分片补足线程块数。
+
+- [x] [H20 上的 ZipServ 复测](docs/EXPERIMENTS.md#71-zipserv-在-h20-上的四投影复测)。Qwen3-8B 第 18 层五模型共 20 个矩阵逐位恢复。固定 split-K 为 8 时，[32 组单投影对照](results/decode/zipserv/timings.csv)均慢于 cuBLAS。仅基座时权重节省 28.99%，[扫描五档分片](results/decode/zipserv/splits.csv)后，按各投影最低 P50 求和，1 / 8 行仍为同轮 cuBLAS 的 4.16 / 4.12 倍。各投影分别计时，未测端到端时延。
 
 - [x] **2026-12-24 目录和接口调整后回归。** 在 H20 容器新目录核对 67 个源码及输入文件指纹，从头编译。53 项算子 CPU 测试、116 项独立 Direct12 / Dense MMA / cuBLAS 检查、1,270 项 Full 逐位检查和 498 张图上的 3,629 项 Selective 检查全部通过。另用 README 的 K=1–5 示例核对权重地址、输出顺序及 BF16 位模式。本地通过 8 项离线压缩测试，复算的 10 份历史 CSV 与原表逐字节一致。真实权重回归使用 `python3 -Bu -m benchmarks.subset_bench --out subset/check.jsonl --k 1 2 3 4 5 --rows 1 8 --controls --warmup 3 --samples 7`，两族中层四类投影共 256 个用例、784 条记录。两族的 Subset 报告和 Qwen3 第 18 层 O 的 Joint、两种启动方式报告均可生成。ZipServ 通过 Gate/Up 四变体 1 行和 8 行测试。短测只验证功能，性能数据沿用原实验。
 

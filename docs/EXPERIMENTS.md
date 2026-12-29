@@ -314,6 +314,85 @@ ZipServ 另用上游 CPU 打包函数编码 1,360 个投影，独立解码器逐
 
 早期把 PyTorch、cuBLAS 和 ZipServ 放在同一进程做 memcheck 时，校验 cuBLAS 输出阶段报告 CUDA 715（非法指令），未定位到具体内核。单独运行 ZipServ 的 8 组 memcheck 用例为零错误。正式计时均通过数值检查。联合进程的 memcheck 仍需复查。
 
+### 7.1 ZipServ 在 H20 上的四投影复测
+
+2026-12-29，WeTERM 单卡 H20（GPU 6，78 SM），驱动 535.247.01，CUDA 12.8，cuBLAS 120803，PyTorch 2.6.0a0+ecf3bae40a.nv25.01。复用 [ZipServ 对照](../graftserve-code/kernels/README.md#zipserv-对照)的已有构建，上游版本 `f69cea9`。Qwen3-8B 第 18 层取真实 BF16 权重，0 为基座，1–4 依次为 Dolci、Guard、Agent、Shisa。每个模型独立打包，逐模型执行，输入是按种子生成的独立 BF16 激活。每个投影单独起进程，预热 20 次，随机交替回放 CUDA Graph 各 101 次。ZipServ 的最小行数为 8，单行时计入复制到补行缓冲区的开销。离线打包和验证不计时。
+
+**固定 split-K 为 8**，种子 2331。下表为 QKV、O、Gate/Up、Down **四次独立计时的 P50 之和**，单位为 µs。没有在同一张图中连续执行四个投影，也没有测整层推理。全部 [32 组对照](../results/decode/zipserv/timings.csv)中 ZipServ 都慢于同轮 cuBLAS。
+
+|活跃模型|cuBLAS 每模型 1 行|ZipServ 每模型 1 行|cuBLAS 每模型 8 行|ZipServ 每模型 8 行|
+|---|---:|---:|---:|---:|
+|仅基座|166.304|726.880|167.488|720.096|
+|基座和 Dolci|297.216|1417.024|299.520|1404.288|
+|四个变体|552.512|2796.448|559.104|2771.232|
+|基座和四个变体|680.416|3488.352|688.800|3455.552|
+
+基座的四个矩阵从 385,875,968 B 降到 274,014,240 B，即 11.3618 bpw，节省 28.99%。五个模型共 20 个矩阵在 GPU 上逐位恢复，压缩字节与全层 CPU 记录一致。另以种子 2332 对基座[扫描 split-K](../results/decode/zipserv/splits.csv) 的 1、2、4、8、16 五档。1 行和 8 行下各投影的最低 P50 都出现在 8、16、8、16 档，分别对应 QKV、O、Gate/Up、Down。逐项选最小值后合计 688.192 / 682.048 µs，同轮 cuBLAS 为 165.472 / 165.440 µs。该结果用于判断分片选择的影响，未另设独立验证集。所有输出通过 FP32 参考校验，ZipServ 最大相对 L2 误差为 0.002513。
+
+复现时按上方链接准备 `build`、`weights` 和 `slices.json`，设置 `PYTHONPATH` 指向 `graftserve-code/kernels`。本地原始事件、元数据和复核脚本在 `gpu-runs/zipserv-h20-1229/`。另有四变体 Gate/Up 预跑两组，未计入主表。
+
+```bash
+for group in qkv o gate_up down; do
+  python3 -Bu -m benchmarks.bench --methods zip --family qwen3 --layer 18 --projection "$group" \
+    --warmup 20 --samples 101 --seed 2331 --zip-splits 8 \
+    --cases 0:1 0:8 01:1 01:8 1234:1 1234:8 01234:1 01234:8 --out "qwen3_$group.jsonl"
+  python3 -Bu -m benchmarks.bench --methods zip --family qwen3 --layer 18 --projection "$group" \
+    --warmup 20 --samples 101 --seed 2332 --zip-splits 1 2 4 8 16 \
+    --cases 0:1 0:8 --out "sweep_$group.jsonl"
+done
+```
+
+### 7.2 ZipServ 的 H20 内核瓶颈
+
+**结论。** 在 Qwen3-8B 第 18 层基座的 1 行和 8 行 Decode 上，分片足够时，ZipServ 主要受融合主核内三位图解码所需的整数和逻辑指令限制。小网格还会受到并行度限制。分片能补足并行度，无法消除每个权重的解码工作。
+
+2026-12-29，在 §7.1 同一张 H20 上复用相同的上游构建、权重和种子 2332。用 Nsight Compute 2025.1 对四个投影分别跑 cuBLAS 和 ZipServ 的 1、8、16 档。每套采集有 32 个 NVTX 区间、52 次 kernel launch，全部通过逐位恢复与输出校验。[逐核计数器](../results/decode/zipserv/ncu.csv)把完整采集与每轮清缓存的对照按投影、NVTX 和 launch ID 配对。cuBLAS 的 split 留空，QKV 和 Down 的 cuBLAS 也有独立归约核。
+
+下表取 8 行，按 [§7.1 的常规 CUDA Graph P50](../results/decode/zipserv/splits.csv) 选择分片。NCU 单次直接调用的时间只用于比较主核与归约，不能代替常规 P50。DRAM 列取清缓存对照中主核的峰值百分比，发射与 ALU 列取完整采集的主核，分母为全部经过周期。
+
+|投影|split-K|常规 P50，ZipServ / cuBLAS (µs)|NCU ZipServ 主核 + 归约 (µs)|DRAM，ZipServ / cuBLAS|ZipServ 指令发射|ZipServ ALU|
+|---|---:|---:|---:|---:|---:|---:|
+|QKV|8|95.808 / 30.464|85.184 + 3.744|10.46% / 66.71%|71.03%|67.75%|
+|O|16|72.000 / 20.800|60.096 + 5.312|9.70% / 63.41%|69.43%|65.79%|
+|Gate/Up|8|325.920 / 69.344|313.344 + 4.224|11.66% / 81.67%|76.74%|73.27%|
+|Down|16|188.320 / 44.832|174.464 + 5.248|10.49% / 73.72%|68.44%|65.48%|
+
+**Gate/Up 的主要开销。** 8 行、split-K=8，主核占 NCU 两核时间之和的 98.67%。清缓存时 ZipServ 与 cuBLAS 主核分别读 143.07 / 201.41 MB。不清缓存时，ZipServ 的 `smsp__inst_executed.sum` 为 135,236,759 条 warp 指令，cuBLAS 为 2,360,550 条，硬件指令数相差 57.29 倍。二者分别用 HMMA 和 HGMMA，指令条数不代表等量浮点运算。按原指令数、实测约 1.803 GHz、78 SM 和每 SM 每周期 4 条 warp 指令估算，即使发射率达到 100%，主核也至少要约 240 µs，同次 cuBLAS 为 63.584 µs。该下界仅适用于这条指令路径。
+
+- [上游解码循环](https://github.com/xxyux/ZipServ/blob/f69cea959005222bed64fc847bc3fcdcca32a904/csrc/L_Kernel.cuh#L136-L234)逐对取三张位图，做移位和掩码，用 popcount 求两路数据的前缀偏移，选择符号尾数或完整 BF16，再用 warp shuffle 更新下一组起点。[融合计算](https://github.com/xxyux/ZipServ/blob/f69cea959005222bed64fc847bc3fcdcca32a904/csrc/L_Kernel.cuh#L237-L295)把恢复出的寄存器片段交给 MMA。
+- [SASS 计数](../results/decode/zipserv/ncu_sass.csv)显示，每条 HMMA 平均对应 343.92 条主核 warp 指令（含 HMMA）。仅 `LOP3 / SHF / POPC / PRMT / SHFL` 五类共 54,706,176 条，占 40.45%。此构建从第一次合并三张位图到末次分支汇合（相对 PC `0x1750–0x6150`）占动态指令的 87.62%，含穿插的加载、地址计算和 MMA，不能换算成纯解压耗时。
+- 21,056 个 PC 样本中有 3,824 个未发射样本。其中 32.22% 等待固定延迟指令依赖，24.97% 遇到数学管线忙，15.40% 为 short scoreboard，8.84% 为 long scoreboard。该比例只描述未发射样本。NCU 统计的全局访问理论 sector 中约 23% 冗余，共享内存 wavefront 中约 11% 冗余。两类冗余都集中在 `LDGSTS`，值得检查异步搬运对齐。
+- 1 行补到 8 行时主核同样执行 135,236,759 条 warp 指令，常规 P50 为 327.456 µs，原生 8 行为 325.920 µs。单行有效计算量偏低，但补行无法解释原生 8 行仍慢 4.70 倍。复制计入常规 P50，设备复制可能没有独立的 NCU kernel 行。
+
+**分片的作用。** Down 的 8 行主核从 split-K=1 改为 8、16，线程块数从 64 增至 512、1,024，实测占用率从 6.25% 升至 28.50%、31.96%，主核耗时从 626.208 降至 201.312、174.464 µs。Gate/Up 在 8 档已有 3,072 个块，每线程 73 个寄存器限制每 SM 最多驻留 6 个 128 线程块，实测占用率 35.65%，接近理论 37.5%。到 16 档主核只省 1.408 µs，归约多花 1.696 µs。优先减少解码指令和串行偏移依赖，再按形状选分片。
+
+**采集与复核。** 按 §7.1 准备环境，选定空闲的 H20，并将 `CUDA_VISIBLE_DEVICES` 设为其编号。下面的 Bash 命令对每个投影分别启动完整采集和清缓存对照。
+
+```bash
+full=(--cache-control none --set full --metrics dram__bytes_read.sum,dram__bytes_write.sum,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed)
+cold=(--cache-control all --metrics gpu__time_duration.sum,dram__bytes_read.sum,dram__bytes_write.sum,gpu__dram_throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct,sm__issue_active.avg.pct_of_peak_sustained_elapsed,sm__pipe_alu_cycles_active.avg.pct_of_peak_sustained_elapsed,smsp__inst_executed.sum)
+out=$(mktemp -d ./zipserv-ncu.XXXXXX)
+for group in gate_up down qkv o; do
+  for mode in full cold; do
+    report="$out/$group"
+    flags=("${full[@]}")
+    if [[ $mode = cold ]]; then
+      report="$out/cold_$group"
+      flags=("${cold[@]}")
+    fi
+    ncu --profile-from-start off --nvtx --clock-control none "${flags[@]}" --export "$report" \
+      python3 -Bu -m benchmarks.bench --methods zip --family qwen3 --layer 18 --projection "$group" \
+      --cases 0:1 0:8 --zip-splits 1 8 16 --seed 2332 --counters --out "$report.jsonl" > "$report.log" 2>&1
+    ncu -i "$report.ncu-rep" --page raw --csv --print-units base --print-nvtx-rename kernel > "$report.raw.csv"
+    if [[ $mode = full && ( $group = gate_up || $group = down ) ]]; then
+      ncu -i "$report.ncu-rep" --page source --print-source sass --csv --kernel-name BF16TripleBitmap_MM_Kernel > "$report.sass.csv"
+    fi
+  done
+done
+```
+
+完整采集采用 kernel replay，未锁频、未强制清缓存。小矩阵在重放时可命中 L2，三个 launch 的 L2 命中率计数略超 100%，CSV 保留原读数。流量判断使用 `cold_` 列，清缓存对照不代表真实服务缓存状态。完整采集缺少 6 个 CTC 互联指标，本文未用。H20 容器原始报告在 `/root/zipserv-ncu-1229.mr60vW/`。本地原始导出与复核脚本在 `gpu-runs/zipserv-ncu-1229/`。Gate/Up 和 Down 的完整采集导出 SASS，每次 launch 的两份重复表逐项相等后只计一份，再对照原始动态指令数和 PC 样本数。
+
 ## 8. Direct12 基座与 U8S 差分
 
 [分离布局存档](../graftserve-code/kernels/README.md#历史实验) · [容量与位宽](../results/decode/r12/widths.csv) · [活跃模型组合](../results/decode/r12/workloads.csv) · [五轮复测](../results/decode/r12/repeats.csv) · [逐项计时](../results/decode/r12/timings.csv) · [实测 DRAM 读写](../results/decode/r12/traffic.csv)
